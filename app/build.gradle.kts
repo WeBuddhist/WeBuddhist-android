@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
@@ -44,7 +43,12 @@ fun com.android.build.api.dsl.ApplicationProductFlavor.env(flavor: String) {
 
 android {
     namespace = "org.pecha.app"
-    compileSdk = 36
+    // compileSdk only decides which APIs the code can see. targetSdk stays 36
+    // until the Android 17 behaviour changes are reviewed.
+    // Compose 1.13 needs API 37.1.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "org.pecha.app"
@@ -129,13 +133,10 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true // flavors set app_name; off by default since AGP 9
     }
 }
 
