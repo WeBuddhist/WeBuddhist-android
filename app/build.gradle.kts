@@ -1,0 +1,151 @@
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
+}
+
+fun props(path: String) = Properties().apply {
+    rootProject.file(path).takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+val keystoreProperties = props("key.properties")
+val localProperties = props("local.properties")
+
+// Same keys as the Flutter app's .env files. Values come from the gitignored
+// env/<flavor>.properties; a missing file leaves them empty.
+val envKeys = listOf(
+    "BASE_API_URL", "ENVIRONMENT",
+    "LIBRARY_API_URL", "LIBRARY_CHANTS_TAG_ID", "LIBRARY_API_KEY",
+    "POSTHOG_API_KEY", "POSTHOG_HOST", "POSTHOG_ENABLED",
+    "CLARITY_PROJECT_ID", "CLARITY_ENABLED",
+    "LOCATIONIQ_TOKEN", "STT_API_URL",
+    "LEARN_TAB_ENABLED", "REELS_API_BASE_URL",
+)
+
+fun com.android.build.api.dsl.ApplicationProductFlavor.env(flavor: String) {
+    val p = props("env/$flavor.properties")
+    envKeys.forEach { k ->
+        val v = p.getProperty(k, "").trim().trim('"').replace("\\", "\\\\").replace("\"", "\\\"")
+        buildConfigField("String", k, "\"$v\"")
+    }
+}
+
+android {
+    namespace = "org.pecha.app"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "org.pecha.app"
+        minSdk = 23
+        targetSdk = 36
+        // Must stay above the last Flutter release on Play (pubspec 2.52.0+105
+        // on 2026-12-14). Check Play Console before the first upload.
+        versionCode = 106
+        versionName = "3.0.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val airbridgeName = System.getenv("AIRBRIDGE_APP_NAME")
+            ?: localProperties.getProperty("airbridge.app.name", "")
+        val airbridgeToken = System.getenv("AIRBRIDGE_SDK_TOKEN")
+            ?: localProperties.getProperty("airbridge.app.token", "")
+        buildConfigField("String", "AIRBRIDGE_APP_NAME", "\"$airbridgeName\"")
+        buildConfigField("String", "AIRBRIDGE_SDK_TOKEN", "\"$airbridgeToken\"")
+        manifestPlaceholders["airbridgeAppName"] = airbridgeName
+    }
+
+    // CI sets CM_KEYSTORE_*; locally key.properties is used, as in the Flutter app.
+    val ciKeystore = System.getenv("CM_KEYSTORE_PATH")
+    val isCi = !ciKeystore.isNullOrBlank()
+    signingConfigs {
+        listOf("dev", "staging", "prod").forEach { flavor ->
+            val store = if (isCi) ciKeystore
+                else keystoreProperties["$flavor.storeFile"]?.toString()
+            if (store.isNullOrBlank()) return@forEach
+            create("${flavor}Release") {
+                storeFile = file(store)
+                storePassword = if (isCi) System.getenv("CM_KEYSTORE_PASSWORD")
+                    else keystoreProperties["$flavor.storePassword"]?.toString()
+                keyAlias = if (isCi) System.getenv("CM_KEY_ALIAS")
+                    else keystoreProperties["$flavor.keyAlias"]?.toString()
+                keyPassword = if (isCi) System.getenv("CM_KEY_PASSWORD")
+                    else keystoreProperties["$flavor.keyPassword"]?.toString()
+            }
+        }
+    }
+
+    flavorDimensions += "environment"
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            applicationId = "org.pecha.app.dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "[Dev] WeBuddhist")
+            signingConfigs.findByName("devRelease")?.let { signingConfig = it }
+            env("dev")
+        }
+        create("staging") {
+            dimension = "environment"
+            applicationId = "org.pecha.app.staging"
+            versionNameSuffix = "-staging"
+            resValue("string", "app_name", "[Stage] WeBuddhist")
+            signingConfigs.findByName("stagingRelease")?.let { signingConfig = it }
+            env("staging")
+        }
+        create("prod") {
+            dimension = "environment"
+            applicationId = "org.pecha.app"
+            resValue("string", "app_name", "WeBuddhist")
+            signingConfigs.findByName("prodRelease")?.let { signingConfig = it }
+            env("prod")
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
+
+    testImplementation(libs.junit)
+}
