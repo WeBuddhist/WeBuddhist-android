@@ -1,0 +1,22 @@
+# Gradle and build output
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio
+*.iml
+.idea/
+.DS_Store
+
+# Secrets: never commit
+local.properties
+key.properties
+*.jks
+*.keystore
+env/*.properties
+
+# Claude Code: settings.json is shared, personal settings stay local
+.claude/settings.local.json
