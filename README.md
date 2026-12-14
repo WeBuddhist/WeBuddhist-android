@@ -50,6 +50,20 @@ of the **same** flavor share an ID and signing key, so installing one
 replaces the other, the same way the Play update will for users. Use this
 to test the Hive-to-Room data migration.
 
+### Choosing the backend separately
+
+The day-to-day setup, the same as the Flutter app's
+`flutter run --flavor prod -t lib/main_dev.dart`, is the **prod** flavor
+(installed as `org.pecha.app`) talking to the **dev** backend:
+
+```sh
+./gradlew installProdDebug -PwbEnv=dev
+```
+
+To make that the default, including runs from Android Studio, add
+`wb.env=dev` to `local.properties`. Accepted values are `dev`, `staging` and
+`prod`. Without it, each flavor uses its own backend.
+
 ## Structure
 
 ```
