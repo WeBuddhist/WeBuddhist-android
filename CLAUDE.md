@@ -1,0 +1,193 @@
+# CLAUDE.md
+
+Guidance for Claude Code working in this repository.
+
+## The app
+
+`WeBuddhist-android` is the native Android rewrite of WeBuddhist, a Buddhist
+learning and practice app. It replaces the Flutter app's Android build and
+ships as an **update to the same Play listing**, so the application IDs,
+signing keys and flavors below are fixed. The iOS app stays on Flutter.
+
+The Flutter app is the **behaviour reference**. When porting a feature, read
+how it works there first and match it, including edge cases, before
+improving on it.
+
+| | |
+|---|---|
+| Flutter reference repo | `../WeBuddhist-app` (GitHub: `WeBuddhist/WeBuddhist-app`) |
+| Flutter default branch for PRs | `develop` |
+| Background research | https://claude.ai/artifact/NoUT9qQ1MM7zJfAV1Y4SJH |
+
+`../WeBuddhist-app` is **read-only from here**. Never edit, format, commit,
+switch branches or run `pub get` / `flutter` commands in it. Reading it and
+read-only git (`git -C ../WeBuddhist-app log/show/diff`) are fine. It is
+reachable through `additionalDirectories` in `.claude/settings.json`.
+
+## Identity: do not change
+
+| Flavor | applicationId | App name |
+|---|---|---|
+| `dev` | `org.pecha.app.dev` | `[Dev] WeBuddhist` |
+| `staging` | `org.pecha.app.staging` | `[Stage] WeBuddhist` |
+| `prod` | `org.pecha.app` | `WeBuddhist` |
+
+- `namespace` is `org.pecha.app`.
+- Release builds use the **same upload keys** as the Flutter app. CI reads
+  them from `CM_KEYSTORE_PATH`, `CM_KEYSTORE_PASSWORD`, `CM_KEY_ALIAS`,
+  `CM_KEY_PASSWORD`; locally from an untracked `key.properties`
+  (`<flavor>.storeFile`, `.storePassword`, `.keyAlias`, `.keyPassword`).
+  Never commit keys or `key.properties`.
+- `versionCode` must be **higher than the last Flutter release on Play**
+  (Flutter `pubspec.yaml` was `2.52.0+105` on 2026-12-14; check Play Console
+  for the real latest). Play rejects a lower code, and users would not get the
+  update.
+- `minSdk` 23, to match the Flutter app.
+- Airbridge credentials come from `AIRBRIDGE_APP_NAME` / `AIRBRIDGE_SDK_TOKEN`
+  or `local.properties`, as in the Flutter `android/app/build.gradle.kts`.
+
+## Stack (proposed, confirm before relying on it)
+
+Kotlin, Jetpack Compose + Material 3, single activity, Navigation Compose,
+ViewModel + `StateFlow`, Hilt, Retrofit/OkHttp + kotlinx.serialization (or
+Ktor), Room + DataStore, Media3 (ExoPlayer + `MediaSessionService`), Coil,
+Firebase (Auth, Firestore, Messaging, Crashlytics, Analytics), WorkManager /
+AlarmManager. Tests: JUnit, Turbine, Compose UI tests, hand-written fakes.
+
+## Commands
+
+```sh
+./gradlew assembleDevDebug            # dev build
+./gradlew testDevDebugUnitTest        # unit tests
+./gradlew lint                        # Android lint
+```
+
+## Architecture
+
+Modules mirror the Flutter feature slices so a port can be traced 1:1:
+
+```
+app/                 single activity, navigation graph, DI root
+core/<area>/         network, auth, l10n, theme, storage, realtime, audio, notifications
+feature/<feature>/   data (API + DTOs + repository), domain, ui (screens, ViewModels)
+```
+
+Conventions carried over from the Flutter app:
+
+- Datasources throw; repositories catch and return a result type that maps
+  errors to a `Failure`, like Flutter's `ExceptionMapper.map(e, context: ...)`.
+- Pagination state keeps the `isLoading` / `isLoadingMore` / `hasMore` /
+  `skip` / `total` shape (Flutter canonical version:
+  `lib/features/connect/presentation/providers/connect_post_comments_providers.dart`).
+- Icons are Phosphor (the Flutter app uses a fork of `phosphor_flutter`),
+  not Material icons.
+- Colors come from the theme with a light/dark pair (Flutter:
+  `lib/core/theme/app_colors.dart`).
+- DTO parsing is defensive: missing fields fall back to empty values rather
+  than crashing.
+
+## Where things are in the Flutter reference
+
+| Port this | From `../WeBuddhist-app/` |
+|---|---|
+| Feature behaviour | `lib/features/<feature>/` (data / domain / presentation) |
+| Routes and deep links | `lib/core/config/router/app_router.dart`, `lib/core/deep_linking/`, `android/app/src/main/AndroidManifest.xml` |
+| Auth and token refresh | `docs/architecture/AUTH_IMPLEMENTATION.md`, `TOKEN_REFRESH_FLOW.md`, `GUEST_MODE_PERSISTENCE.md` |
+| Local-first caching | `docs/architecture/LOCAL_FIRST_ARCHITECTURE.md` |
+| Realtime | `lib/core/realtime/` (Firestore signals), `lib/features/recitation/data/datasource/recitation_live_client.dart` (WebSocket) |
+| Background audio | `lib/core/services/audio/audio_handler.dart` |
+| Fonts and Tibetan metrics | `assets/fonts/README.md`, `lib/core/theme/FONT_SYSTEM_GUIDE.md` |
+| Strings | `lib/core/l10n/app_*.arb`, `lib/core/l10n/tolgee/`, `docs/tolgee.md` |
+| Tests as behaviour spec | `test/features/<feature>/` |
+
+## Porting workflow
+
+1. Record the Flutter commit you port from in the PR description
+   (`git -C ../WeBuddhist-app rev-parse --short origin/develop`).
+2. Read the feature's Flutter code **and its tests**; the tests are the
+   clearest spec of edge cases.
+3. Confirm payloads against the live OpenAPI spec, not the Dart DTOs alone.
+4. Port, then list any behaviour you deliberately changed.
+
+To see what changed in Flutter since a feature was ported:
+
+```sh
+git -C ../WeBuddhist-app log --oneline <ported-hash>..origin/develop -- lib/features/<feature>
+```
+
+## API
+
+Same backend as the Flutter app; it needs no changes for this client.
+
+```sh
+curl -s https://api.webuddhist.com/api/v1/openapi.json
+curl -s https://api.webuddhist.com/api/v2/openapi.json
+```
+
+The root `/openapi.json` path returns 404. Prefer generating or checking
+models against the spec over copying field names from Dart. Known traps:
+chat room members carry `firstname` / `lastname` but no avatar (avatars only
+from `/chat/groups/{group_id}/people`); split unread counts are on
+`/api/v2/chat/rooms` as `unread: {TEXT, PRAYER}`.
+
+Realtime: Firestore documents are change *signals* (server timestamps saying
+when something changed, never what), at `chat_rooms/{id}`, `groups/{id}`,
+`groups/{id}/posts/{id}` and `app/events`; on a change, refetch over REST.
+Live recitation uses `WS /events/{event_id}/recitation/live`.
+
+## Localization
+
+**13 locales**: `en`, `bo` (Tibetan), `zh` (Traditional), `zh-Hans`, `hi`,
+`mr`, `mn`, `ne`, `th`, `my`, `vi`, `si`, `it`. The Flutter CLAUDE.md says
+six; that is out of date.
+
+- The shared **Tolgee** project is the source of truth for string text, and
+  it overrides bundled strings at runtime from `cdn-tolgee.webuddhist.com`.
+  Android string resources are compile-time, so strings go through a lookup
+  layer that checks the Tolgee override first, then the bundled value.
+- Keep the **same keys** as the Flutter ARBs so both apps share one Tolgee
+  project. Writing to Tolgee affects the live Flutter app: leave pushes to
+  the developer.
+
+## Tibetan
+
+- Ship the WeBuddhist font builds from `../WeBuddhist-app/assets/fonts/`
+  (`NotoSerifTibetanWB` 4 weights, `WBTibetanContent`, `WBTibetanUchen`) with
+  their OFL licence files. They have **rewritten vertical metrics**; never
+  swap in upstream files.
+- The metrics were tuned against Flutter's text engine. Check every Tibetan
+  screen on a device for clipped vowel signs and off-centre labels.
+- Render numbers in Tibetan digits when the locale is `bo` (Flutter:
+  `toTibetanDigits`).
+- Date and number formatting needs a fallback locale for `bo` (Flutter:
+  `intlFormatLocaleOf`). Check what Android ICU provides before copying the
+  workaround.
+
+## Transliteration
+
+On-device only; the backend will never serve it. Port
+`lib/features/reader/domain/transliteration/` (EWTS, Tibetan phonetics, Pali
+via `pali_script_convertor`) as pure Kotlin with its Flutter tests ported
+alongside. It applies only to library texts opened in the reader, not to
+typed plan content or home cards.
+
+## Data migration
+
+Existing users update in place, so the first launch must migrate what the
+Flutter app stored: Hive boxes (home, plans, mala, timers, notifications,
+user stats, screen cache), `shared_preferences`, and session tokens in
+`flutter_secure_storage`. Losing the session or plan progress on update is a
+release blocker.
+
+## Testing
+
+Hand-written fakes implementing the real interface; no mocking framework.
+Extract pure functions so logic can be tested without Compose.
+
+## Working rules
+
+- Never commit or push unless asked; leave changes uncommitted.
+- PRs target `develop`. Feature branches must not track `develop`
+  (`git switch -c <branch> --no-track`).
+- Write a plan in `.claude/plans/<feature>.plan.md` and get it approved
+  before implementing a feature.
