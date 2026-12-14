@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
@@ -25,8 +24,17 @@ val envKeys = listOf(
     "LEARN_TAB_ENABLED", "REELS_API_BASE_URL",
 )
 
+// The backend can differ from the flavor, like the Flutter workflow of
+// `flutter run --flavor prod -t lib/main_dev.dart` (app installed as
+// org.pecha.app, talking to the dev backend). Set it per build with
+// `-PwbEnv=dev`, or for every build, including Android Studio runs, with
+// `wb.env=dev` in local.properties. Unset: each flavor uses its own env file.
+val envOverride = ((findProperty("wbEnv") as String?) ?: localProperties.getProperty("wb.env"))
+    ?.trim()?.takeIf { it.isNotEmpty() }
+    ?.also { require(it in setOf("dev", "staging", "prod")) { "wbEnv must be dev, staging or prod, got '$it'" } }
+
 fun com.android.build.api.dsl.ApplicationProductFlavor.env(flavor: String) {
-    val p = props("env/$flavor.properties")
+    val p = props("env/${envOverride ?: flavor}.properties")
     envKeys.forEach { k ->
         val v = p.getProperty(k, "").trim().trim('"').replace("\\", "\\\\").replace("\"", "\\\"")
         buildConfigField("String", k, "\"$v\"")
@@ -35,7 +43,12 @@ fun com.android.build.api.dsl.ApplicationProductFlavor.env(flavor: String) {
 
 android {
     namespace = "org.pecha.app"
-    compileSdk = 36
+    // compileSdk only decides which APIs the code can see. targetSdk stays 36
+    // until the Android 17 behaviour changes are reviewed.
+    // Compose 1.13 needs API 37.1.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "org.pecha.app"
@@ -120,13 +133,10 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true // flavors set app_name; off by default since AGP 9
     }
 }
 

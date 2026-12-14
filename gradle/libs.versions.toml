@@ -1,17 +1,17 @@
 [versions]
-# AGP, Kotlin, google-services and Crashlytics match the Flutter app's
-# android/settings.gradle.kts, which builds on Gradle 9.1.
-agp = "8.11.1"
-kotlin = "2.2.20"
-googleServices = "4.4.3"
+# AGP 9 builds Kotlin itself (built-in Kotlin); the kotlin version below
+# pins the Kotlin Gradle plugin it uses and the Compose compiler plugin.
+agp = "9.5.3"
+kotlin = "2.4.21"
+googleServices = "4.6.0"
 crashlyticsPlugin = "3.0.8"
 desugarJdkLibs = "2.1.4"
-coreKtx = "1.18.0"
+coreKtx = "1.19.0"
 lifecycle = "2.10.0"
 activityCompose = "1.12.4"
-# Compose 1.12+ (BOM 2026.08.00 and later) needs AGP 9 and compileSdk 37.
-# Stay on 1.11 until the project moves to AGP 9.
-composeBom = "2026.06.01"
+# Compose 1.12 (BOM 2026.09.00). Compose 1.13 / Material 3 1.5 (BOM 2026.11.01
+# and later) raise minSdk to 24; staying here keeps minSdk 23 like the Flutter app.
+composeBom = "2026.09.00"
 # Firebase BoM 35 raises minSdk to 24; 34.x keeps minSdk 23 like the Flutter app.
 firebaseBom = "34.19.0"
 junit = "4.13.2"
