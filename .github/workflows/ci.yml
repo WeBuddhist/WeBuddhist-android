@@ -13,7 +13,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses SHA-256 object IDs, which actions/checkout cannot
+      # fetch ("couldn't find remote ref <sha>"). Plain git detects the format
+      # itself. GITHUB_REF is refs/heads/<branch> on push and
+      # refs/pull/<n>/merge on pull requests.
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --no-checkout "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git fetch --depth 1 origin "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
+          git log --oneline -1
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
