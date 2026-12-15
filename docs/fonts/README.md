@@ -33,3 +33,28 @@ python tool/patch_tibetan_font_metrics.py \
   --jomolhari <Jomolhari-Regular.ttf> \
   --out assets/fonts
 ```
+
+## Android notes
+
+In this repo the files live in `app/src/main/res/font/` under Android
+resource names: `noto_serif_tibetan_wb_{regular,medium,semibold,bold}.ttf`,
+`wb_tibetan_content.ttf`, `wb_tibetan_uchen.ttf`. The table above and the
+rebuild command describe the Flutter repo, where they were made.
+
+# Latin fonts
+
+Bundled so the interface and content text show in the right font on first
+launch, offline. The Flutter app downloads them at runtime with
+`google_fonts`.
+
+| Android resource | File | Source | Licence |
+| --- | --- | --- | --- |
+| `inter.ttf` | `Inter[opsz,wght].ttf` (variable) | github.com/google/fonts `ofl/inter` | `OFL-Inter.txt` |
+| `source_serif_4.ttf` | `SourceSerif4[opsz,wght].ttf` (variable) | github.com/google/fonts `ofl/sourceserif4` | `OFL-SourceSerif4.txt` |
+
+Unmodified upstream files, downloaded on 2026-12-14. Android 8+ picks each
+weight from the `wght` axis; Android 6 and 7 show the default instance with
+synthetic bold.
+
+The Noto Sans/Serif TC and SC fonts are not bundled (5–10 MB each). They come
+from the Google Play services font provider; see `core/theme/Fonts.kt`.
