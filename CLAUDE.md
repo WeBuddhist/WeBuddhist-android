@@ -42,17 +42,32 @@ reachable through `additionalDirectories` in `.claude/settings.json`.
   (Flutter `pubspec.yaml` was `2.52.0+105` on 2026-12-14; check Play Console
   for the real latest). Play rejects a lower code, and users would not get the
   update.
-- `minSdk` 23, to match the Flutter app.
+- `minSdk` 23, to match the Flutter app. Moving to 24 (newest Compose,
+  Firebase BoM 35, DataStore 1.3) is planned if Play Console shows Android 6
+  under about 0.5% of installs; until then keep the version pins in
+  `gradle/libs.versions.toml`.
 - Airbridge credentials come from `AIRBRIDGE_APP_NAME` / `AIRBRIDGE_SDK_TOKEN`
   or `local.properties`, as in the Flutter `android/app/build.gradle.kts`.
 
-## Stack (proposed, confirm before relying on it)
+## Stack (decided 2026-12-15)
 
-Kotlin, Jetpack Compose + Material 3, single activity, Navigation Compose,
-ViewModel + `StateFlow`, Hilt, Retrofit/OkHttp + kotlinx.serialization (or
-Ktor), Room + DataStore, Media3 (ExoPlayer + `MediaSessionService`), Coil,
-Firebase (Auth, Firestore, Messaging, Crashlytics, Analytics), WorkManager /
-AlarmManager. Tests: JUnit, Turbine, Compose UI tests, hand-written fakes.
+| Concern | Library | Flutter equivalent |
+|---|---|---|
+| UI | Kotlin, Jetpack Compose + Material 3, single activity | Flutter widgets |
+| Navigation | Navigation Compose | go_router |
+| State | ViewModel + `StateFlow` | Riverpod notifiers |
+| Dependency injection | Hilt | Riverpod providers |
+| Networking | Retrofit + OkHttp + kotlinx.serialization; OkHttp `Authenticator` for token refresh, OkHttp WebSocket for live recitation | Dio + interceptors |
+| Storage | Room (structured data), DataStore (settings), Keystore-backed storage (tokens) | Hive, shared_preferences, flutter_secure_storage |
+| Audio | Media3 (ExoPlayer + `MediaSessionService`) | audio_service + just_audio |
+| Images | Coil | cached_network_image |
+| Firebase | Auth, Firestore, Messaging, Crashlytics, Analytics | same projects |
+| Background | WorkManager / AlarmManager | flutter_local_notifications, workmanager |
+| Tests | JUnit, Turbine, Compose UI tests, hand-written fakes | flutter_test |
+
+Retrofit was chosen over Ktor because no Kotlin Multiplatform sharing with
+iOS or web is planned; revisit only if that changes. Libraries are added when
+the first feature needs them, not up front.
 
 ## Commands
 
