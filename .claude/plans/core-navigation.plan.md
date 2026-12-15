@@ -54,6 +54,13 @@ One commit each, in that order, as described in the issue.
   declared in `AppSlots`, `SlotContent<P>` filled from the owning feature's
   Hilt module (`@IntoMap @StringKey`), drawn with `SlotHost`; an unfilled
   slot draws nothing. `AppSlots` is empty until a port needs one.
+- Shared widgets in `:core:ui` (Flutter `lib/core/widgets`): `ErrorState`
+  with the cause read from the error (`LoadErrorKind` in `:core:common`),
+  `AvatarFallback`, `AudioControls` / `AudioProgressBar` (state in, taps
+  out; Media3 comes with the audio card), shimmer skeletons (plan list,
+  plan preview, tag grid), `NetworkImage` and `ResponsiveCoverImage` on
+  Coil 3.6.3 (3.7 needs minSdk 24), `ResponsiveImage` in `:core:common`.
+  Their Flutter tests are ported as pure-function tests.
 
 ## Deliberate changes from Flutter
 
@@ -73,3 +80,14 @@ One commit each, in that order, as described in the issue.
   - Airbridge stays off in a build without its credentials.
   - The Airbridge manifest host is always `webuddhist`, as every Flutter
     flavor sets it (it came from the credentials before).
+- Step 3, shared widgets:
+  - Audio controls take state and callbacks, not a player.
+  - Images: Coil sizes the decode from the layout, so Flutter's
+    `memCacheWidth` sums are gone; the disk cache is bounded at 250 MB
+    instead of 1,500 files / 60 days; there is no Hero (no shared-element
+    transitions yet).
+  - Skeletons draw their own shimmer instead of the skeletonizer package;
+    the tag grid's caption bone is drawn like the others.
+  - Icons are Phosphor (warning circle, retry, broken image), not Material.
+  - Not ported yet, each with its first user: the destructive confirmation
+    dialog, live indicators, logo label and plan progress bar.
