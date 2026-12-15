@@ -69,6 +69,14 @@ One commit each, in that order, as described in the issue.
   library clients, after auth and timezone, before retry. Signed-in
   entries are dropped when the account changes, by the rule of Flutter's
   `user_session_bootstrap` (`accountChanged` in `:core:auth`).
+- Services (Flutter `lib/core/services`), only those Flutter uses:
+  `:core:share` holds share links (`ShareUrlService`, `POST /share`, long
+  link on failure), the app share message (`AppShareService`), share
+  counts (`ShareCountService` for `GET /share/count` past the cache and
+  `POST /share/track` resent only when it never left the phone, and the
+  `ShareCounts` store shared by every screen). The force-update gate
+  (`:app/update`) checks Play's in-app update API at every resume in
+  release builds and blocks the app until updated.
 
 ## Deliberate changes from Flutter
 
@@ -109,3 +117,17 @@ One commit each, in that order, as described in the issue.
   - A per-request TTL (`cache_ttl`) is not ported: nothing in Flutter sets it.
   - The account rule also counts a switch between two full accounts
     (Flutter relied on sign-out in between).
+- Step 3, services:
+  - Not ported, because Flutter never uses them (no caller outside their
+    own files): `UpdateBanner`, `QrCodeBottomSheet` and
+    `BackgroundImageService` with its `verse-bg` images. Ported with the
+    first screen that needs them, if one does.
+  - Updates: Play's in-app update API instead of `upgrader`'s store
+    lookup; the button starts Play's full-screen update when Play allows
+    it, else opens the Play listing as Flutter did.
+  - Share counts: Flutter's `shareListCounts` (a Riverpod helper) is left
+    to the first list that needs it; `observe` is the same call.
+  - The short-link request uses the client's 30 s timeout (Flutter: 10 s
+    send timeout).
+  - `NetworkException` now says whether the request never left the phone
+    (`notSent`), which the share resend reads (Flutter read Dio's error type).

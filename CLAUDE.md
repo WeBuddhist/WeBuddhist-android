@@ -85,7 +85,7 @@ Modules mirror the Flutter feature slices so a port can be traced 1:1:
 
 ```
 app/                 single activity, NavHost, bottom bar, AppConfig from BuildConfig, debug screens
-core/<area>/         common, network, auth, migration, theme, l10n, ui, navigation, testing
+core/<area>/         common, network, auth, migration, theme, l10n, ui, navigation, deeplink, share, testing
 feature/<feature>/   data (API + DTOs + repository), domain, ui (screens, ViewModels)
 build-logic/         convention plugins: wb.android.library, .compose, wb.hilt, wb.android.feature
 ```

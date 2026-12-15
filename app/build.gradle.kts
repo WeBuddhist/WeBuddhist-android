@@ -153,6 +153,7 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":core:navigation"))
     implementation(project(":core:deeplink"))
+    implementation(project(":core:share"))
     implementation(project(":feature:auth"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:home"))
@@ -162,6 +163,7 @@ dependencies {
     implementation(project(":feature:learn"))
 
     implementation(libs.androidx.core.ktx)
+    implementation(libs.play.app.update)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))

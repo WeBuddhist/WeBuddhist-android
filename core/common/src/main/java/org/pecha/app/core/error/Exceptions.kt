@@ -12,7 +12,8 @@ import java.io.IOException
  */
 sealed class AppException(override val message: String) : IOException(message)
 
-class NetworkException(message: String) : AppException(message)
+/** [notSent]: the request never left the phone (no connection was made), so resending it cannot repeat it. */
+class NetworkException(message: String, val notSent: Boolean = false) : AppException(message)
 
 /** [statusCode]: the HTTP status, when the server answered (5xx or an unexpected one). */
 class ServerException(message: String, val statusCode: Int? = null) : AppException(message)

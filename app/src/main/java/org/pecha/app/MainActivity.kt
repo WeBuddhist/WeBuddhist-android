@@ -31,6 +31,8 @@ import org.pecha.app.core.navigation.SlotContent
 import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.l10n.ProvideL10n
 import org.pecha.app.debug.DebugScreens
+import org.pecha.app.update.ForceUpdate
+import org.pecha.app.update.ForceUpdateGate
 import org.pecha.app.feature.auth.data.ActivityHost
 import org.pecha.app.feature.auth.domain.AuthController
 import org.pecha.app.feature.auth.domain.SignInController
@@ -54,6 +56,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var config: AppConfig
 
+    /** Blocks the app while Play has a newer version (release builds). */
+    private lateinit var forceUpdate: ForceUpdate
+
     @Inject lateinit var deepLinks: DeepLinks
 
     @Inject lateinit var slotContents: Map<String, @JvmSuppressWildcards SlotContent<*>>
@@ -72,6 +77,7 @@ class MainActivity : ComponentActivity() {
         // before onboarding).
         installSplashScreen().setKeepOnScreenCondition { !themeLoaded || !authController.ready.value || !leftSplash }
         super.onCreate(savedInstanceState)
+        forceUpdate = ForceUpdate(this, config.debug)
         lifecycleScope.launch {
             // The first launch after the update moves the Flutter theme and
             // language over: read them after that.
@@ -120,8 +126,11 @@ class MainActivity : ComponentActivity() {
                 },
             )
         }
+        val updateRequired by forceUpdate.required.collectAsState()
         WeBuddhistTheme(themeMode = mode) {
-            AppNavHost(deps, onLeftSplash = { leftSplash = true })
+            ForceUpdateGate(required = updateRequired, onUpdate = forceUpdate::update) {
+                AppNavHost(deps, onLeftSplash = { leftSplash = true })
+            }
         }
     }
 
@@ -136,6 +145,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         // The SDK reports the Airbridge links it tracks (as Flutter's trackDeeplink).
         AirbridgeLinks.handleIntent(intent, deepLinks)
+        forceUpdate.check()
     }
 
     override fun onStart() {

@@ -185,11 +185,17 @@ class ErrorInterceptor : Interceptor {
         fun networkException(e: IOException, canceled: Boolean): NetworkException = when {
             canceled -> NetworkException("Request cancelled")
             e is SocketTimeoutException || (e is InterruptedIOException && e.message?.contains("timeout", true) == true) ->
-                NetworkException("Connection timeout")
+                NetworkException("Connection timeout", notSent = isConnectTimeout(e))
             e is UnknownHostException || e is ConnectException || e is NoRouteToHostException ->
-                NetworkException("No internet connection")
+                NetworkException("No internet connection", notSent = true)
             e is SSLException -> NetworkException("Invalid SSL certificate")
             else -> NetworkException("Network error")
+        }
+
+        /** OkHttp's timeout while connecting ("failed to connect to … after …", "connect timed out"), before anything is sent. */
+        private fun isConnectTimeout(e: IOException): Boolean {
+            val m = e.message ?: return false
+            return m.startsWith("failed to connect", ignoreCase = true) || m.contains("connect timed out", ignoreCase = true)
         }
     }
 }
