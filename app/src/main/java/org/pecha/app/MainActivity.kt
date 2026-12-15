@@ -19,16 +19,21 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
 import org.pecha.app.core.theme.ThemeMode
+import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
 import org.pecha.app.core.theme.wb
 import org.pecha.app.debug.ThemePreviewScreen
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @Inject lateinit var theme: ThemeModeController
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val theme = (application as WeBuddhistApplication).themeMode
         // One small DataStore read, so the first frame already uses the saved
         // theme rather than the phone's (Flutter awaits it in main() too).
         runBlocking { theme.ensureInitialized() }
