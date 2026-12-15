@@ -7,12 +7,6 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -22,21 +16,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.pecha.app.core.auth.AuthService
-import org.pecha.app.core.theme.ThemeMode
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
-import org.pecha.app.core.theme.wb
 import org.pecha.app.core.l10n.L10nController
 import org.pecha.app.core.l10n.ProvideL10n
 import org.pecha.app.debug.DebugScreens
 import org.pecha.app.feature.auth.data.ActivityHost
 import org.pecha.app.feature.auth.domain.AuthController
+import org.pecha.app.feature.auth.domain.SignInController
+import org.pecha.app.feature.onboarding.domain.OnboardingStatus
+import org.pecha.app.navigation.AppDeps
+import org.pecha.app.navigation.AppNavHost
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -48,14 +42,23 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var l10n: L10nController
 
+    @Inject lateinit var signIn: SignInController
+
+    @Inject lateinit var onboarding: OnboardingStatus
+
     private var themeLoaded by mutableStateOf(false)
+
+    /** The route guard has moved off the splash route: the first real screen is ready. */
+    private var leftSplash by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // The system splash stays up until the session is restored and the
         // saved theme and language are read, so the first frame is the right
         // screen in the right colours and words (Flutter awaits these before
-        // runApp too).
-        installSplashScreen().setKeepOnScreenCondition { !themeLoaded || !authController.ready.value }
+        // runApp too), and the route guard has somewhere to go (a new
+        // account's onboarding status is fetched first, so Home never flashes
+        // before onboarding).
+        installSplashScreen().setKeepOnScreenCondition { !themeLoaded || !authController.ready.value || !leftSplash }
         super.onCreate(savedInstanceState)
         lifecycleScope.launch {
             // The first launch after the update moves the Flutter theme and
@@ -77,15 +80,30 @@ class MainActivity : ComponentActivity() {
         val mode by theme.mode.collectAsState()
         val dark = mode.isDark(isSystemInDarkTheme())
         LaunchedEffect(dark) { applySystemBars(dark) }
-        if (BuildConfig.DEBUG) {
-            DebugScreens(
-                themeMode = mode,
-                onThemeMode = theme::setTheme,
-                onLanguage = l10n::setLanguage,
-                host = remember { ActivityHost(this) },
+        val host = remember { ActivityHost(this) }
+        val deps = remember {
+            AppDeps(
+                signIn = signIn,
+                session = authController.state,
+                sessionEvents = auth.events,
+                onboarding = onboarding,
+                host = host,
+                signOut = { authController.logout() },
+                learnEnabled = BuildConfig.LEARN_TAB_ENABLED.equals("true", ignoreCase = true),
+                debugScreens = if (BuildConfig.DEBUG) {
+                    {
+                        val current by theme.mode.collectAsState()
+                        WeBuddhistTheme(themeMode = current) {
+                            DebugScreens(themeMode = current, onThemeMode = theme::setTheme, onLanguage = l10n::setLanguage, host = host)
+                        }
+                    }
+                } else {
+                    null
+                },
             )
-        } else {
-            Placeholder(mode)
+        }
+        WeBuddhistTheme(themeMode = mode) {
+            AppNavHost(deps, onLeftSplash = { leftSplash = true })
         }
     }
 
@@ -103,16 +121,5 @@ class MainActivity : ComponentActivity() {
             SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         }
         enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
-    }
-}
-
-@Composable
-private fun Placeholder(mode: ThemeMode) {
-    WeBuddhistTheme(themeMode = mode) {
-        Scaffold(containerColor = MaterialTheme.wb.pageBackground) { padding ->
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Text("WeBuddhist", style = MaterialTheme.typography.headlineMedium)
-            }
-        }
     }
 }

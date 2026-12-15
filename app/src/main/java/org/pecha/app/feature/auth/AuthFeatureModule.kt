@@ -20,7 +20,12 @@ import org.pecha.app.feature.auth.data.ApiAccountDeleter
 import org.pecha.app.feature.auth.data.ApiCustomTokenSource
 import org.pecha.app.feature.auth.data.FirebaseAuthGatewayImpl
 import org.pecha.app.feature.auth.data.FirebaseSignInImpl
+import org.pecha.app.feature.auth.data.AuthServiceSignIn
 import org.pecha.app.feature.auth.domain.AuthController
+import org.pecha.app.feature.auth.domain.SignInController
+import org.pecha.app.feature.onboarding.data.OnboardingApi
+import org.pecha.app.feature.onboarding.data.hasSeenOnboarding
+import org.pecha.app.feature.onboarding.domain.OnboardingStatus
 import org.pecha.app.feature.auth.domain.LiveUpdatesSession
 import org.pecha.app.feature.auth.domain.SignOutHook
 import retrofit2.Retrofit
@@ -48,6 +53,21 @@ abstract class AuthFeatureModule {
             api: AccountApi,
             @AppScope scope: CoroutineScope,
         ): LiveUpdatesSession? = FirebaseAuthGatewayImpl.createOrNull(context)?.let { LiveUpdatesSession(ApiCustomTokenSource(api), it, scope) }
+
+        @Provides
+        @Singleton
+        fun signInController(auth: AuthService, prefs: AuthPrefs, @AppScope scope: CoroutineScope): SignInController =
+            SignInController(AuthServiceSignIn(auth, prefs, scope), scope)
+
+        @Provides
+        @Singleton
+        fun onboardingApi(@ApiV1 retrofit: Retrofit): OnboardingApi = retrofit.create(OnboardingApi::class.java)
+
+        /** Started here: it follows the session from the first launch on. */
+        @Provides
+        @Singleton
+        fun onboardingStatus(api: OnboardingApi, auth: AuthService, @AppScope scope: CoroutineScope): OnboardingStatus =
+            OnboardingStatus({ api.status().hasSeenOnboarding() }, auth.state, scope).also { it.start() }
 
         @Provides
         @Singleton
