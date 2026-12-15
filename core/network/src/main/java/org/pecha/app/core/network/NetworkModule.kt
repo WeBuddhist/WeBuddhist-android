@@ -9,6 +9,8 @@ import javax.inject.Qualifier
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.pecha.app.core.di.AppConfig
@@ -26,11 +28,10 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
  *
  * - **API** (`BASE_API_URL`, `/api/v1`, and its `/api/v2` twin): one OkHttp
  *   client; interceptors from outermost: errors → timezone → auth (bearer,
- *   refresh and replay) → network retry → logging. 30 s timeouts.
- * - **Library** (`LIBRARY_API_URL`): `X-API-Key`, no auth, no retry.
- *
- * The GET cache Flutter's `CacheInterceptor` adds is not ported yet (see
- * the core foundation plan).
+ *   refresh and replay) → GET cache → network retry → logging. 30 s
+ *   timeouts.
+ * - **Library** (`LIBRARY_API_URL`): `X-API-Key`, the same GET cache, no
+ *   auth, no retry.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -47,15 +48,21 @@ object NetworkModule {
         isLenient = true
     }
 
+    /** One GET cache for the API and library clients, as Flutter's `cacheInterceptorProvider`. */
     @Provides
     @Singleton
-    fun apiClient(tokens: TokenProvider, reactive: ReactiveAuth, config: AppConfig): OkHttpClient = OkHttpClient.Builder()
+    fun httpGetCache(): HttpGetCache = HttpGetCache()
+
+    @Provides
+    @Singleton
+    fun apiClient(tokens: TokenProvider, reactive: ReactiveAuth, config: AppConfig, cache: HttpGetCache): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .writeTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .addInterceptor(ErrorInterceptor())
         .addInterceptor(TimezoneInterceptor())
         .addInterceptor(AuthInterceptor(tokens, reactive))
+        .addInterceptor(HttpGetCache.Interceptor(cache, apiPathOf(config.baseApiUrl)))
         .addInterceptor(NetworkRetryInterceptor())
         .addInterceptor(logging(config.debug))
         .build()
@@ -73,7 +80,7 @@ object NetworkModule {
     @Provides
     @Singleton
     @LibraryApi
-    fun library(json: Json, config: AppConfig): Retrofit {
+    fun library(json: Json, config: AppConfig, cache: HttpGetCache): Retrofit {
         val key = config.libraryApiKey
         val client = OkHttpClient.Builder()
             .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
@@ -84,6 +91,7 @@ object NetworkModule {
                 val request = chain.request()
                 chain.proceed(if (key.isEmpty()) request else request.newBuilder().header("X-API-Key", key).build())
             }
+            .addInterceptor(HttpGetCache.Interceptor(cache) { it.encodedPath })
             .addInterceptor(logging(config.debug))
             .build()
         val base = config.libraryApiUrl.ifBlank { "https://library.webuddhist.com" }
@@ -92,6 +100,12 @@ object NetworkModule {
 
     /** `BASE_API_URL`, which ends in `/api/v1`, as a Retrofit base. */
     fun apiBaseV1(base: String): String = base.trimEnd('/') + "/"
+
+    /** Paths as the cache rules read them: relative to `BASE_API_URL` (`/api/v1`). */
+    fun apiPathOf(base: String): (HttpUrl) -> String {
+        val root = base.toHttpUrl().encodedPath.trimEnd('/').removeSuffix("/v1")
+        return { HttpGetCache.apiPath(it, root) }
+    }
 
     /** The `/api/v2` twin of `BASE_API_URL`. */
     fun apiBaseV2(base: String): String {

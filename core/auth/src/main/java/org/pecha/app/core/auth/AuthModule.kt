@@ -12,6 +12,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.error.NonFatals
+import org.pecha.app.core.network.HttpGetCache
 import org.pecha.app.core.network.NetworkModule
 import org.pecha.app.core.network.ReactiveAuth
 import org.pecha.app.core.network.TokenProvider
@@ -61,7 +62,8 @@ object AuthModule {
         prefs: AuthPrefs,
         migration: SessionMigration,
         firebase: FirebaseSignIn,
-    ): AuthService = AuthService(tokens, api, keys, prefs, migration, firebase = firebase)
+        cache: HttpGetCache,
+    ): AuthService = AuthService(tokens, api, keys, prefs, migration, firebase = firebase, onAccountChanged = cache::clearUserScoped)
 
     @Provides
     fun tokenProvider(auth: AuthService): TokenProvider = auth

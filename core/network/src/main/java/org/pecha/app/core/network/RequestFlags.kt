@@ -11,6 +11,8 @@ data class RequestFlags(
     val noRetry: Boolean = false,
     /** A 401 goes straight to the caller, without a token refresh (Flutter `no_auth_refresh`). */
     val noAuthRefresh: Boolean = false,
+    /** Neither read from nor stored in the GET cache (Flutter `no_cache`). */
+    val noCache: Boolean = false,
 )
 
 internal val okhttp3.Request.flags: RequestFlags

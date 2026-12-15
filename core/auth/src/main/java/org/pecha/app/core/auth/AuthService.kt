@@ -49,6 +49,20 @@ sealed interface SessionEvent {
     data object GuestNotAllowed : SessionEvent
 }
 
+/**
+ * Whether going from [previous] to [next] changes whose data the app may
+ * show: signing in or out (a guest account counts as signed in), or
+ * switching between a guest account and a full one, or between accounts.
+ * Flutter `user_session_bootstrap.dart`.
+ */
+fun accountChanged(previous: SessionState, next: SessionState): Boolean {
+    fun SessionState.signedIn() = this is SessionState.SignedIn || this is SessionState.GuestAccount
+    fun SessionState.userId() = (this as? SessionState.SignedIn)?.userId ?: (this as? SessionState.GuestAccount)?.userId
+    if (previous.signedIn() != next.signedIn()) return true
+    if (!next.signedIn()) return false
+    return previous::class != next::class || previous.userId() != next.userId()
+}
+
 /** Moves the Flutter app's session over, once, before anything reads it. */
 fun interface SessionMigration {
     suspend fun runOnce()
@@ -82,9 +96,17 @@ class AuthService(
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
     private val refreshTimeoutMillis: Long = 20_000,
     private val firebase: FirebaseSignIn = FirebaseSignIn.Unavailable,
+    /** Called when the account changes ([accountChanged]): drops the last account's cached responses. */
+    private val onAccountChanged: () -> Unit = {},
 ) : TokenProvider, ReactiveAuth {
     private val _state = MutableStateFlow<SessionState>(SessionState.Loading)
     val state: StateFlow<SessionState> = _state.asStateFlow()
+
+    private fun setState(next: SessionState) {
+        val previous = _state.value
+        _state.value = next
+        if (accountChanged(previous, next)) onAccountChanged()
+    }
 
     private val _events = MutableSharedFlow<SessionEvent>(extraBufferCapacity = 8)
     val events: SharedFlow<SessionEvent> = _events.asSharedFlow()
@@ -108,7 +130,7 @@ class AuthService(
         initLock.withLock {
             if (initialized) return
             migration.runOnce()
-            _state.value = readState()
+            setState(readState())
             initialized = true
         }
     }
@@ -262,7 +284,7 @@ class AuthService(
         runCatching { io { prefs.clearIdentity() } }.onFailure { Log.w(TAG, "Failed to clear identity markers: $it") }
         forgetPhoneCodes()
         scope.launch { firebase.signOutProviders() }
-        _state.value = SessionState.SignedOut
+        setState(SessionState.SignedOut)
     }
 
     /** The stored tokens as they are, without renewing (debug screen). */
@@ -281,7 +303,7 @@ class AuthService(
 
     /** Puts [state] on the flow. For startup, which decides it from more than the store. */
     fun publish(state: SessionState) {
-        _state.value = state
+        setState(state)
     }
 
     /**
@@ -472,7 +494,7 @@ class AuthService(
                 prefs.currentUserId = userId
             }
         }.onFailure { Log.w(TAG, "Failed to store the sign-in markers: $it") }
-        _state.value = SessionState.SignedIn(userId)
+        setState(SessionState.SignedIn(userId))
         Log.i(TAG, "Signed in with $method; session tokens stored")
         return session
     }
@@ -525,7 +547,7 @@ class AuthService(
     /** Goes on as a guest without an account. */
     suspend fun continueAsGuest() {
         io { prefs.isGuestMode = true }
-        _state.value = SessionState.LocalGuest
+        setState(SessionState.LocalGuest)
     }
 
     /**
@@ -547,7 +569,7 @@ class AuthService(
             }
             tokens.write(guest.tokens)
             runCatching { io { prefs.currentUserId = guest.userId } }
-            _state.value = SessionState.GuestAccount(guest.userId)
+            setState(SessionState.GuestAccount(guest.userId))
             return guest
         } catch (e: CancellationException) {
             throw e
@@ -599,7 +621,7 @@ class AuthService(
         generation.incrementAndGet()
         runCatching { tokens.clear() }.onFailure { Log.w(TAG, "Failed to clear the guest session: $it") }
         runCatching { io { prefs.isGuestAccount = false } }
-        _state.value = SessionState.LocalGuest
+        setState(SessionState.LocalGuest)
     }
 
     /** One readable [AuthException] per failure, carrying no token or number. */

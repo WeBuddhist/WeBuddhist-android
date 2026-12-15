@@ -61,6 +61,14 @@ One commit each, in that order, as described in the issue.
   plan preview, tag grid), `NetworkImage` and `ResponsiveCoverImage` on
   Coil 3.6.3 (3.7 needs minSdk 24), `ResponsiveImage` in `:core:common`.
   Their Flutter tests are ported as pure-function tests.
+- GET cache (`HttpGetCache` in `:core:network`, Flutter
+  `CacheInterceptor`): in memory, 200 entries LRU, 5 minutes; keyed by
+  bearer scope, host, path, sorted query and `X-Timezone`; never the
+  person's own paths; `RequestFlags(noCache = true)` opts out; a
+  successful write drops the GETs it makes stale; shared by the API and
+  library clients, after auth and timezone, before retry. Signed-in
+  entries are dropped when the account changes, by the rule of Flutter's
+  `user_session_bootstrap` (`accountChanged` in `:core:auth`).
 
 ## Deliberate changes from Flutter
 
@@ -91,3 +99,13 @@ One commit each, in that order, as described in the issue.
   - Icons are Phosphor (warning circle, retry, broken image), not Material.
   - Not ported yet, each with its first user: the destructive confirmation
     dialog, live indicators, logo label and plan progress bar.
+
+- Step 3, GET cache:
+  - A write drops the stale GETs in every API version, not only its own
+    (Flutter matched the version prefix too); broader, never staler.
+  - The key holds the host, so the library and API clients can never mix.
+  - Only JSON and text bodies are kept, so a file or audio response is
+    never buffered in memory.
+  - A per-request TTL (`cache_ttl`) is not ported: nothing in Flutter sets it.
+  - The account rule also counts a switch between two full accounts
+    (Flutter relied on sign-out in between).
