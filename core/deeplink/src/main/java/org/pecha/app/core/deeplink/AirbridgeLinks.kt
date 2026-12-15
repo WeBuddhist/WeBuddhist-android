@@ -2,6 +2,8 @@ package org.pecha.app.core.deeplink
 
 import android.app.Application
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import co.ab180.airbridge.Airbridge
 import co.ab180.airbridge.AirbridgeLogLevel
@@ -18,6 +20,13 @@ import co.ab180.airbridge.AirbridgeOptionBuilder
 object AirbridgeLinks {
     private const val TAG = "AirbridgeLinks"
     private var started = false
+
+    /** [DeepLinks] is main-thread only; the SDK may call back on any thread. */
+    private val main = Handler(Looper.getMainLooper())
+
+    private fun onMain(block: () -> Unit) {
+        if (Looper.myLooper() == Looper.getMainLooper()) block() else main.post(block)
+    }
 
     /** Starts the SDK in `Application.onCreate`. Without credentials (a local build without them) it stays off. */
     fun initialize(app: Application, appName: String, sdkToken: String, links: DeepLinks) {
@@ -39,17 +48,17 @@ object AirbridgeLinks {
         )
         started = true
         Airbridge.handleDeferredDeeplink(
-            onSuccess = { uri -> uri?.let { links.onAirbridgeLink(it.toString()) } },
+            onSuccess = { uri -> uri?.let { onMain { links.onAirbridgeLink(it.toString()) } } },
             onFailure = { Log.d(TAG, "Deferred deep link failed: ${it.localizedMessage}") },
         )
     }
 
-    /** Hands the activity's intent to the SDK; call from `onResume`, as the SDK asks. */
+    /** Hands an intent to the SDK; call from `onResume`, as the SDK asks, once per intent (see `MainActivity`). */
     fun handleIntent(intent: Intent?, links: DeepLinks) {
         if (!started || intent == null) return
         Airbridge.handleDeeplink(
             intent = intent,
-            onSuccess = { uri -> links.onAirbridgeLink(uri.toString()) },
+            onSuccess = { uri -> onMain { links.onAirbridgeLink(uri.toString()) } },
             onFailure = { Log.d(TAG, "Deep link failed: ${it.localizedMessage}") },
         )
     }

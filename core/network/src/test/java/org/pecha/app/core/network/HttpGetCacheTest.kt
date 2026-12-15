@@ -180,4 +180,14 @@ class HttpGetCacheTest {
         assertEquals("HIT", response.header(HttpGetCache.CACHE_HEADER))
         response.close()
     }
+
+    @Test
+    fun `a signed-in response in flight across an account change is not kept`() {
+        val before = cache.currentGeneration
+        cache.clearUserScoped() // the account changed while the request was out
+        cache.put("auth|host/groups", "/groups", "a".toByteArray(), null, startedIn = before)
+        assertEquals(0, cache.size)
+        cache.put("anon|host/groups", "/groups", "a".toByteArray(), null, startedIn = before)
+        assertEquals(1, cache.size)
+    }
 }

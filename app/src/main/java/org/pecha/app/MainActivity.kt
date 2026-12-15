@@ -56,6 +56,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var config: AppConfig
 
+    /** The current intent's link went to [deepLinks] and the Airbridge SDK; kept across recreation. */
+    private var intentHandled = false
+
     /** Blocks the app while Play has a newer version (release builds). */
     private lateinit var forceUpdate: ForceUpdate
 
@@ -86,9 +89,11 @@ class MainActivity : ComponentActivity() {
             l10n.ensureInitialized()
             themeLoaded = true
         }
-        // The link the app was opened with; not again when the activity is
-        // recreated (rotation, process restore), which would reopen it.
-        if (savedInstanceState == null) deepLinks.onAppLink(intent?.dataString)
+        // The link the app was opened with, once: not again when the activity
+        // is recreated (rotation, process restore), nor when Recents relaunches
+        // the app with the intent it was first opened with.
+        intentHandled = savedInstanceState?.getBoolean(KEY_INTENT_HANDLED) == true || launchedFromHistory(intent)
+        if (!intentHandled) deepLinks.onAppLink(intent?.dataString)
         setContent {
             val language by l10n.language.collectAsState()
             val strings by l10n.strings.collectAsState()
@@ -134,17 +139,29 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_INTENT_HANDLED, intentHandled)
+    }
+
+    private fun launchedFromHistory(intent: Intent?) =
+        intent != null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+
     /** A link while the app is running (singleTask). */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        intentHandled = false
         deepLinks.onAppLink(intent.dataString)
     }
 
     override fun onResume() {
         super.onResume()
-        // The SDK reports the Airbridge links it tracks (as Flutter's trackDeeplink).
-        AirbridgeLinks.handleIntent(intent, deepLinks)
+        // The SDK reports the Airbridge links it tracks (as Flutter's
+        // trackDeeplink), once per intent: resuming again (back from the
+        // background, after rotation) would reopen the same link.
+        if (!intentHandled) AirbridgeLinks.handleIntent(intent, deepLinks)
+        intentHandled = true
         forceUpdate.check()
     }
 
@@ -162,5 +179,9 @@ class MainActivity : ComponentActivity() {
             SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         }
         enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+    }
+
+    private companion object {
+        const val KEY_INTENT_HANDLED = "wb.intentHandled"
     }
 }

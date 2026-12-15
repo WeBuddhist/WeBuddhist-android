@@ -29,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,7 +54,8 @@ import org.pecha.app.core.theme.AppColors
  * - Checked at every resume ([check]), so a release published while the
  *   app is open, or a check that failed at launch, still lands.
  * - Never in a debug build, whose version is ahead of or behind the store.
- * - An install not from Play, or no Play services, reads as no update.
+ * - An install not from Play, or no Play services, reads as no update; a
+ *   failed check keeps the last answer.
  */
 class ForceUpdate(private val activity: ComponentActivity, private val debug: Boolean) {
     private val manager: AppUpdateManager by lazy { AppUpdateManagerFactory.create(activity) }
@@ -75,8 +75,10 @@ class ForceUpdate(private val activity: ComponentActivity, private val debug: Bo
                     info = latest
                     _required.value = isUpdateRequired(latest.updateAvailability(), debug)
                 }
-                .addOnFailureListener { _required.value = false }
-        }.onFailure { _required.value = false }
+                // A failed check (offline, Play busy) keeps the last answer, so a
+                // gate that is up cannot be lifted by going offline.
+                .addOnFailureListener { }
+        }
     }
 
     /** Play's full-screen update when it allows one, else the Play listing (Flutter opened the store). */
@@ -107,41 +109,41 @@ class ForceUpdate(private val activity: ComponentActivity, private val debug: Bo
 }
 
 /**
- * Draws [content] and, while [required], a modal on top that cannot be
- * dismissed: back is swallowed, and the screens behind it take no taps,
- * focus or accessibility. It sits above the NavHost, so no navigation can
- * remove it. Flutter `ForceUpdateGate` + `ForceUpdateDialog`.
+ * Draws [content], or, while [required], only a modal that cannot be
+ * dismissed: back is swallowed. Nothing of the app is drawn under it, so no
+ * screen, sheet or dialog of the app can be used past it (sheets and
+ * dialogs open in windows of their own, above anything drawn here). The
+ * app is unusable until it is updated anyway, so dropping its screens
+ * loses nothing. Flutter `ForceUpdateGate` + `ForceUpdateDialog`.
  */
 @Composable
 fun ForceUpdateGate(required: Boolean, onUpdate: () -> Unit, content: @Composable () -> Unit) {
-    Box(Modifier.fillMaxSize()) {
-        // The same tree in both states, so the NavHost is never rebuilt.
-        Box(if (required) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) { content() }
-        if (required) {
-            BackHandler(enabled = true) {}
-            val strings = LocalWbStrings.current
-            Box(
-                Modifier.fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.54f))
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
-                contentAlignment = Alignment.Center,
-            ) {
-                Surface(shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(32.dp), tonalElevation = 6.dp) {
-                    Column(Modifier.padding(24.dp)) {
-                        Text(strings.force_update_title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-                        Spacer(Modifier.height(16.dp))
-                        Text(strings.force_update_message, style = MaterialTheme.typography.bodyMedium)
-                        Spacer(Modifier.height(24.dp))
-                        Button(
-                            onClick = onUpdate,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            contentPadding = PaddingValues(vertical = 14.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.primaryDark, contentColor = AppColors.onPrimary),
-                        ) {
-                            Text(strings.force_update_button, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                        }
-                    }
+    if (!required) {
+        content()
+        return
+    }
+    BackHandler(enabled = true) {}
+    val strings = LocalWbStrings.current
+    Box(
+        Modifier.fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.54f))
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Surface(shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(32.dp), tonalElevation = 6.dp) {
+            Column(Modifier.padding(24.dp)) {
+                Text(strings.force_update_title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+                Spacer(Modifier.height(16.dp))
+                Text(strings.force_update_message, style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(24.dp))
+                Button(
+                    onClick = onUpdate,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    contentPadding = PaddingValues(vertical = 14.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.primaryDark, contentColor = AppColors.onPrimary),
+                ) {
+                    Text(strings.force_update_button, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
             }
         }

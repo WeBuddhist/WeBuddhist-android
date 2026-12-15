@@ -3,6 +3,8 @@ package org.pecha.app.core.navigation
 import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
 
 /**
@@ -21,12 +23,21 @@ class FeatureRoutes internal constructor(private val builder: NavGraphBuilder) {
     /** The patterns claimed so far, in order. */
     val patterns: Set<String> get() = claims.patterns
 
-    /** Draws [pattern] (one of [AppRoutes.all]) with [content], which gets the route's arguments. */
+    /** Draws [pattern] (one of [AppRoutes.all]) with [content], which gets the route's arguments; the query is in [queryOf]. */
     fun screen(pattern: String, content: @Composable (args: Bundle?) -> Unit) {
         claims.claim(pattern)
-        builder.composable(navRouteOf(pattern)) { entry -> content(entry.arguments) }
+        builder.composable(navDestinationOf(pattern), arguments = queryArgument) { entry -> content(entry.arguments) }
     }
 }
+
+/** Every route takes the location's query, optional ([QUERY_ARG]). */
+private val queryArgument = listOf(
+    navArgument(QUERY_ARG) {
+        type = NavType.StringType
+        nullable = true
+        defaultValue = null
+    },
+)
 
 /** Which feature draws which route: each route of [AppRoutes.all] at most once. */
 internal class RouteClaims {
@@ -53,7 +64,7 @@ fun NavGraphBuilder.appRoutes(
 ): Set<String> {
     val routes = FeatureRoutes(this).apply(graphs)
     AppRoutes.all.filter { it.pattern !in routes.patterns }.forEach { route ->
-        composable(navRouteOf(route.pattern)) { entry -> placeholder(route, entry.arguments) }
+        composable(navDestinationOf(route.pattern), arguments = queryArgument) { entry -> placeholder(route, entry.arguments) }
     }
     return routes.patterns
 }

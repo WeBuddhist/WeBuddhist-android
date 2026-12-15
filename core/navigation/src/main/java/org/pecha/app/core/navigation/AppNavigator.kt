@@ -36,7 +36,7 @@ class AppNavigator internal constructor(
             redirected = true
         }
         if (AppRoutes.routeOf(target) == null) target = AppRoutes.HOME
-        nav.navigate(navPathOf(target)) {
+        nav.navigate(navTargetOf(target)) {
             if (replace || redirected) popUpTo(nav.graph.id) { inclusive = true }
             launchSingleTop = true
         }
@@ -63,5 +63,42 @@ class AppNavigatorHolder {
 /** A route pattern as Navigation Compose writes it: `/home/series/:id` → `home/series/{id}`. */
 fun navRouteOf(pattern: String) = pattern.removePrefix("/").replace(Regex(":(\\w+)"), "{$1}")
 
-/** A location as Navigation Compose navigates to it: no leading slash, no query (feature screens read theirs once ported). */
+/** A location's path as Navigation Compose writes it: no leading slash, no query. */
 fun navPathOf(location: String) = AppRoutes.pathOf(location).removePrefix("/")
+
+/**
+ * The argument that carries a location's query (`segment`, `presetId`,
+ * `poemId`, `from`, …) to its screen: routes are declared by path only, so
+ * the whole query travels as one optional argument. Read it with [queryOf].
+ */
+const val QUERY_ARG = "wbQuery"
+
+/** The destination [pattern] is registered under: its path, and the optional [QUERY_ARG]. */
+fun navDestinationOf(pattern: String) = navRouteOf(pattern) + "?$QUERY_ARG={$QUERY_ARG}"
+
+/** Where Navigation Compose goes for [location]: its path, and its query (if any) in [QUERY_ARG]. */
+fun navTargetOf(location: String): String {
+    val path = navPathOf(location)
+    val query = location.substringBefore('#').substringAfter('?', "")
+    return if (query.isEmpty()) path else "$path?$QUERY_ARG=${encodeComponent(query)}"
+}
+
+/** The query parameters of the location a screen was opened with: `/reader/t1?segment=s9` → `{segment=s9}`. */
+fun queryOf(args: android.os.Bundle?): Map<String, String> = parseQuery(args?.getString(QUERY_ARG))
+
+/** `a=1&b=x%20y` → `{a=1, b=x y}`; the first value of a repeated key wins. */
+fun parseQuery(query: String?): Map<String, String> {
+    if (query.isNullOrEmpty()) return emptyMap()
+    val out = linkedMapOf<String, String>()
+    for (part in query.split('&')) {
+        if (part.isEmpty()) continue
+        val key = decodeComponent(part.substringBefore('='))
+        if (key.isNotEmpty() && key !in out) out[key] = decodeComponent(part.substringAfter('=', ""))
+    }
+    return out
+}
+
+/** Percent-encodes everything but unreserved characters (spaces as `%20`, never `+`, which Navigation would keep). */
+private fun encodeComponent(value: String) = java.net.URLEncoder.encode(value, "UTF-8").replace("+", "%20")
+
+private fun decodeComponent(value: String) = runCatching { java.net.URLDecoder.decode(value, "UTF-8") }.getOrDefault(value)

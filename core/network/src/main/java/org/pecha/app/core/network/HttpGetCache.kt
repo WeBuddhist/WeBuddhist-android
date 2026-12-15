@@ -33,6 +33,9 @@ class HttpGetCache(
 ) {
     internal class Entry(val path: String, val body: ByteArray, val contentType: MediaType?, val expiresAt: Long)
 
+    /** Bumped by [clearUserScoped]: a signed-in response that was in flight across it is not stored. */
+    @Volatile private var generation = 0
+
     /** In access order: the first key is the least recently used. */
     private val entries = LinkedHashMap<String, Entry>(16, 0.75f, true)
 
@@ -45,7 +48,9 @@ class HttpGetCache(
         entry
     }
 
-    internal fun put(key: String, path: String, body: ByteArray, contentType: MediaType?) = synchronized(entries) {
+    internal fun put(key: String, path: String, body: ByteArray, contentType: MediaType?, startedIn: Int = generation) = synchronized(entries) {
+        // Sent for an account that has since changed: it may be the last account's data.
+        if (key.startsWith(AUTH_SCOPE) && startedIn != generation) return
         entries.remove(key)
         entries[key] = Entry(path, body, contentType, now() + TTL_MILLIS)
         if (entries.size > maxEntries) {
@@ -67,7 +72,12 @@ class HttpGetCache(
      * account switch, so the next account never sees the last one's. Public
      * (anonymous) responses are kept.
      */
-    fun clearUserScoped() = synchronized(entries) { entries.keys.removeAll { it.startsWith(AUTH_SCOPE) } }
+    fun clearUserScoped() = synchronized(entries) {
+        generation++
+        entries.keys.removeAll { it.startsWith(AUTH_SCOPE) }
+    }
+
+    internal val currentGeneration: Int get() = generation
 
     /** Drops the responses under [path], in both scopes and any API version. */
     fun invalidate(path: String) = synchronized(entries) {
@@ -101,12 +111,13 @@ class HttpGetCache(
                         .build()
                 }
             }
+            val startedIn = cache.currentGeneration
             val response = chain.proceed(request)
             if (method in MUTATIONS && response.code in 200..299) relatedPaths(path).forEach(cache::invalidate)
             if (key == null || response.code != 200 || !isBuffered(response)) return response
             val type = response.body.contentType()
             val bytes = response.body.bytes()
-            cache.put(key, path, bytes, type)
+            cache.put(key, path, bytes, type, startedIn)
             return response.newBuilder().body(bytes.toResponseBody(type)).build()
         }
 

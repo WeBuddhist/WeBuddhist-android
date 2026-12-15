@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.pecha.app.core.navigation.queryOf
 import org.pecha.app.core.navigation.AppRoutes
 import org.pecha.app.core.navigation.LocalAppNavigator
 import org.pecha.app.core.theme.wb
@@ -27,7 +28,8 @@ import org.pecha.app.core.ui.icons.PhosphorIcon
 @Composable
 internal fun FeaturePlaceholder(route: AppRoutes.Route, args: Bundle?) {
     val navigator = LocalAppNavigator.current
-    val params = args?.keySet()?.filter { route.pattern.contains(":$it") }?.joinToString { "$it = ${args.getString(it)}" }.orEmpty()
+    val pathArgs = args?.keySet()?.filter { route.pattern.contains(":$it") }?.map { "$it = ${args.getString(it)}" }.orEmpty()
+    val params = (pathArgs + queryOf(args).map { (k, v) -> "$k = $v" }).joinToString()
     Column(Modifier.fillMaxSize().background(MaterialTheme.wb.pageBackground).statusBarsPadding()) {
         IconButton(onClick = navigator::back, modifier = Modifier.padding(4.dp)) { PhosphorIcon(Ph.arrowLeft, contentDescription = null) }
         Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -42,7 +42,7 @@ import org.pecha.app.core.navigation.LocalSlots
 import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.navigation.RouteGuard
 import org.pecha.app.core.navigation.appRoutes
-import org.pecha.app.core.navigation.navRouteOf
+import org.pecha.app.core.navigation.navDestinationOf
 import org.pecha.app.core.theme.WbSnackbar
 import org.pecha.app.core.theme.wb
 import org.pecha.app.feature.auth.domain.SignInController
@@ -80,7 +80,7 @@ class AppDeps(
     val debugScreens: (@Composable () -> Unit)?,
 )
 
-private val routesByNavRoute = AppRoutes.all.associateBy { navRouteOf(it.pattern) }
+private val routesByNavRoute = AppRoutes.all.associateBy { navDestinationOf(it.pattern) }
 
 /**
  * The app: every route, the guard that decides between them, the bottom bar,
@@ -157,7 +157,7 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
                 if (AppRoutes.showsBottomBar(current)) {
                     BottomBar(tab, deps.learnEnabled, connectHasUnread = false) { picked ->
                         // Flutter: pop the shell stack and go to /home, then show the tab.
-                        if (current?.pattern != AppRoutes.HOME && !nav.popBackStack(navRouteOf(AppRoutes.HOME), inclusive = false)) navigator.go(AppRoutes.HOME)
+                        if (current?.pattern != AppRoutes.HOME && !nav.popBackStack(navDestinationOf(AppRoutes.HOME), inclusive = false)) navigator.go(AppRoutes.HOME)
                         tab = picked
                     }
                 }
@@ -165,7 +165,7 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
             contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
-                NavHost(nav, startDestination = navRouteOf(AppRoutes.SPLASH)) {
+                NavHost(nav, startDestination = navDestinationOf(AppRoutes.SPLASH)) {
                     // Each feature module draws its own routes; the rest get a placeholder.
                     appRoutes(placeholder = { route, args -> FeaturePlaceholder(route, args) }) {
                         screen(AppRoutes.SPLASH) { Box(Modifier.fillMaxSize().background(MaterialTheme.wb.pageBackground)) }
