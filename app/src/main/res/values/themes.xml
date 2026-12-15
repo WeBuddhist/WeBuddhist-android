@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.WeBuddhist" parent="android:Theme.Material.Light.NoActionBar" />
+    <!--
+      Window and launch screen colours, so the system splash and the first
+      frame match the Compose theme (core/theme) instead of flashing white.
+      values-night holds the dark pair.
+    -->
+    <style name="Theme.WeBuddhist" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/wb_page_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>
