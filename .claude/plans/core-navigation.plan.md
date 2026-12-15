@@ -33,8 +33,18 @@ OpenAPI spec, deliberate changes listed.
 
 ## 2. Deep links and Airbridge
 
-Port `core/deep_linking` as pure Kotlin with its tests; Flutter's intent
-filters; pending link through the guard; Airbridge SDK init.
+- `:core:deeplink`: `DeepLinkRouter` (Flutter `DeepLinkRouter`, branch for
+  branch), `DeepLinkUrlBuilder`, `SpaceEntryLink`, and `DeepLinks` (Flutter
+  `AppLinksDeepLinkService` + `AirbridgeDeepLinkService`: carried links,
+  repeat windows, wait for the splash). Plain JVM `Link` parsing, so all of
+  it is unit-tested; Flutter's router, URL builder, space entry, Airbridge,
+  launch hold, in-app and analytics tests ported (49 tests).
+- `RouteGuard` gets the space entry branch (`spaceEntryLocation`), with
+  Flutter's guard cases.
+- Manifest: Flutter's four intent filters, `singleTask` as in Flutter.
+  `MainActivity` feeds `onCreate` / `onNewIntent` links, `onResume` hands
+  the intent to the Airbridge SDK; the app starts the SDK (4.12.1, as the
+  Flutter plugin) with the options of Flutter's `airbridge.json`.
 
 ## 3. Slots, shared widgets, GET cache, services
 
@@ -42,4 +52,19 @@ One commit each, in that order, as described in the issue.
 
 ## Deliberate changes from Flutter
 
-- None in step 1 (structure only).
+- Step 1: none (structure only).
+- Step 2:
+  - go_router `extra` becomes query parameters on the location (reader
+    `segment`, mala `presetId`, poems `poemId`, `from=deep_link`), since
+    routes here are strings; they also survive process death.
+  - Not ported yet, with hooks left in `DeepLinks`: the space entry
+    coordinator (joins spaces and events; needs group, event and onboarding
+    features), the plan and reel openers (plan links fall back to My
+    Practices and reel links to Home, as Flutter does without them),
+    `deep_link_opened` and Airbridge install attribution (no analytics
+    layer yet).
+  - Links that arrive during the splash wait in order; Flutter keeps the
+    last one per service before its router exists.
+  - Airbridge stays off in a build without its credentials.
+  - The Airbridge manifest host is always `webuddhist`, as every Flutter
+    flavor sets it (it came from the credentials before).

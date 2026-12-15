@@ -130,4 +130,33 @@ class RouteGuardTest {
     fun `every pattern is unique`() {
         assertEquals(AppRoutes.all.size, AppRoutes.all.map { it.pattern }.toSet().size)
     }
+
+    // Space entry links (#1274), from Flutter route_guard_test.
+    private val entry = "/home/events/evt1?from=deep_link"
+
+    private fun goEntry(path: String, state: GuardState, location: String = path) =
+        RouteGuard.redirect(path, state, { pending }, { pending = it }, location, spaceEntryLocation = entry)
+
+    @Test
+    fun `a space entry link keeps a signed-out user on its event page`() {
+        assertNull(goEntry(AppRoutes.GROUP_EVENT, signedOut, entry))
+        // Without one, the event page needs an account.
+        assertEquals(AppRoutes.LOGIN, go(AppRoutes.GROUP_EVENT, signedOut, entry))
+    }
+
+    @Test
+    fun `a new account stays on the space entry event page, and login or onboarding lead to it`() {
+        val newAccount = account.copy(onboarded = false)
+        assertNull(goEntry(AppRoutes.GROUP_EVENT, newAccount, entry))
+        assertEquals(entry, goEntry(AppRoutes.LOGIN, newAccount))
+        assertEquals(entry, goEntry(AppRoutes.ONBOARDING, newAccount))
+        assertEquals(entry, goEntry(AppRoutes.SPLASH, newAccount))
+        // Elsewhere, onboarding first; from there to the event.
+        assertEquals(AppRoutes.ONBOARDING, goEntry(AppRoutes.HOME, newAccount))
+    }
+
+    @Test
+    fun `a guest at login is not sent to the space entry event page`() {
+        assertEquals(AppRoutes.HOME, goEntry(AppRoutes.LOGIN, localGuest))
+    }
 }

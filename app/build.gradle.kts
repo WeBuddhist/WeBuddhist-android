@@ -78,7 +78,10 @@ android {
             ?: localProperties.getProperty("airbridge.app.token", "")
         buildConfigField("String", "AIRBRIDGE_APP_NAME", "\"$airbridgeName\"")
         buildConfigField("String", "AIRBRIDGE_SDK_TOKEN", "\"$airbridgeToken\"")
-        manifestPlaceholders["airbridgeAppName"] = airbridgeName
+        // The link hosts ({name}.airbridge.io, .abr.ge): "webuddhist" in every
+        // Flutter flavor, so a build without Airbridge credentials still
+        // registers the right ones.
+        manifestPlaceholders["airbridgeAppName"] = "webuddhist"
         resValue("string", "app_name", "WeBuddhist")
     }
 
@@ -149,6 +152,7 @@ dependencies {
     implementation(project(":core:l10n"))
     implementation(project(":core:ui"))
     implementation(project(":core:navigation"))
+    implementation(project(":core:deeplink"))
     implementation(project(":feature:auth"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:home"))

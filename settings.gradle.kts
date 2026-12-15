@@ -18,6 +18,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // The Airbridge SDK only.
+        maven("https://sdk-download.airbridge.io/maven") {
+            content { includeGroup("io.airbridge") }
+        }
     }
 }
 
@@ -33,6 +37,7 @@ include(":core:theme")
 include(":core:l10n")
 include(":core:ui")
 include(":core:navigation")
+include(":core:deeplink")
 include(":core:testing")
 
 // Features: one module per Flutter slice (lib/features/<name>).

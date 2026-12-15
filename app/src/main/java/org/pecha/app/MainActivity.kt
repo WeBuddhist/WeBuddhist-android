@@ -1,5 +1,6 @@
 package org.pecha.app
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,6 +21,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.pecha.app.core.auth.AuthService
+import org.pecha.app.core.deeplink.AirbridgeLinks
+import org.pecha.app.core.deeplink.DeepLinks
 import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
@@ -49,6 +52,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var config: AppConfig
 
+    @Inject lateinit var deepLinks: DeepLinks
+
     private var themeLoaded by mutableStateOf(false)
 
     /** The route guard has moved off the splash route: the first real screen is ready. */
@@ -71,6 +76,9 @@ class MainActivity : ComponentActivity() {
             l10n.ensureInitialized()
             themeLoaded = true
         }
+        // The link the app was opened with; not again when the activity is
+        // recreated (rotation, process restore), which would reopen it.
+        if (savedInstanceState == null) deepLinks.onAppLink(intent?.dataString)
         setContent {
             val language by l10n.language.collectAsState()
             val strings by l10n.strings.collectAsState()
@@ -92,6 +100,7 @@ class MainActivity : ComponentActivity() {
                 onboarding = onboarding,
                 host = host,
                 signOut = { authController.logout() },
+                deepLinks = deepLinks,
                 learnEnabled = config.learnTabEnabled,
                 debug = config.debug,
                 debugScreens = if (config.debug) {
@@ -109,6 +118,19 @@ class MainActivity : ComponentActivity() {
         WeBuddhistTheme(themeMode = mode) {
             AppNavHost(deps, onLeftSplash = { leftSplash = true })
         }
+    }
+
+    /** A link while the app is running (singleTask). */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        deepLinks.onAppLink(intent.dataString)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // The SDK reports the Airbridge links it tracks (as Flutter's trackDeeplink).
+        AirbridgeLinks.handleIntent(intent, deepLinks)
     }
 
     override fun onStart() {

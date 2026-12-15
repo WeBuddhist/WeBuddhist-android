@@ -39,6 +39,27 @@ object AppRoutes {
 
     fun groupChatPath(groupId: String) = "/groups/$groupId/chat"
 
+    const val PRACTICE_MY_PRACTICES = "$PRACTICE/my-practices"
+    const val POEMS = "$HOME/poems"
+
+    /**
+     * Query naming where a space or event page was opened from, for its
+     * `group_viewed` / `group_event_viewed` event. Not used for navigation.
+     */
+    const val SOURCE_QUERY = "from"
+
+    /** `/home/events/{eventId}`, with where it was opened from. [eventId] goes in as given: encode it first. */
+    fun groupEventPath(eventId: String, source: String? = null) = withQuery("$HOME/events/$eventId", SOURCE_QUERY to source)
+
+    /** `/home/group/{groupId}`, with where it was opened from. [groupId] goes in as given: encode it first. */
+    fun groupProfilePath(groupId: String, source: String? = null) = withQuery("$HOME/group/$groupId", SOURCE_QUERY to source)
+
+    /** [path] with the non-null [params], query-encoded. */
+    fun withQuery(path: String, vararg params: Pair<String, String?>): String {
+        val query = params.filter { it.second != null }.joinToString("&") { (k, v) -> "$k=${java.net.URLEncoder.encode(v, "UTF-8")}" }
+        return if (query.isEmpty()) path else "$path?$query"
+    }
+
     /** Routes that need no session at all. Exact match. */
     val publicRoutes = setOf(SPLASH, LOGIN, GET_APP, OPEN)
 

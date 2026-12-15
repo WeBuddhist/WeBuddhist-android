@@ -12,6 +12,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -29,6 +30,8 @@ import kotlinx.coroutines.flow.StateFlow
 import org.pecha.app.core.auth.SessionEvent
 import org.pecha.app.core.auth.SessionState
 import org.pecha.app.core.auth.SignInHost
+import org.pecha.app.core.deeplink.DeepLinkNavigation
+import org.pecha.app.core.deeplink.DeepLinks
 import org.pecha.app.core.l10n.LocalWbStrings
 import org.pecha.app.core.navigation.AppNavigatorHolder
 import org.pecha.app.core.navigation.AppRoutes
@@ -64,6 +67,8 @@ class AppDeps(
     val onboarding: OnboardingStatus,
     val host: SignInHost,
     val signOut: suspend () -> Unit,
+    /** Links from outside the app, opened once it is off the splash. */
+    val deepLinks: DeepLinks,
     val learnEnabled: Boolean,
     /** Debug builds: the placeholders' guard checks and shortcuts. */
     val debug: Boolean,
@@ -122,6 +127,23 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
 
     var tab by rememberSaveable { mutableStateOf(MainTab.Home) }
     if (!deps.learnEnabled && tab == MainTab.Learn) tab = MainTab.Home
+
+    // Links open once the app is off the splash, on top of where it lands
+    // (Flutter runWhenOffSplash), so Back returns there.
+    DisposableEffect(navigator, deps.deepLinks) {
+        deps.deepLinks.attach(object : DeepLinkNavigation {
+            override fun go(location: String) = navigator.go(location)
+
+            override fun push(location: String) = navigator.open(location)
+
+            override fun selectTab(index: Int) {
+                MainTab.entries.getOrNull(index)?.let { tab = it }
+            }
+        })
+        onDispose { deps.deepLinks.detach() }
+    }
+    val offSplash = current != null && current.pattern != AppRoutes.SPLASH
+    LaunchedEffect(offSplash) { deps.deepLinks.setReady(offSplash) }
 
     CompositionLocalProvider(LocalSignInUi provides signInUi, LocalSignInPrompt provides signInUi, LocalAppNavigator provides navigator) {
         Scaffold(
