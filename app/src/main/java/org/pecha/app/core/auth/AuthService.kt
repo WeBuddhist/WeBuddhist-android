@@ -9,6 +9,7 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -55,8 +56,8 @@ fun interface SessionMigration {
 
 /**
  * The session: the backend's access and refresh tokens, renewed as needed.
- * Ported from Flutter `AuthService` (session, refresh and guest parts; the
- * Firebase sign-ins come with part 3 of the core foundation plan).
+ * Ported from Flutter `AuthService`, with the parts of `AuthNotifier` that
+ * decide what is stored on sign-in (the local user id, guest mode).
  *
  * - The bearer is renewed ahead of a request when it has under
  *   [Jwt.MIN_TTL_SECONDS] left, and after the server refuses it
@@ -80,6 +81,7 @@ class AuthService(
     private val now: () -> Long = System::currentTimeMillis,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
     private val refreshTimeoutMillis: Long = 20_000,
+    private val firebase: FirebaseSignIn = FirebaseSignIn.Unavailable,
 ) : TokenProvider, ReactiveAuth {
     private val _state = MutableStateFlow<SessionState>(SessionState.Loading)
     val state: StateFlow<SessionState> = _state.asStateFlow()
@@ -122,8 +124,8 @@ class AuthService(
             return if (io { prefs.isGuestAccount }) SessionState.GuestAccount(id) else if (id != null) SessionState.SignedIn(id) else SessionState.SignedOut
         }
         return when {
-            stored != null && io { prefs.isGuestAccount } -> SessionState.GuestAccount(Jwt.subject(stored.accessToken))
-            stored != null -> SessionState.SignedIn(Jwt.subject(stored.accessToken))
+            stored != null && io { prefs.isGuestAccount } -> SessionState.GuestAccount(localUserIdFor(stored.accessToken))
+            stored != null -> SessionState.SignedIn(localUserIdFor(stored.accessToken))
             io { prefs.isGuestMode } -> SessionState.LocalGuest
             else -> SessionState.SignedOut
         }
@@ -258,7 +260,260 @@ class AuthService(
         loginAttempt.incrementAndGet()
         runCatching { tokens.clear() }.onFailure { Log.e(TAG, "Failed to clear session tokens", it) }
         runCatching { io { prefs.clearIdentity() } }.onFailure { Log.w(TAG, "Failed to clear identity markers: $it") }
+        forgetPhoneCodes()
+        scope.launch { firebase.signOutProviders() }
         _state.value = SessionState.SignedOut
+    }
+
+    /** The stored tokens as they are, without renewing (debug screen). */
+    suspend fun storedTokens(): SessionTokens? = runCatching { tokens.read() }.getOrNull()
+
+    /**
+     * Debug only: replaces the access token with one that looks fresh but
+     * the server refuses, to exercise the reactive refresh on the next request.
+     */
+    suspend fun debugCorruptAccessToken() {
+        val stored = tokens.read() ?: return
+        val parts = stored.accessToken.split('.')
+        if (parts.size != 3) return
+        tokens.write(stored.withAccessToken("${parts[0]}.${parts[1]}.invalid-signature"))
+    }
+
+    /** Puts [state] on the flow. For startup, which decides it from more than the store. */
+    internal fun publish(state: SessionState) {
+        _state.value = state
+    }
+
+    /**
+     * The id local data is keyed by for the account in [accessToken]: its
+     * backend user id, or, for the account signed in when sign-in moved from
+     * Auth0 to Firebase, the id it had then, so data recorded before that
+     * update is still found. Flutter: `AuthNotifier._localUserIdFor`.
+     */
+    suspend fun localUserIdFor(accessToken: String): String? {
+        val backendUserId = Jwt.subject(accessToken) ?: return null
+        return try {
+            io {
+                if (prefs.string(AuthPrefs.LEGACY_AUTH0_BACKEND_USER_ID) != backendUserId) {
+                    backendUserId
+                } else {
+                    prefs.string(AuthPrefs.LEGACY_AUTH0_USER_ID)?.ifEmpty { null } ?: backendUserId
+                }
+            }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            backendUserId
+        }
+    }
+
+    // ========== Sign-in ==========
+
+    /**
+     * Runs before a guest's sign-in is exchanged, while the guest's session
+     * still works: the exchange revokes it, so what the phone still holds for
+     * the guest (mala counts not yet sent) must go out first. Best effort,
+     * capped at [beforeGuestSignInTimeoutMillis]; never stops the sign-in.
+     */
+    @Volatile var beforeGuestSignIn: (suspend () -> Unit)? = null
+    var beforeGuestSignInTimeoutMillis = 5_000L
+
+    private val phoneLock = Any()
+
+    /** The session an SMS code is becoming, by verification id: Android reading the SMS and the typed code share one exchange. */
+    private val phoneSessions = mutableMapOf<String, Deferred<SessionTokens>>()
+
+    /** Verification ids whose code was typed: that sign-in hands the session to the code screen, so the automatic one does not. */
+    private val typedPhoneCodes = mutableSetOf<String>()
+
+    @Volatile private var guestMergedIntoAccount = false
+
+    /** Whether the last sign-in was a guest's into an account that already existed. Reads true once, for the note that says so. */
+    fun takeGuestMergedIntoAccount(): Boolean = guestMergedIntoAccount.also { guestMergedIntoAccount = false }
+
+    suspend fun loginWithGoogle(host: SignInHost): SessionTokens = login(METHOD_GOOGLE) { firebase.signInWithGoogle(host) }
+
+    /** How a phone sign-in continues after the number was sent. */
+    sealed interface PhoneLoginStart {
+        class CodeSent(
+            val verificationId: String,
+            val resendToken: PhoneResendToken?,
+            /** The session when Android reads the SMS and signs in by itself; null when it does not, or the code was typed first. */
+            val autoSignIn: Deferred<SessionTokens?>?,
+        ) : PhoneLoginStart
+
+        /** Android verified the number without a code. */
+        class SignedIn(val tokens: SessionTokens) : PhoneLoginStart
+    }
+
+    /** Sends an SMS code to [phoneNumber] (E.164). */
+    suspend fun requestPhoneCode(host: SignInHost, phoneNumber: String, resendToken: PhoneResendToken? = null): PhoneLoginStart = try {
+        initialize()
+        val attempt = loginAttempt.incrementAndGet()
+        forgetPhoneCodes()
+        when (val start = firebase.verifyPhoneNumber(host, phoneNumber, resendToken)) {
+            is PhoneVerificationStart.CodeSent ->
+                PhoneLoginStart.CodeSent(start.verificationId, start.resendToken, autoSignIn(start.verificationId, start.autoVerified, attempt))
+            is PhoneVerificationStart.AutoVerified -> PhoneLoginStart.SignedIn(exchange(METHOD_PHONE, start.proof, attempt))
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        throw loginFailure(e)
+    }
+
+    private fun autoSignIn(verificationId: String, autoVerified: Deferred<FirebaseProof?>?, attempt: Int): Deferred<SessionTokens?>? {
+        if (autoVerified == null) return null
+        return scope.async {
+            val proof = autoVerified.await() ?: return@async null
+            try {
+                val tokens = phoneSession(verificationId) { exchange(METHOD_PHONE, proof, attempt) }.await()
+                // The code was typed in meanwhile: that sign-in hands the session over.
+                if (synchronized(phoneLock) { verificationId in typedPhoneCodes }) null else tokens
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                Log.w(TAG, "Automatic phone sign-in did not finish: ${e.javaClass.simpleName}")
+                null
+            }
+        }
+    }
+
+    /** The person left the code screen: an automatic sign-in Android may still finish is dropped. */
+    fun cancelPhoneSignIn() {
+        loginAttempt.incrementAndGet()
+        forgetPhoneCodes()
+    }
+
+    private fun forgetPhoneCodes() = synchronized(phoneLock) {
+        phoneSessions.clear()
+        typedPhoneCodes.clear()
+    }
+
+    /** Finishes a phone sign-in with the typed code, or joins the sign-in Android already started with it. */
+    suspend fun loginWithPhoneCode(verificationId: String, smsCode: String): SessionTokens {
+        val running = synchronized(phoneLock) {
+            typedPhoneCodes += verificationId
+            phoneSessions[verificationId]
+        }
+        if (running != null) {
+            return try {
+                running.await()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                throw loginFailure(e)
+            }
+        }
+        return phoneSession(verificationId) { login(METHOD_PHONE) { firebase.signInWithSmsCode(verificationId, smsCode) } }.await()
+    }
+
+    /** The exchange running (or done) for [verificationId], or a new one. A failed one is forgotten, so a mistyped code can be followed by the right one. */
+    private fun phoneSession(verificationId: String, signIn: suspend () -> SessionTokens): Deferred<SessionTokens> = synchronized(phoneLock) {
+        phoneSessions[verificationId] ?: scope.async { signIn() }.also { session ->
+            phoneSessions[verificationId] = session
+            session.invokeOnCompletion { error ->
+                if (error != null) synchronized(phoneLock) { if (phoneSessions[verificationId] === session) phoneSessions.remove(verificationId) }
+            }
+        }
+    }
+
+    private suspend fun login(method: String, signIn: suspend () -> FirebaseProof): SessionTokens = try {
+        initialize()
+        val attempt = loginAttempt.incrementAndGet()
+        val proof = signIn()
+        exchange(method, proof, attempt)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        throw loginFailure(e)
+    }
+
+    private suspend fun exchange(method: String, proof: FirebaseProof, attempt: Int): SessionTokens {
+        // A guest signing in keeps what they did as a guest: what is sent first
+        // goes out on a session that works, then the token goes with the exchange.
+        var guestToken = guestTokenForSignIn()
+        throwIfLeft(attempt)
+        if (guestToken != null) {
+            runBeforeGuestSignIn()
+            throwIfLeft(attempt)
+            // The send may have renewed the guest's session, or found the guest gone.
+            guestToken = guestTokenForSignIn()
+            throwIfLeft(attempt)
+        }
+        val session = try {
+            exchangeOnce(proof, proof.firstName, proof.lastName, guestToken)
+        } catch (e: ProfileNamesRequiredException) {
+            // A new account without a first and last name from the provider (phone
+            // never shares one): filled in, and the owner names it afterwards. Only
+            // on this second try, so an existing account never gets a made-up name.
+            throwIfLeft(attempt)
+            val names = AccountNames.complete(proof.firstName, proof.lastName)
+            exchangeOnce(proof, names.first, names.last, guestToken)
+        }
+        throwIfLeft(attempt)
+        // A new session *before* storing it, so a refresh begun under the old one
+        // cannot overwrite or clear the tokens saved here.
+        generation.incrementAndGet()
+        tokens.write(session)
+        // At once: a launch that found the flag beside the account's tokens would
+        // renew them as a guest's, fail, and sign the account out.
+        runCatching { io { prefs.isGuestAccount = false } }
+        // The backend deleted the guest's device key when it took the guest in.
+        if (guestToken != null) runCatching { deviceKeys.clear() }.onFailure { Log.w(TAG, "Failed to forget the guest device key: $it") }
+        val guestId = guestToken?.let(Jwt::subject)
+        val accountId = Jwt.subject(session.accessToken)
+        guestMergedIntoAccount = guestId != null && accountId != null && guestId != accountId
+        val userId = localUserIdFor(session.accessToken)
+        runCatching {
+            io {
+                prefs.putString(AuthPrefs.SIGN_IN_METHOD, method)
+                // Outlives sign-out: marks the "Last used" button next time.
+                prefs.putString(AuthPrefs.LAST_SIGN_IN_METHOD, method)
+                prefs.isGuestMode = false
+                prefs.currentUserId = userId
+            }
+        }.onFailure { Log.w(TAG, "Failed to store the sign-in markers: $it") }
+        _state.value = SessionState.SignedIn(userId)
+        Log.i(TAG, "Signed in with $method; session tokens stored")
+        return session
+    }
+
+    private suspend fun runBeforeGuestSignIn() {
+        val before = beforeGuestSignIn ?: return
+        try {
+            withTimeoutOrNull(beforeGuestSignInTimeoutMillis) { before() }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Log.w(TAG, "Sending guest data before sign-in failed: ${e.javaClass.simpleName}")
+        }
+    }
+
+    /** One exchange, asked again once on 409 `ACCOUNT_TAKEN_DURING_SIGN_IN` (the second try merges into that account). */
+    private suspend fun exchangeOnce(proof: FirebaseProof, firstName: String?, lastName: String?, guestToken: String?): SessionTokens {
+        suspend fun exchange() = api.exchangeFirebaseToken(proof.idToken, firstName, lastName, guestToken)
+        return try {
+            exchange()
+        } catch (e: AuthApiException) {
+            if (e.statusCode != 409 || e.detail != AuthTokenApi.ACCOUNT_TAKEN_DURING_SIGN_IN) throw e
+            Log.i(TAG, "Account taken during sign-in; exchanging once more")
+            exchange()
+        }
+    }
+
+    /** The guest's access token, renewed if need be, or null: a missing one only means nothing is carried over. */
+    private suspend fun guestTokenForSignIn(): String? {
+        if (!io { prefs.isGuestAccount }) return null
+        return try {
+            getValidAccessToken()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Log.w(TAG, "No guest token for the sign-in; nothing carried")
+            null
+        }
+    }
+
+    /** The exchange answered for an attempt the person has already left. */
+    private fun throwIfLeft(attempt: Int) {
+        if (attempt != loginAttempt.get()) throw AuthException("Login was cancelled by user", CANCELLED)
     }
 
     // ========== Guests ==========
@@ -291,6 +546,7 @@ class AuthService(
                 prefs.isGuestAccount = true
             }
             tokens.write(guest.tokens)
+            runCatching { io { prefs.currentUserId = guest.userId } }
             _state.value = SessionState.GuestAccount(guest.userId)
             return guest
         } catch (e: CancellationException) {
@@ -349,6 +605,15 @@ class AuthService(
     /** One readable [AuthException] per failure, carrying no token or number. */
     private fun loginFailure(error: Exception): AuthException = when {
         error is AuthException -> error
+        error is FirebaseSignInException && error.isCancelled -> AuthException("Login was cancelled by user", CANCELLED)
+        error is FirebaseSignInException && error.code == FirebaseSignInException.NOT_CONFIGURED -> AuthException("Login is not configured", error.code)
+        error is FirebaseSignInException -> {
+            // The provider's own words, e.g. Google's "[16] Account reauth failed".
+            val detail = error.message?.trim().takeUnless { it.isNullOrEmpty() || it == error.code }
+            AuthException(if (detail == null) "Sign-in failed (${error.code})" else "Sign-in failed (${error.code}): $detail", error.code)
+        }
+        // Refused again with names filled in: nothing more the app can add.
+        error is ProfileNamesRequiredException -> AuthException("Sign-in was refused (HTTP 422)", "http_422")
         error is AuthApiException && error.statusCode == 400 && error.detail == AuthTokenApi.GUEST_NAME_REQUIRED ->
             AuthException("A new guest needs a name", GUEST_NAME_REQUIRED_CODE)
         error is AuthApiException && error.statusCode == 429 && error.detail == AuthTokenApi.TOO_MANY_GUEST_SIGNUPS ->
@@ -373,6 +638,8 @@ class AuthService(
         const val REFRESH_REFUSED = "refresh_refused"
 
         const val CANCELLED = "cancelled"
+        const val METHOD_GOOGLE = "google"
+        const val METHOD_PHONE = "phone"
         const val NETWORK = "network"
         const val GUEST_NAME_REQUIRED_CODE = "guest_name_required"
         const val TOO_MANY_GUEST_SIGNUPS_CODE = "too_many_guest_signups"

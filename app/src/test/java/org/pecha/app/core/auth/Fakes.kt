@@ -53,6 +53,8 @@ class FakeGuestKeys : GuestDeviceKeyStore {
     var key = "k".repeat(40)
     var replaced = 0
     var cleared = false
+    var clears = 0
+    var clearError: Exception? = null
 
     override suspend fun readOrCreate() = key
 
@@ -63,15 +65,62 @@ class FakeGuestKeys : GuestDeviceKeyStore {
     }
 
     override suspend fun clear() {
+        clears++
+        clearError?.let { throw it }
         cleared = true
     }
 }
+
+class FakeFirebaseSignIn : FirebaseSignIn {
+    /** A [FirebaseProof] to return, or an exception to throw. */
+    var google: Any = FirebaseProof("firebase-google", "Tenzin", "Dolma")
+    var phoneStart: Any = PhoneVerificationStart.CodeSent("v-1", PhoneResendToken(7), null)
+    var smsCode: Any = FirebaseProof("firebase-phone")
+    var smsCodeSignIns = 0
+    val verified = mutableListOf<String>()
+    var lastResendToken: PhoneResendToken? = null
+    var providerSignOuts = 0
+
+    @Suppress("UNCHECKED_CAST")
+    private fun <T> answer(value: Any): T = if (value is Exception) throw value else value as T
+
+    override suspend fun signInWithGoogle(host: SignInHost): FirebaseProof = answer(google)
+
+    override suspend fun verifyPhoneNumber(host: SignInHost, phoneNumber: String, resendToken: PhoneResendToken?): PhoneVerificationStart {
+        verified += phoneNumber
+        lastResendToken = resendToken
+        return answer(phoneStart)
+    }
+
+    override suspend fun signInWithSmsCode(verificationId: String, smsCode: String): FirebaseProof {
+        smsCodeSignIns++
+        return answer(this.smsCode)
+    }
+
+    override suspend fun signOutProviders() {
+        providerSignOuts++
+    }
+}
+
+object TestHost : SignInHost
 
 class FakeAuthPrefs : AuthPrefs {
     override var isGuestMode = false
     override var isGuestAccount = false
     override var currentUserId: String? = null
     val stored = mutableMapOf<String, Any>()
+
+    override fun string(key: String) = stored[key] as? String
+
+    override fun putString(key: String, value: String?) {
+        if (value == null) stored.remove(key) else stored[key] = value
+    }
+
+    override fun boolean(key: String) = stored[key] as? Boolean
+
+    override fun putBoolean(key: String, value: Boolean) {
+        stored[key] = value
+    }
 
     override fun clearIdentity() {
         isGuestMode = false
@@ -99,8 +148,21 @@ class FakeTokenApi : AuthTokenApi {
     var refreshGate: CompletableDeferred<Unit>? = null
     val refreshStarted = CompletableDeferred<Unit>()
 
-    override suspend fun exchangeFirebaseToken(firebaseToken: String, firstName: String?, lastName: String?, guestToken: String?) =
-        error("not used in these tests")
+    /** Each exchange takes the next: [SessionTokens], an exception, or a [CompletableDeferred] to answer later. */
+    val exchangeResults = ArrayDeque<Any>()
+    val exchanges = mutableListOf<Triple<String, String?, String?>>()
+    val exchangeGuestTokens = mutableListOf<String?>()
+
+    override suspend fun exchangeFirebaseToken(firebaseToken: String, firstName: String?, lastName: String?, guestToken: String?): SessionTokens {
+        exchanges += Triple(firebaseToken, firstName, lastName)
+        exchangeGuestTokens += guestToken
+        @Suppress("UNCHECKED_CAST")
+        return when (val r = synchronized(exchangeResults) { exchangeResults.removeFirst() }) {
+            is SessionTokens -> r
+            is CompletableDeferred<*> -> (r as CompletableDeferred<SessionTokens>).await()
+            else -> throw r as Exception
+        }
+    }
 
     override suspend fun loginGuest(deviceKey: String, name: String?): GuestSession {
         guestCalls += deviceKey to name

@@ -17,17 +17,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.lifecycleScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.launch
 import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.theme.ThemeMode
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
 import org.pecha.app.core.theme.wb
-import org.pecha.app.debug.ThemePreviewScreen
+import org.pecha.app.debug.DebugScreens
+import org.pecha.app.feature.auth.data.ActivityHost
+import org.pecha.app.feature.auth.domain.AuthController
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -35,26 +42,38 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var auth: AuthService
 
+    @Inject lateinit var authController: AuthController
+
+    private var themeLoaded by mutableStateOf(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The system splash stays up until the session is restored and the
+        // saved theme is read, so the first frame is the right screen in the
+        // right colours (Flutter awaits both before runApp too).
+        installSplashScreen().setKeepOnScreenCondition { !themeLoaded || !authController.ready.value }
         super.onCreate(savedInstanceState)
-        // Before the first frame: the first launch after the update moves the
-        // Flutter session and theme over (the theme read needs it done), then
-        // one small DataStore read so the first frame uses the saved theme.
-        // Later launches only read a flag. Proper startup comes with part 3.
-        runBlocking {
+        lifecycleScope.launch {
+            // The first launch after the update moves the Flutter theme over:
+            // read it after that.
             auth.initialize()
             theme.ensureInitialized()
+            themeLoaded = true
         }
         setContent {
             val mode by theme.mode.collectAsState()
             val dark = mode.isDark(isSystemInDarkTheme())
             LaunchedEffect(dark) { applySystemBars(dark) }
             if (BuildConfig.DEBUG) {
-                ThemePreviewScreen(themeMode = mode, onThemeMode = theme::setTheme)
+                DebugScreens(themeMode = mode, onThemeMode = theme::setTheme, host = remember { ActivityHost(this) })
             } else {
                 Placeholder(mode)
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        authController.resume()
     }
 
     /** Status and navigation bar icons follow the in-app theme, not the phone's. */

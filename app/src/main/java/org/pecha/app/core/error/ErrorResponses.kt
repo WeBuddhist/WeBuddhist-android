@@ -43,8 +43,8 @@ object ErrorResponses {
             // member of this room" are the same status but not the same bug.
             404 -> NotFoundException(serverMessage ?: "Resource not found")
             429 -> RateLimitException("Too many requests", retryAfter?.trim()?.toLongOrNull())
-            500, 502, 503, 504 -> ServerException(serverErrorMessage(obj, status))
-            else -> ServerException("HTTP $status: $message")
+            500, 502, 503, 504 -> ServerException(serverErrorMessage(obj, status), status)
+            else -> ServerException("HTTP $status: $message", status)
         }
     }
 

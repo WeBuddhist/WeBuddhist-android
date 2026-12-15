@@ -18,6 +18,15 @@ interface AuthPrefs {
 
     var currentUserId: String?
 
+    /** Any marker by key: the sign-in method, `first_launch`, the legacy Auth0 ids. */
+    fun string(key: String): String?
+
+    fun putString(key: String, value: String?)
+
+    fun boolean(key: String): Boolean?
+
+    fun putBoolean(key: String, value: Boolean)
+
     /** Clears every identity marker on sign-out. Keeps `last_sign_in_method`, as Flutter does. */
     fun clearIdentity()
 
@@ -58,6 +67,14 @@ class SharedPrefsAuthPrefs(context: Context) : AuthPrefs {
     override var currentUserId: String?
         get() = prefs.getString(AuthPrefs.CURRENT_USER_ID, null)
         set(value) = edit { if (value == null) remove(AuthPrefs.CURRENT_USER_ID) else putString(AuthPrefs.CURRENT_USER_ID, value) }
+
+    override fun string(key: String): String? = prefs.getString(key, null)
+
+    override fun putString(key: String, value: String?) = edit { if (value == null) remove(key) else putString(key, value) }
+
+    override fun boolean(key: String): Boolean? = if (prefs.contains(key)) prefs.getBoolean(key, false) else null
+
+    override fun putBoolean(key: String, value: Boolean) = edit { putBoolean(key, value) }
 
     override fun clearIdentity() = edit {
         listOf(AuthPrefs.IS_GUEST_MODE, AuthPrefs.IS_GUEST_ACCOUNT, AuthPrefs.CURRENT_USER_ID, AuthPrefs.USER_DATA, AuthPrefs.SIGN_IN_METHOD)

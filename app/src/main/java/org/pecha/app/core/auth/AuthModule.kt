@@ -41,7 +41,7 @@ object AuthModule {
 
     @Provides
     @Singleton
-    fun nonFatals(): NonFatals = NonFatals.Log
+    fun nonFatals(): NonFatals = NonFatals.Crashlytics
 
     /** Token calls get their own client: no auth, no retry, 15 s timeouts, as Flutter's token Dio. */
     @Provides
@@ -82,7 +82,8 @@ object AuthModule {
         keys: GuestDeviceKeyStore,
         prefs: AuthPrefs,
         migration: FlutterSessionMigration,
-    ): AuthService = AuthService(tokens, api, keys, prefs, migration)
+        firebase: FirebaseSignIn,
+    ): AuthService = AuthService(tokens, api, keys, prefs, migration, firebase = firebase)
 
     @Provides
     fun tokenProvider(auth: AuthService): TokenProvider = auth

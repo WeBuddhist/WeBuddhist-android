@@ -28,6 +28,10 @@ object Jwt {
         return nowMillis / 1000 > exp - bufferSeconds
     }
 
+    /** The `exp` claim in epoch seconds, or null. */
+    fun expiresAt(jwt: String): Long? =
+        claims(jwt)?.get("exp")?.jsonPrimitive?.let { it.longOrNull ?: it.contentOrNull?.toDoubleOrNull()?.toLong() }
+
     /** The `sub` claim (the backend user id), or null. */
     fun subject(jwt: String): String? =
         runCatching { claims(jwt)?.get("sub")?.jsonPrimitive?.takeIf { it.isString }?.contentOrNull }.getOrNull()?.ifEmpty { null }
