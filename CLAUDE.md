@@ -26,18 +26,18 @@ reachable through `additionalDirectories` in `.claude/settings.json`.
 
 ## Identity: do not change
 
-| Flavor | applicationId | App name |
-|---|---|---|
-| `dev` | `org.pecha.app.dev` | `[Dev] WeBuddhist` |
-| `staging` | `org.pecha.app.staging` | `[Stage] WeBuddhist` |
-| `prod` | `org.pecha.app` | `WeBuddhist` |
-
-- `namespace` is `org.pecha.app`.
-- Release builds use the **same upload keys** as the Flutter app. CI reads
-  them from `CM_KEYSTORE_PATH`, `CM_KEYSTORE_PASSWORD`, `CM_KEY_ALIAS`,
-  `CM_KEY_PASSWORD`; locally from an untracked `key.properties`
-  (`<flavor>.storeFile`, `.storePassword`, `.keyAlias`, `.keyPassword`).
-  Never commit keys or `key.properties`.
+- **One app**: `applicationId` and `namespace` are `org.pecha.app`, named
+  `WeBuddhist`. There are no flavors and no `.dev` / `.staging` apps
+  (decided 2026-12-15). Every build replaces the installed WeBuddhist,
+  Flutter or native.
+- The **environment** only picks the backend and keys, from the gitignored
+  `env/<env>.properties`: debug builds use `dev`, release builds `prod`;
+  override with `-PwbEnv=staging` or `wb.env=…` in `local.properties`.
+- Release builds use the **same upload key** as the Flutter app's prod
+  build. CI reads it from `CM_KEYSTORE_PATH`, `CM_KEYSTORE_PASSWORD`,
+  `CM_KEY_ALIAS`, `CM_KEY_PASSWORD`; locally from the `prod.` entries of an
+  untracked `key.properties` (`prod.storeFile`, `.storePassword`,
+  `.keyAlias`, `.keyPassword`). Never commit keys or `key.properties`.
 - `versionCode` must be **higher than the last Flutter release on Play**
   (Flutter `pubspec.yaml` was `2.52.0+105` on 2026-12-14; check Play Console
   for the real latest). Play rejects a lower code, and users would not get the
@@ -72,9 +72,10 @@ the first feature needs them, not up front.
 ## Commands
 
 ```sh
-./gradlew assembleDevDebug            # dev build
-./gradlew testDevDebugUnitTest        # unit tests
-./gradlew lint                        # Android lint
+./gradlew assembleDebug               # debug build, dev backend
+./gradlew installDebug                # replaces WeBuddhist on the phone
+./gradlew testDebugUnitTest           # unit tests
+./gradlew lintDebug                   # Android lint
 ```
 
 ## Architecture

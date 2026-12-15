@@ -114,6 +114,12 @@ env/*.properties
 
 ## 5. Flavors, signing and environment
 
+> **Changed 2026-12-15:** the flavors below were removed. There is one app,
+> `org.pecha.app`; debug builds use the dev env, release builds prod, and
+> `-PwbEnv` overrides. Signing reads only the `prod.` entries of
+> `key.properties`. `app/build.gradle.kts` and the README are current; this
+> section is kept as the record of the original setup.
+
 Copy each Flutter env file into a gitignored `env/` folder. The `KEY=value`
 format already works as a Java properties file:
 
@@ -326,26 +332,26 @@ cd C:\Users\Harshal\Desktop\Dharmaduta\WeBuddhist-android
 ```
 
 ```powershell
-.\gradlew assembleDevDebug
+.\gradlew assembleDebug
 ```
 
 ```powershell
-.\gradlew installDevDebug
+.\gradlew installDebug
 ```
 
-The app should appear as **[Dev] WeBuddhist**. It shares `org.pecha.app.dev`
-with the Flutter dev build, so it replaces that build on the phone. If the
-install fails with a signature mismatch, the Flutter dev build was signed with
-a different key: uninstall it first.
+The app appears as **WeBuddhist** and replaces the WeBuddhist on the phone.
+If the install fails with a signature mismatch, the installed app was signed
+with another key (a Play install, for example): uninstall it first, or use a
+release build signed with the upload key.
 
 ### Install-over test (do it once, early)
 
 This proves the Play update path works:
 
 1. Install the current Flutter **prod release** APK on a test phone and sign in.
-2. Build the native prod release with `.\gradlew assembleProdRelease`.
+2. Build the native release with `.\gradlew assembleRelease`.
 3. Install it over the Flutter app:
-   `adb install -r app\build\outputs\apk\prod\release\app-prod-release.apk`.
+   `adb install -r app\build\outputs\apk\release\app-release.apk`.
 
 It must install with no `INSTALL_FAILED_UPDATE_INCOMPATIBLE` error (a
 signature mismatch) and no `INSTALL_FAILED_VERSION_DOWNGRADE` error
@@ -426,7 +432,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build, test, lint (dev debug)
-        run: ./gradlew assembleDevDebug testDevDebugUnitTest lintDevDebug
+        run: ./gradlew assembleDebug testDebugUnitTest lintDebug
 ```
 
 CI runs Gradle on Temurin 17, like the Flutter repo's `build-android.yml`.

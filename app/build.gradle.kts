@@ -17,7 +17,7 @@ val keystoreProperties = props("key.properties")
 val localProperties = props("local.properties")
 
 // Same keys as the Flutter app's .env files. Values come from the gitignored
-// env/<flavor>.properties; a missing file leaves them empty.
+// env/<env>.properties; a missing file leaves them empty.
 val envKeys = listOf(
     "BASE_API_URL", "ENVIRONMENT",
     "LIBRARY_API_URL", "LIBRARY_CHANTS_TAG_ID", "LIBRARY_API_KEY",
@@ -27,17 +27,16 @@ val envKeys = listOf(
     "LEARN_TAB_ENABLED", "REELS_API_BASE_URL",
 )
 
-// The backend can differ from the flavor, like the Flutter workflow of
-// `flutter run --flavor prod -t lib/main_dev.dart` (app installed as
-// org.pecha.app, talking to the dev backend). Set it per build with
-// `-PwbEnv=dev`, or for every build, including Android Studio runs, with
-// `wb.env=dev` in local.properties. Unset: each flavor uses its own env file.
+// There is one app, org.pecha.app; the environment only picks the backend
+// and its keys. Debug builds use dev and release builds prod, unless set per
+// build with `-PwbEnv=staging`, or for every build, including Android Studio
+// runs, with `wb.env=staging` in local.properties.
 val envOverride = ((findProperty("wbEnv") as String?) ?: localProperties.getProperty("wb.env"))
     ?.trim()?.takeIf { it.isNotEmpty() }
     ?.also { require(it in setOf("dev", "staging", "prod")) { "wbEnv must be dev, staging or prod, got '$it'" } }
 
-fun com.android.build.api.dsl.ApplicationProductFlavor.env(flavor: String) {
-    val p = props("env/${envOverride ?: flavor}.properties")
+fun com.android.build.api.dsl.VariantDimension.env(default: String) {
+    val p = props("env/${envOverride ?: default}.properties")
     envKeys.forEach { k ->
         val v = p.getProperty(k, "").trim().trim('"').replace("\\", "\\\\").replace("\"", "\\\"")
         buildConfigField("String", k, "\"$v\"")
@@ -80,57 +79,36 @@ android {
         buildConfigField("String", "AIRBRIDGE_APP_NAME", "\"$airbridgeName\"")
         buildConfigField("String", "AIRBRIDGE_SDK_TOKEN", "\"$airbridgeToken\"")
         manifestPlaceholders["airbridgeAppName"] = airbridgeName
+        resValue("string", "app_name", "WeBuddhist")
     }
 
-    // CI sets CM_KEYSTORE_*; locally key.properties is used, as in the Flutter app.
+    // The Play upload key, the one the Flutter app signs prod with. CI sets
+    // CM_KEYSTORE_*; locally the `prod.` entries of the Flutter app's
+    // key.properties are used.
     val ciKeystore = System.getenv("CM_KEYSTORE_PATH")
     val isCi = !ciKeystore.isNullOrBlank()
+    val uploadKey = if (isCi) ciKeystore else keystoreProperties["prod.storeFile"]?.toString()
     signingConfigs {
-        listOf("dev", "staging", "prod").forEach { flavor ->
-            val store = if (isCi) ciKeystore
-                else keystoreProperties["$flavor.storeFile"]?.toString()
-            if (store.isNullOrBlank()) return@forEach
-            create("${flavor}Release") {
-                storeFile = file(store)
+        if (!uploadKey.isNullOrBlank()) {
+            create("upload") {
+                storeFile = file(uploadKey)
                 storePassword = if (isCi) System.getenv("CM_KEYSTORE_PASSWORD")
-                    else keystoreProperties["$flavor.storePassword"]?.toString()
+                    else keystoreProperties["prod.storePassword"]?.toString()
                 keyAlias = if (isCi) System.getenv("CM_KEY_ALIAS")
-                    else keystoreProperties["$flavor.keyAlias"]?.toString()
+                    else keystoreProperties["prod.keyAlias"]?.toString()
                 keyPassword = if (isCi) System.getenv("CM_KEY_PASSWORD")
-                    else keystoreProperties["$flavor.keyPassword"]?.toString()
+                    else keystoreProperties["prod.keyPassword"]?.toString()
             }
         }
     }
 
-    flavorDimensions += "environment"
-    productFlavors {
-        create("dev") {
-            dimension = "environment"
-            applicationId = "org.pecha.app.dev"
-            versionNameSuffix = "-dev"
-            resValue("string", "app_name", "[Dev] WeBuddhist")
-            signingConfigs.findByName("devRelease")?.let { signingConfig = it }
+    buildTypes {
+        debug {
             env("dev")
         }
-        create("staging") {
-            dimension = "environment"
-            applicationId = "org.pecha.app.staging"
-            versionNameSuffix = "-staging"
-            resValue("string", "app_name", "[Stage] WeBuddhist")
-            signingConfigs.findByName("stagingRelease")?.let { signingConfig = it }
-            env("staging")
-        }
-        create("prod") {
-            dimension = "environment"
-            applicationId = "org.pecha.app"
-            resValue("string", "app_name", "WeBuddhist")
-            signingConfigs.findByName("prodRelease")?.let { signingConfig = it }
-            env("prod")
-        }
-    }
-
-    buildTypes {
         release {
+            env("prod")
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -153,7 +131,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-        resValues = true // flavors set app_name; off by default since AGP 9
+        resValues = true // app_name; off by default since AGP 9
     }
 }
 
