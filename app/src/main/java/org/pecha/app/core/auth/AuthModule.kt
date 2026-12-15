@@ -18,6 +18,7 @@ import org.pecha.app.core.migration.SharedPrefsMigrationProgress
 import org.pecha.app.core.network.NetworkModule
 import org.pecha.app.core.network.ReactiveAuth
 import org.pecha.app.core.network.TokenProvider
+import org.pecha.app.core.l10n.AppLanguageStore
 import org.pecha.app.core.theme.ThemeModeStore
 
 @Module
@@ -63,6 +64,7 @@ object AuthModule {
         values: SecureValues,
         authPrefs: AuthPrefs,
         theme: ThemeModeStore,
+        language: AppLanguageStore,
         nonFatals: NonFatals,
     ): FlutterSessionMigration = FlutterSessionMigration(
         source = AndroidFlutterLegacySource(context),
@@ -70,6 +72,7 @@ object AuthModule {
         server = BuildConfig.ENVIRONMENT,
         authPrefs = authPrefs,
         theme = theme,
+        language = language,
         progress = SharedPrefsMigrationProgress(context),
         nonFatals = nonFatals,
     )

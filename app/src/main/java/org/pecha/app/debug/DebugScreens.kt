@@ -17,7 +17,7 @@ import org.pecha.app.core.theme.ThemeMode
 
 /** Debug builds only: the theme preview and the auth screen, side by side in tabs. */
 @Composable
-fun DebugScreens(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, host: SignInHost) {
+fun DebugScreens(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onLanguage: (String) -> Unit, host: SignInHost) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         PrimaryTabRow(selectedTabIndex = tab, modifier = Modifier.statusBarsPadding()) {
@@ -25,7 +25,7 @@ fun DebugScreens(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, host: S
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Auth") })
         }
         when (tab) {
-            0 -> ThemePreviewScreen(themeMode = themeMode, onThemeMode = onThemeMode)
+            0 -> ThemePreviewScreen(themeMode = themeMode, onThemeMode = onThemeMode, onLanguage = onLanguage)
             else -> AuthDebugScreen(host = host)
         }
     }

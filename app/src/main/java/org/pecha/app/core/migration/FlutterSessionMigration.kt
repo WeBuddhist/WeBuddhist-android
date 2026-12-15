@@ -15,6 +15,8 @@ import org.pecha.app.core.auth.SecureSessionTokenStore
 import org.pecha.app.core.auth.SecureValues
 import org.pecha.app.core.auth.SessionMigration
 import org.pecha.app.core.error.NonFatals
+import org.pecha.app.core.l10n.AppLanguageStore
+import org.pecha.app.core.l10n.AppLanguages
 import org.pecha.app.core.theme.ThemeModeStore
 
 /** What the Flutter app left on the phone. */
@@ -69,7 +71,7 @@ class SharedPrefsMigrationProgress(context: Context) : MigrationProgress {
  * - The identity markers ([AuthPrefs.FLUTTER_KEYS]) unchanged, so
  *   `current_user_id` keeps the legacy Auth0 mapping and local data keyed by
  *   it is still found.
- * - `theme_mode`.
+ * - `theme_mode`, and the UI language (`locale`).
  *
  * A native value already there is never overwritten: the move can run again
  * after the person signed in natively. The Flutter files are left in place.
@@ -83,6 +85,7 @@ class FlutterSessionMigration(
     private val server: String,
     private val authPrefs: AuthPrefs,
     private val theme: ThemeModeStore,
+    private val language: AppLanguageStore,
     private val progress: MigrationProgress,
     private val nonFatals: NonFatals = NonFatals.Log,
 ) : SessionMigration {
@@ -131,6 +134,9 @@ class FlutterSessionMigration(
         if (identity.isNotEmpty()) authPrefs.putAll(identity)
         val themeIndex = (flutter["theme_mode"] as? Number)?.toInt()
         if (themeIndex != null && themeIndex in 0..2 && theme.read() == null) theme.write(themeIndex)
+        // Flutter keeps the UI language as a tag (`bo`, `zh-Hans`) under `locale`.
+        val locale = AppLanguages.normalize(flutter["locale"] as? String)
+        if (locale != null && language.read() == null) language.write(locale)
     }
 
     /** Copies one secure value through [convert] unless the native store already has one. False when it could not be read. */

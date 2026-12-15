@@ -1,0 +1,3438 @@
+{
+  "@@locale": "it",
+  "appTitle": "WeBuddhist",
+  "sign_in": "Accedi",
+  "logout": "Esci",
+  "onboarding_welcome": "Ti diamo il benvenuto su",
+  "onboarding_tagline": "Impara, pratica e connettiti. Ogni giorno.",
+  "onboarding_find_peace": "Inizia",
+  "onboarding_continue": "Continua",
+  "onboarding_first_question": "Scegli la tua lingua",
+  "onboarding_language_subtitle": "Imposta la lingua dell'app",
+  "onboarding_all_set": "Tutto pronto",
+  "onboarding_all_set_description": "Ecco cosa ti aspetta:",
+  "onboarding_all_set_practice_title": "Pratica",
+  "onboarding_all_set_practice_body": "Piani, canti, mala e meditazione",
+  "onboarding_all_set_connect_title": "Comunità",
+  "onboarding_all_set_connect_body": "Spazi, eventi, bacheca e chat",
+  "home_today": "Oggi",
+  "home_overall_stats": "Statistiche generali",
+  "home_plans_count": "{count} piani",
+  "@home_plans_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_recitation_count": "{count} canti",
+  "@home_recitation_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_practices_sessions": "{count, plural,\n=1 {1 sessione}\nother {{count} sessioni}\n}",
+  "@home_practices_sessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_shortcut_plans": "Piani",
+  "home_chants": "Canti",
+  "home_mala": "Mala",
+  "session_mala": "Mala",
+  "bookmark_mala": "Mala",
+  "bookmark_timers": "Timer",
+  "bookmark_texts": "Testi",
+  "bookmark_group_accumulation": "Accumuli degli spazi",
+  "mala_add_to_practice": "Aggiungi alle mie pratiche",
+  "mala_add_mala_round": "Aggiungi giro di mala",
+  "mala_add_rounds_title": "Aggiungi giri di mala:",
+  "mala_add_rounds_message": "Aggiungi i giri di mala che hai fatto fuori dall'app",
+  "mala_rounds_unit": "{count, plural,\n=1 {giro}\nother {giri}\n}",
+  "@mala_rounds_unit": {
+    "description": "Unit shown beside the number picked in the add mala rounds wheel",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mala_add_to_bookmark": "Salva nei segnalibri",
+  "mala_sound": "Suono",
+  "mala_vibration": "Vibrazione",
+  "mala_reset_count": "Azzera conteggio",
+  "mala_reset_title": "Azzerare questo mala?",
+  "mala_reset_count_confirm": "Il conteggio attuale tornerà a zero, ma i tuoi accumuli resteranno nel totale complessivo",
+  "mala_reset_confirm": "Azzera",
+  "mala_action_coming_soon": "In arrivo",
+  "mala_rounds_count": "{count, plural,\n=0 {0 giri}\n=1 {1 giro}\nother {{count} giri}\n}",
+  "@mala_rounds_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mala_hand_layout_tooltip": "Cambia mano",
+  "mala_settings_section": "Impostazioni del mala",
+  "mala_speed_normal": "Normale",
+  "mala_show_full_mantra": "Mostra mantra completo",
+  "mala_counter_semantics": "Grano {bead} di {total}, {rounds}",
+  "@mala_counter_semantics": {
+    "placeholders": {
+      "bead": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "mala_group_accumulations": "Aggiungi recitazione a",
+  "mala_groups_section": "Gruppi",
+  "mala_group_untitled": "Spazio senza nome",
+  "mala_all_time_accumulation": "Il mio accumulo totale",
+  "mala_personal_practice": "Pratica personale",
+  "mala_events_section": "Eventi",
+  "mala_my_total": "Il mio totale: {count}",
+  "@mala_my_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mala_group_total": "Totale del gruppo: {count}",
+  "@mala_group_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "home_timer": "Timer",
+  "preset_timers": "Timer preimpostati",
+  "meditation_timer": "Timer di meditazione",
+  "timer_min": "min",
+  "timer_finish": "Termina",
+  "timer_discard_session": "Scarta sessione",
+  "home_hello_prefix": "Ciao, ",
+  "home_share_prompt": "Ti piace {appName}?",
+  "@home_share_prompt": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "home_share_support": "Il tuo sostegno aiuta la nostra comunità a crescere",
+  "no_feature_content": "Nessun contenuto in evidenza disponibile",
+  "nav_home": "Home",
+  "nav_explore": "Esplora",
+  "nav_learn": "Impara",
+  "nav_practice": "Pratica",
+  "nav_settings": "Impostazioni",
+  "nav_connect": "Comunità",
+  "nav_me": "Profilo",
+  "tab_practices": "Pratiche",
+  "text_search": "Cerca",
+  "text_commentary": "Commentari",
+  "resources": "Risorse",
+  "no_translation": "Nessuna traduzione trovata",
+  "show_more": "Mostra altro",
+  "show_less": "Mostra meno",
+  "more": "Altro",
+  "less": "Meno",
+  "no_content": "Nessun contenuto trovato",
+  "commentary_not_available_for_language": "Commentario in {language} non disponibile",
+  "@commentary_not_available_for_language": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "loading": "Caricamento...",
+  "save": "Salva",
+  "done": "Fatto",
+  "my_plans": "I miei piani",
+  "browse_plans": "Esplora i piani",
+  "plan_info": "Info sul piano",
+  "start_reading": "Pratica ora",
+  "tibetan": "Tibetano",
+  "sanskrit": "Sanscrito",
+  "english": "Inglese",
+  "chinese": "Cinese",
+  "classicalChinese": "Cinese classico",
+  "pali": "Pali",
+  "language": "Lingua",
+  "plan_unenroll": "Disiscriviti",
+  "unenroll_confirmation": "Vuoi davvero disiscriverti da",
+  "unenroll_message": "I tuoi progressi andranno persi definitivamente e non potranno essere recuperati",
+  "practice_plan": "Costruisci una pratica quotidiana. Scopri ciò che fa per te.",
+  "search_plans": "Cerca piani...",
+  "search_for_plans": "Cerca piani",
+  "no_plans_found": "Nessun piano trovato",
+  "no_days_available": "Nessun giorno trovato",
+  "recitations_search": "Cerca recitazioni...",
+  "recitations_search_for": "Cerca recitazioni",
+  "recitations_no_found": "Nessuna recitazione trovata",
+  "recitations_no_content": "Nessuna recitazione disponibile",
+  "chant_book_new_title": "Nuova raccolta di canti",
+  "my_recitation_collection_next": "Avanti",
+  "my_recitation_collection_create": "Crea",
+  "my_recitation_collection_change_title": "Cambia titolo",
+  "my_recitation_collection_change": "Cambia",
+  "my_recitation_collection_add_chants": "Aggiungi canti",
+  "my_recitation_collection_search_chants": "Cerca canti",
+  "chant_book_add_to": "Aggiungi a raccolta di canti",
+  "chant_book_edit": "Modifica raccolta di canti",
+  "chant_book_delete": "Elimina raccolta di canti",
+  "chant_book_delete_title": "Eliminare la raccolta di canti?",
+  "chant_book_delete_message": "Questa raccolta di canti verrà rimossa definitivamente",
+  "chant_book_fallback_title": "Raccolta di canti",
+  "chant_book_your_books": "Le tue raccolte di canti",
+  "@chant_book_your_books": {
+    "description": "Heading over the user's own chant books in the Add to chant book sheet."
+  },
+  "chant_book_name_hint": "Nome della raccolta di canti",
+  "@chant_book_name_hint": {
+    "description": "Placeholder in the empty name field of the New chant book sheet."
+  },
+  "chant_book_added_to": "Aggiunto a {book}",
+  "@chant_book_added_to": {
+    "description": "Toast after a chant is added to an existing chant book; book is its name.",
+    "placeholders": {
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_view": "Vedi",
+  "@chant_book_view": {
+    "description": "Toast action that opens the chant book the chant was just added to."
+  },
+  "chant_book_only_you": "Solo tu",
+  "@chant_book_only_you": {
+    "description": "Who can see a personal chant book."
+  },
+  "chant_book_private_note": "Le tue raccolte di canti sono private",
+  "@chant_book_private_note": {
+    "description": "Line under Only you on a personal chant book."
+  },
+  "chant_book_status_draft": "Bozza",
+  "@chant_book_status_draft": {
+    "description": "Who can see a space chant book: only its admins (status DRAFT)."
+  },
+  "chant_book_status_draft_note": "Visibile solo agli amministratori",
+  "@chant_book_status_draft_note": {
+    "description": "Line under Draft on a space chant book."
+  },
+  "chant_book_status_members": "Solo i membri",
+  "@chant_book_status_members": {
+    "description": "Who can see a space chant book: the space's members (status PRIVATE)."
+  },
+  "chant_book_status_members_note": "Membri di {spaceName}",
+  "@chant_book_status_members_note": {
+    "description": "Line under Only members, naming the space.",
+    "placeholders": {
+      "spaceName": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_status_members_note_no_space": "Membri di questo spazio",
+  "@chant_book_status_members_note_no_space": {
+    "description": "Line under Only members when the space's name is not loaded."
+  },
+  "chant_book_status_everyone": "Tutti",
+  "@chant_book_status_everyone": {
+    "description": "Who can see a space chant book: everyone (status PUBLIC)."
+  },
+  "chant_book_status_everyone_note": "Chiunque su WeBuddhist può trovarla",
+  "@chant_book_status_everyone_note": {
+    "description": "Line under Everyone on a space chant book."
+  },
+  "chant_book_add_chants_count": "{count, plural,\n=0 {Aggiungi canti}\n=1 {Aggiungi 1 canto}\nother {Aggiungi {count} canti}\n}",
+  "@chant_book_add_chants_count": {
+    "description": "Button on Add chants for a space chant book: how many new chants it adds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chant_book_add_to_label": "Aggiungi a",
+  "@chant_book_add_to_label": {
+    "description": "Label over the places a new chant book can go, in New chant book."
+  },
+  "chant_book_just_me": "Solo per me",
+  "@chant_book_just_me": {
+    "description": "New chant book's place for the user's own book, under the spaces they edit."
+  },
+  "chant_book_suggested_name": "Raccolta {chant}",
+  "@chant_book_suggested_name": {
+    "description": "Name suggested for a new chant book made from a chant.",
+    "placeholders": {
+      "chant": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_remove_chant_short": "Rimuovi canto",
+  "@chant_book_remove_chant_short": {
+    "description": "In a space chant book's chant menu: remove the chant from the book."
+  },
+  "chant_book_removed_chant": "{chant} rimosso",
+  "@chant_book_removed_chant": {
+    "description": "Toast after a chant is removed from a chant book; Undo follows.",
+    "placeholders": {
+      "chant": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_empty_title": "{name} resterà vuota",
+  "@chant_book_empty_title": {
+    "description": "Dialog title when removing a chant book's last chant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_empty_message": "Elimina la raccolta di canti o tienila per aggiungere canti più tardi. L'eliminazione non può essere annullata.",
+  "@chant_book_empty_message": {
+    "description": "Dialog text when removing a chant book's last chant."
+  },
+  "chant_book_keep_it": "Tienila",
+  "@chant_book_keep_it": {
+    "description": "Keep the chant book empty instead of deleting it."
+  },
+  "chant_book_save_failed": "Impossibile salvare. Controlla la connessione.",
+  "@chant_book_save_failed": {
+    "description": "Toast when a chant book change could not be saved; Retry follows."
+  },
+  "chant_book_no_chants_yet": "Ancora nessun canto",
+  "@chant_book_no_chants_yet": {
+    "description": "Shown in a chant book with no chants."
+  },
+  "chant_book_change": "Modifica",
+  "@chant_book_change": {
+    "description": "Next to who can see a space chant book: opens Who can see it."
+  },
+  "chant_book_who_can_see": "Chi può vederla",
+  "@chant_book_who_can_see": {
+    "description": "Title of the sheet choosing who can see a space chant book, and its row in the book's menu."
+  },
+  "chant_book_visible_members_toast": "Ora i membri di {spaceName} possono vederla",
+  "@chant_book_visible_members_toast": {
+    "description": "Toast after a space chant book is set to Only members; Undo follows.",
+    "placeholders": {
+      "spaceName": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_visible_members_toast_no_space": "Ora i membri possono vederla",
+  "@chant_book_visible_members_toast_no_space": {
+    "description": "As chant_book_visible_members_toast when the space's name is not loaded."
+  },
+  "chant_book_visible_everyone_toast": "Ora chiunque su WeBuddhist può trovarla",
+  "@chant_book_visible_everyone_toast": {
+    "description": "Toast after a space chant book is set to Everyone; Undo follows."
+  },
+  "chant_book_visible_draft_toast": "Ora solo gli amministratori possono vederla",
+  "@chant_book_visible_draft_toast": {
+    "description": "Toast after a space chant book is set back to Draft; Undo follows."
+  },
+  "chant_book_delete_named_title": "Eliminare {name}?",
+  "@chant_book_delete_named_title": {
+    "description": "Title of the confirmation before deleting a chant book.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_delete_space_message": "I canti e gli audio restano nella libreria. Questa azione non può essere annullata.",
+  "@chant_book_delete_space_message": {
+    "description": "Text of the confirmation before deleting a space chant book."
+  },
+  "chant_book_audio": "Audio",
+  "@chant_book_audio": {
+    "description": "Title of the sheet where a space chant book editor picks a chant's recordings."
+  },
+  "chant_book_add_audio": "Aggiungi audio",
+  "@chant_book_add_audio": {
+    "description": "In a space chant's menu, when it has no recordings: opens Audio."
+  },
+  "chant_book_update_audio": "Aggiorna audio",
+  "@chant_book_update_audio": {
+    "description": "In a space chant's menu, when it has recordings: opens Audio."
+  },
+  "chant_book_default_voice": "Voce predefinita",
+  "@chant_book_default_voice": {
+    "description": "Row in Audio naming the recording members hear first; opens Choose default."
+  },
+  "chant_book_choose_default": "Scegli predefinita",
+  "@chant_book_choose_default": {
+    "description": "Title of the page picking a chant's default recording."
+  },
+  "chant_book_default_badge": "Predefinita",
+  "@chant_book_default_badge": {
+    "description": "Badge on the recording a chant plays first."
+  },
+  "chant_book_now_default": "{name} è ora la voce predefinita",
+  "@chant_book_now_default": {
+    "description": "Toast when unticking the default recording makes the next one the default; Undo follows.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_audio_limit": "Un canto può avere fino a {count} registrazioni",
+  "@chant_book_audio_limit": {
+    "description": "Toast when ticking more recordings than a chant can offer.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chant_book_no_recordings": "Ancora nessuna registrazione in questo spazio",
+  "@chant_book_no_recordings": {
+    "description": "Shown in Audio when the space has no recordings."
+  },
+  "chant_book_upload_audio": "Carica audio",
+  "@chant_book_upload_audio": {
+    "description": "Uploads a recording to a space's audio; also the title of that sheet."
+  },
+  "chant_book_uploading": "Caricamento… {percent}%",
+  "@chant_book_uploading": {
+    "description": "Status of a recording being uploaded.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chant_book_upload_failed": "Caricamento non riuscito · Tocca per riprovare",
+  "@chant_book_upload_failed": {
+    "description": "Status of a recording that failed to upload; tapping it retries."
+  },
+  "chant_book_upload_too_large": "Scegli un file inferiore a {max} MB",
+  "@chant_book_upload_too_large": {
+    "description": "Shown when a picked recording is too big to upload.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chant_book_upload_wrong_type": "Scegli un file MP3, M4A, WAV, AAC o OGG",
+  "@chant_book_upload_wrong_type": {
+    "description": "Shown when a picked file is not a supported audio type."
+  },
+  "chant_book_audio_added_to_space": "Aggiunto agli audio di {spaceName}",
+  "@chant_book_audio_added_to_space": {
+    "description": "Toast after a recording is uploaded to a space from Chants.",
+    "placeholders": {
+      "spaceName": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_recording_name_hint": "Nome della registrazione",
+  "@chant_book_recording_name_hint": {
+    "description": "Placeholder of a recording's name field."
+  },
+  "chant_book_remove_file": "Rimuovi file",
+  "@chant_book_remove_file": {
+    "description": "Drops the picked recording before it is uploaded."
+  },
+  "chant_book_yours": "La tua raccolta di canti",
+  "@chant_book_yours": {
+    "description": "Follows the chant count on the user's own chant book page, e.g. 1 chant · Your chant book."
+  },
+  "chant_book_start": "Inizia",
+  "@chant_book_start": {
+    "description": "Button on a chant book page that opens its first chant."
+  },
+  "chant_book_read_along": "solo testo",
+  "@chant_book_read_along": {
+    "description": "Follows the language on a text-only chant row in a chant book, e.g. Tibetan · read along."
+  },
+  "chant_book_remove_chant": "Rimuovi dalla raccolta",
+  "@chant_book_remove_chant": {
+    "description": "Option in a chant row's menu on the user's chant book page."
+  },
+  "chant_book_remove_chant_title": "Rimuovere il canto?",
+  "@chant_book_remove_chant_title": {
+    "description": "Title of the dialog confirming a chant's removal from a chant book."
+  },
+  "chant_book_remove_chant_message": "\"{chant}\" verrà rimosso da questa raccolta di canti",
+  "@chant_book_remove_chant_message": {
+    "description": "Body of the dialog confirming a chant's removal; chant is its title.",
+    "placeholders": {
+      "chant": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_remove": "Rimuovi",
+  "@chant_book_remove": {
+    "description": "Confirm button that removes a chant from a chant book."
+  },
+  "chant_book_change_cover": "Cambia copertina",
+  "@chant_book_change_cover": {
+    "description": "Spoken label for the camera button on a chant book's cover."
+  },
+  "chant_book_cover_image": "Immagine di copertina",
+  "@chant_book_cover_image": {
+    "description": "Title of the sheet that changes a chant book's cover: choose a photo or take one."
+  },
+  "chant_book_rename": "Rinomina raccolta di canti",
+  "@chant_book_rename": {
+    "description": "Spoken label for the tappable chant book name that edits it in place."
+  },
+  "chant_book_reorder_chant": "Trascina per riordinare",
+  "@chant_book_reorder_chant": {
+    "description": "Spoken label for a chant row's drag handle."
+  },
+  "chant_book_chant_options": "Opzioni del canto",
+  "@chant_book_chant_options": {
+    "description": "Spoken label for a chant row's three-dot menu on a chant book page."
+  },
+  "chant_book_share_message": "La mia raccolta di canti \"{name}\" su WeBuddhist:",
+  "@chant_book_share_message": {
+    "description": "First line of the text shared for a personal chant book; its chants follow, one per line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "my_recitation_collection_unavailable": "Non più disponibile",
+  "my_recitation_collection_chant_count": "{count, plural,\n=0 {0 canti}\n=1 {1 canto}\nother {{count} canti}\n}",
+  "@my_recitation_collection_chant_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "my_recitation_collection_chant_count_owner": "{count, plural,\n=0 {0 canti • mia}\n=1 {1 canto • mia}\nother {{count} canti • mia}\n}",
+  "@my_recitation_collection_chant_count_owner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chant_book_bookmarks_empty_title": "Nessuna raccolta di canti salvata",
+  "chant_book_bookmarks_empty_subtitle": "Aggiungine una ai segnalibri per ritrovarla qui",
+  "notification_allow_title": "Consenti notifiche",
+  "notification_allow_subtitle_disabled": "Autorizzazione necessaria. Tocca per abilitarla in Impostazioni",
+  "notification_snack_permission_denied": "Le notifiche sono bloccate. Attivale in Impostazioni",
+  "notification_snack_disable_alarms_in_settings": "Disattiva sveglie e promemoria in Impostazioni",
+  "notification_allow_subtitle_on": "Promemoria e aggiornamenti da WeBuddhist",
+  "notification_allow_subtitle_off": "Disattivate. Attivale per ricevere promemoria e aggiornamenti.",
+  "notification_section_practice": "Pratica",
+  "notification_section_connect": "Comunità",
+  "notification_row_plans": "Piani",
+  "notification_row_chants": "Canti",
+  "notification_row_mala": "Mala e accumuli",
+  "notification_row_timer": "Timer",
+  "notification_row_group_posts": "Post dei gruppi",
+  "notification_row_group_chats": "Chat di gruppo",
+  "notification_row_my_prayer_requests": "Le mie richieste di preghiera",
+  "notification_row_others_prayer_requests": "Richieste di preghiera degli altri",
+  "profile_default_bio": "Ti diamo il benvenuto su WeBuddhist",
+  "profile_guest_title": "Utente ospite",
+  "profile_guest_subtitle": "Stai navigando come ospite",
+  "profile_guest_benefits_header": "Accedi per sbloccare:",
+  "profile_guest_benefit_save_progress": "Salvataggio dei tuoi progressi",
+  "profile_guest_benefit_personalized": "Contenuti personalizzati",
+  "profile_guest_benefit_notifications": "Notifiche su misura",
+  "auth_drawer_title": "Accedi per continuare",
+  "auth_drawer_subtitle": "Continua la tua pratica su qualsiasi dispositivo, ovunque tu vada",
+  "routine_delete_block_message": "La fascia oraria e tutti i suoi elementi verranno rimossi",
+  "something_went_wrong": "Qualcosa è andato storto. Riprova",
+  "onboarding_tradition_title": "Come segui gli insegnamenti del Buddha?",
+  "onboarding_tradition_subtitle": "Scegli una o più tradizioni per i tuoi contenuti. Potrai cambiarle quando vuoi in Impostazioni.",
+  "onboarding_tradition_show_all_title": "Mostrami tutto",
+  "onboarding_live_events_title": "Eventi in corso:",
+  "onboarding_live_events_subtitle": "Tocca un evento per unirti.",
+  "onboarding_live_events_live_now": "In diretta",
+  "onboarding_live_events_maybe_later": "Forse più tardi",
+  "onboarding_live_events_empty": "Nessun evento in diretta al momento. Potrai trovare altri eventi nella sezione Comunità.",
+  "onboarding_live_events_join_failed": "Impossibile unirsi a questo evento. Riprova.",
+  "plan_go_to_practice": "Vai alla pratica",
+  "plan_starts_soon_title": "Inizia tra poco",
+  "plan_joining_late_title": "Iscrizione dopo la data di inizio",
+  "got_it": "Ho capito",
+  "plan_no_tasks_error": "Impossibile caricare le attività",
+  "plan_day_tasks_load_error": "Impossibile caricare le attività",
+  "plans_empty_title": "Nuovi contenuti in arrivo",
+  "plans_empty_subtitle": "La nostra libreria sta crescendo. Torna a trovarci presto.",
+  "find_plans_load_error": "Impossibile caricare.\nControlla la connessione e riprova",
+  "connect_subtitle": "Trova spazi e pratica insieme agli altri",
+  "discover_groups": "Scopri gli spazi",
+  "my_groups": "I miei spazi",
+  "see_all": "Vedi tutti",
+  "see_more": "Vedi altro",
+  "connect_groups_load_error": "Impossibile caricare gli spazi.\nControlla la connessione e riprova",
+  "connect_groups_empty_title": "Non ci sono altri spazi",
+  "connect_tab_feed": "Bacheca",
+  "connect_tab_events": "Eventi",
+  "connect_tab_practices": "Pratiche",
+  "connect_tab_groups": "Spazi",
+  "connect_landing_title": "Entra in contatto con la tua comunità buddhista",
+  "connect_looking_for": "Cerco",
+  "connect_sort_spaces": "Ordina spazi",
+  "connect_sort_popular": "Popolari",
+  "connect_sort_newly_added": "Aggiunti di recente",
+  "connect_sort_most_active": "Più attivi",
+  "connect_find_your_space": "Trova il tuo spazio",
+  "connect_no_spaces_match": "Nessuno spazio corrisponde a \"{query}\"",
+  "@connect_no_spaces_match": {
+    "description": "Shown above the spaces list when a space search finds nothing",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_your_spaces": "I tuoi spazi",
+  "connect_segment_my": "I tuoi spazi",
+  "connect_segment_discover": "Scopri",
+  "connect_empty_discover_events": "Nessun evento da scoprire",
+  "connect_empty_discover_feed": "Niente da scoprire",
+  "connect_empty_discover_groups": "Nessuno spazio da scoprire",
+  "connect_all_groups": "Tutti gli spazi",
+  "connect_my_empty_feed_title": "Nessun nuovo aggiornamento",
+  "connect_my_empty_events_title": "Nessun evento in programma",
+  "connect_my_empty_groups_title": "Ancora nessuno spazio",
+  "connect_my_empty_feed_subtitle": "I tuoi spazi non hanno condiviso novità",
+  "connect_my_empty_events_subtitle": "I tuoi spazi non hanno programmato eventi",
+  "connect_my_empty_groups_subtitle": "Non ti sei ancora unito a nessuno spazio. Scoprine qualcuno con cui praticare",
+  "connect_my_empty_feed_browse": "Guarda cosa condividono gli altri spazi",
+  "connect_my_empty_events_browse": "Esplora gli eventi aperti",
+  "connect_comment_replying_to": "In risposta a @{handle}",
+  "@connect_comment_replying_to": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_comment_hint": "Cosa ne pensi?",
+  "connect_comment_reply_hint": "Scrivi una risposta...",
+  "connect_comment_reply": "Rispondi",
+  "connect_comment_delete_title": "Eliminare il commento?",
+  "connect_comment_delete_message": "Questo commento verrà rimosso definitivamente",
+  "connect_comment_delete_failed": "Impossibile eliminare il commento",
+  "connect_post_comments_count": "{count, plural,\n=1 {1 commento}\nother {{count} commenti}\n}",
+  "@connect_post_comments_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connect_post_comments_empty": "Ancora nessun commento. Inizia la conversazione",
+  "connect_post_unavailable": "Questo post non è più disponibile",
+  "connect_post_media_viewer_hint": "Pizzica o tocca due volte per ingrandire · scorri per l'immagine successiva",
+  "connect_online": "Online",
+  "connect_ended": "Terminato",
+  "connect_ended_on": "Terminato il {date}",
+  "@connect_ended_on": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "home_group_events": "Eventi in evidenza",
+  "home_community_feed": "Dalla comunità",
+  "home_poems": "Poesie",
+  "poems_load_error": "Impossibile caricare le poesie.\nControlla la connessione e riprova",
+  "poems_empty": "Ancora nessuna poesia. Torna a trovarci presto",
+  "connect_events_filter_all": "Tutti",
+  "connect_events_filter_in_person": "Di persona",
+  "connect_events_filter_empty_online": "Nessun evento online",
+  "connect_events_filter_empty_in_person": "Nessun evento di persona",
+  "connect_events_filter_hybrid": "Ibrido",
+  "connect_events_filter_empty_hybrid": "Nessun evento ibrido",
+  "connect_event_fallback_title": "Evento",
+  "connect_group_fallback_title": "Spazio",
+  "connect_event_participation_prompt": "Come partecipi?",
+  "connect_event_practice_in_person": "Pratica di persona",
+  "connect_event_practice_online": "Pratica online",
+  "connect_event_view_in_person": "Vista di persona",
+  "connect_event_view_online": "Vista online",
+  "connect_event_accumulation_online": "Online",
+  "connect_event_accumulation_in_person": "Di persona",
+  "connect_event_has_ended": "Questo evento è terminato",
+  "connect_event_join_to_practice": "Unisciti all'evento per praticare",
+  "connect_event_leave": "Lascia l'evento",
+  "connect_event_leave_confirm_title": "Lasciare questo evento?",
+  "connect_event_leave_confirm_message": "Non parteciperai più a {title}. Potrai comunque vedere l'evento e unirti di nuovo in qualsiasi momento.",
+  "@connect_event_leave_confirm_message": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_event_participants_attending": "{count} partecipanti",
+  "@connect_event_participants_attending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connect_event_participants_attended": "{count} hanno partecipato",
+  "@connect_event_participants_attended": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connect_event_participants_empty": "Ancora nessun partecipante",
+  "connect_event_organizer": "Organizzatore",
+  "connect_event_tab_videos": "Video",
+  "connect_event_tab_about": "Info",
+  "connect_event_links_title": "Altri dettagli sull'evento",
+  "connect_event_date_tba": "Data da definire",
+  "connect_event_when": "Quando",
+  "connect_event_where": "Dove",
+  "connect_event_tab_accumulations": "Accumulazioni",
+  "connect_event_add_recitations": "Aggiungi recitazioni",
+  "connect_event_add_recitations_message": "Aggiungi le recitazioni fatte durante la diretta o fuori da questa app",
+  "connect_event_every_day": "Ogni giorno",
+  "connect_event_every_weekday": "Ogni {weekday}",
+  "@connect_event_every_weekday": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_event_every_month": "Ogni mese",
+  "connect_event_every_date": "Ogni {date}",
+  "@connect_event_every_date": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_event_about_empty": "Ancora nessun dettaglio sull'evento",
+  "search_groups": "Cerca spazi",
+  "search_for_groups": "Cerca spazi",
+  "no_groups_found": "Nessuno spazio corrispondente trovato",
+  "explore_coming_soon_subtitle": "Uno spazio curato per scoprire pratiche, insegnamenti ed eventi della comunità",
+  "learn_coming_soon_subtitle": "I tuoi piani di studio personali, pensati per integrarsi nella vita di tutti i giorni",
+  "creator_featured_plan": "Piani in evidenza",
+  "home_no_series_found": "Nessuna serie trovata",
+  "home_no_tags_found": "Nessun tag trovato",
+  "home_celebrated_by": "Celebrato da: ",
+  "reader_font_size_tooltip": "Dimensione testo",
+  "reader_versions_load_error": "Impossibile caricare le versioni",
+  "reader_languages_load_error": "Impossibile caricare le lingue",
+  "reader_no_versions_in_language": "Nessuna versione disponibile in {language}",
+  "@reader_no_versions_in_language": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_no_languages": "Nessuna lingua disponibile per questo testo",
+  "reader_license": "Licenza",
+  "text_search_hint": "Scrivi per cercare",
+  "text_search_press_button": "Premi il tasto cerca per avviare la ricerca",
+  "text_search_error": "Impossibile eseguire la ricerca.\nRiprova",
+  "create_image_share_error": "Impossibile condividere. Riprova",
+  "my_plans_sign_in_prompt": "Accedi per vedere i tuoi piani",
+  "plan_starts_soon_message": "Inizia il {date}. Puoi già consultare i contenuti",
+  "@plan_starts_soon_message": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_joining_late_message": "Iniziato il {date}. Puoi completare liberamente le attività dei giorni precedenti",
+  "@plan_joining_late_message": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "select_language": "Seleziona lingua",
+  "logout_confirmation": "Vuoi davvero uscire?",
+  "cancel": "Annulla",
+  "copy": "Copia",
+  "copied": "Copiato",
+  "share": "Condividi",
+  "bookmark": "Salva nei segnalibri",
+  "collection_audio_versions": "Versioni audio",
+  "playback_speed": "Velocità di riproduzione",
+  "author": "Autore",
+  "plans_created": "Piani creati",
+  "ai_confirm": "Conferma",
+  "search_no_results": "Nessun risultato trovato per \"{query}\"",
+  "@search_no_results": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "search_all": "Tutto",
+  "common_ok": "OK",
+  "comingSoonHeadline": "In arrivo",
+  "routine_title": "Le mie pratiche",
+  "routine_block_default_title": "{title} +{count}",
+  "@routine_block_default_title": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookmarks": "Segnalibri",
+  "routine_empty_title": "Pratiche",
+  "routine_edit": "Modifica",
+  "routine_empty_description": "Esplora altri insegnamenti e pratiche da aggiungere alla tua routine",
+  "routine_build": "Crea la tua routine",
+  "routine_add_session": "Aggiungi alla sessione",
+  "routine_edit_title": "Modifica la tua routine",
+  "routine_delete_block": "Rimuovi fascia",
+  "routine_session_title_hint": "Titolo...",
+  "routine_expand_all": "Espandi tutto",
+  "routine_collapse_all": "Comprimi tutto",
+  "routine_add_plan": "Aggiungi piano",
+  "routine_add_recitation": "Aggiungi recitazione",
+  "routine_add_plan_to_routine": "Aggiungi alla routine",
+  "routine_load_error": "Impossibile caricare. Controlla la connessione e riprova",
+  "routine_time_conflict": "Questo orario è già occupato nella tua routine. Scegline un altro.",
+  "routine_already_exists": "Hai già una routine. Chiudi questa schermata e riaprila.",
+  "routine_empty_block_title_singular": "Fascia oraria vuota",
+  "routine_empty_block_title_plural": "Fasce orarie vuote ({count})",
+  "@routine_empty_block_title_plural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_empty_block_message_singular": "Questa fascia oraria è vuota. Vuoi aggiungere un elemento o rimuoverla dalla routine?",
+  "routine_empty_block_message_plural": "{count} fasce orarie sono vuote. Vuoi aggiungere elementi o rimuoverle dalla routine?",
+  "@routine_empty_block_message_plural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_empty_block_add_items": "Aggiungi elementi",
+  "routine_empty_block_delete_singular": "Rimuovi fascia",
+  "routine_empty_block_delete_plural": "Rimuovi fasce",
+  "routine_notification_title": "Rendi la pratica un'abitudine",
+  "routine_notification_description": "Consenti le notifiche per ricevere promemoria per la tua pratica",
+  "routine_notification_enable": "Attiva notifiche",
+  "routine_notification_skip": "Salta",
+  "routine_time_adjusted": "Regolato alle {time} (intervallo minimo di {gap} min)",
+  "@routine_time_adjusted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "gap": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_add_block_label": "Fascia oraria",
+  "continueWithGoogle": "Continua con Google",
+  "continueWithApple": "Continua con Apple",
+  "continueWithPhone": "Continua con il telefono",
+  "login_last_used": "Ultimo usato",
+  "@login_last_used": {
+    "description": "Small tag on the sign-in button for the method this phone last signed in with"
+  },
+  "phone_login_title": "Inserisci il tuo numero di telefono",
+  "phone_login_subtitle": "Ti invieremo un codice via SMS per confermare la tua identità.",
+  "phone_login_number_hint": "Numero di telefono",
+  "phone_login_country_search": "Cerca Paese",
+  "phone_login_send_code": "Invia codice",
+  "phone_login_code_title": "Inserisci il codice",
+  "phone_login_code_subtitle": "Abbiamo inviato un codice di 6 cifre al numero {phoneNumber}.",
+  "@phone_login_code_subtitle": {
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "phone_login_code_hint": "Codice di 6 cifre",
+  "phone_login_verify": "Verifica",
+  "phone_login_resend": "Invia di nuovo il codice",
+  "phone_login_resend_in": "Invia di nuovo tra {seconds}s",
+  "@phone_login_resend_in": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "phone_login_change_number": "Cambia numero",
+  "login_error_invalid_phone": "Inserisci un numero di telefono valido.",
+  "login_error_invalid_code": "Il codice non è corretto. Controllalo e riprova.",
+  "login_error_code_expired": "Il codice è scaduto. Richiedine uno nuovo.",
+  "login_error_too_many_requests": "Troppi tentativi. Riprova più tardi.",
+  "login_error_network": "Controlla la connessione a Internet e riprova.",
+  "login_error_email_not_verified": "L'indirizzo email di questo account non è ancora verificato. Verificalo con il tuo provider e riprova.",
+  "login_error_generic": "Impossibile effettuare l'accesso. Riprova.",
+  "exploreAsGuest": "Esplora come ospite",
+  "signIn": "Accedi",
+  "profileError": "Errore nel caricamento del profilo",
+  "profileTitle": "Profilo",
+  "notLoggedIn": "Accesso non effettuato",
+  "retry": "Riprova",
+  "back": "Indietro",
+  "delete": "Elimina",
+  "close": "Chiudi",
+  "tryAgain": "Riprova",
+  "pleaseTryAgain": "Riprova",
+  "error": "Errore",
+  "anonymous": "Anonimo",
+  "noContentAvailable": "Nessun contenuto disponibile",
+  "unableToLoad": "Impossibile caricare. Controlla la connessione e riprova",
+  "reader_not_translated": "Non tradotto",
+  "error_offline_title": "Nessuna connessione",
+  "error_server_title": "Impossibile caricare al momento",
+  "reader_error_server_message": "Impossibile caricare questo testo al momento. Riprova più tardi.",
+  "chants_error_server_message": "Impossibile caricare i canti al momento. Riprova più tardi.",
+  "error_offline_message": "Nessuna connessione. Controlla Internet e riprova.",
+  "error_server_message": "Si è verificato un problema da parte nostra. Riprova più tardi.",
+  "error_no_permission": "Non hai i permessi per eseguire questa azione.",
+  "error_too_many_requests": "Troppi tentativi. Attendi un momento e riprova.",
+  "somethingWrong": "Qualcosa è andato storto. Controlla la connessione e riprova",
+  "source": "Fonte",
+  "noTasks": "Nessuna attività disponibile",
+  "taskNotFound": "Attività non trovata",
+  "updateTaskError": "Impossibile aggiornare lo stato dell'attività",
+  "enrollError": "Impossibile iscriverti. Controlla la connessione e riprova",
+  "unenrollSuccess": "Hai annullato l'iscrizione a {planTitle}",
+  "unenrollError": "Impossibile annullare l'iscrizione. Controlla la connessione e riprova",
+  "unenrollGenericError": "Qualcosa è andato storto. Controlla la connessione e riprova",
+  "notFound": "Questo elemento non è più disponibile. Modifica la tua routine per aggiornare",
+  "noTimeSlot": "Nessuna fascia oraria disponibile. Prova prima a rimuoverne una",
+  "maxBlocks": "Raggiunto il limite massimo di {max} fasce orarie",
+  "duplicateItem": "Questo elemento è già presente nella fascia",
+  "removeItem": "Rimuovere l'elemento?",
+  "removeConfirmation": "\"{itemName}\" verrà rimosso da questa fascia",
+  "shareError": "Impossibile condividere. Riprova",
+  "captureError": "Impossibile acquisire il codice QR. Riprova",
+  "qrShareError": "Impossibile condividere il codice QR. Riprova più tardi",
+  "errorDetail": "Errore: {error}",
+  "@errorDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@unenrollSuccess": {
+    "placeholders": {
+      "planTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@maxBlocks": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@removeConfirmation": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "missedDaysCount": "{count, plural,\n=0 {0 giorni persi}\n=1 {1 giorno perso}\nother {{count} giorni persi}\n}",
+  "@missedDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plan_status_on_track": "In pari!",
+  "start_now": "Inizia ora",
+  "plan_enroll": "Iscriviti",
+  "root_text": "Testo radice",
+  "version": "Versioni",
+  "reader_languages_title": "Lingue",
+  "reader_sections_title": "Sezioni",
+  "reader_original_label": "Originale",
+  "reader_translation_label": "Traduzione",
+  "version_not_available": "Non disponibile",
+  "series_stats": "{planCount} CAPITOLI · {totalDays} GIORNI",
+  "@series_stats": {
+    "placeholders": {
+      "planCount": {
+        "type": "int"
+      },
+      "totalDays": {
+        "type": "int"
+      }
+    }
+  },
+  "force_update_title": "Aggiornamento richiesto",
+  "force_update_message": "È disponibile una nuova versione dell'app. Aggiorna per continuare",
+  "force_update_button": "Aggiorna ora",
+  "settings_section_personalisation": "PERSONALIZZAZIONE",
+  "settings_section_more": "ALTRO",
+  "settings_section_account": "ACCOUNT",
+  "settings_edit_profile": "Modifica profilo",
+  "settings_signed_in_with_google": "Accesso effettuato con Google",
+  "settings_signed_in_with_apple": "Accesso effettuato con Apple",
+  "settings_signed_in_with_phone": "Accesso effettuato con numero di telefono",
+  "settings_signed_in_as": "Accesso effettuato come",
+  "settings_theme": "Tema",
+  "settings_notification_row": "Notifiche",
+  "settings_feedback_row": "Feedback",
+  "edit_profile_title": "Modifica profilo",
+  "edit_profile_save": "Salva",
+  "edit_profile_display_name": "Nome visualizzato",
+  "edit_profile_bio": "Bio",
+  "edit_profile_bio_hint": "Racconta qualcosa di te",
+  "edit_profile_delete_account": "Elimina account",
+  "edit_profile_photo_not_uploaded": "Foto non caricata",
+  "edit_profile_photo_too_large": "L'immagine è troppo grande. Scegli una foto inferiore a 1 MB e riprova",
+  "edit_profile_photo_upload_failed": "Impossibile caricare la foto. Riprova",
+  "edit_profile_choose_from_library": "Scegli dalla libreria",
+  "edit_profile_take_photo": "Scatta una foto",
+  "edit_profile_offline": "Sei offline. Connettiti a Internet e riprova",
+  "edit_profile_save_failed": "Impossibile salvare le modifiche. Riprova",
+  "edit_profile_traditions": "Tradizioni",
+  "edit_profile_choose_traditions": "Scegli le tue tradizioni",
+  "edit_profile_tradition_remove_failed": "Impossibile rimuovere la tradizione. Riprova",
+  "edit_profile_tradition_save_failed": "Impossibile salvare le tradizioni. Riprova",
+  "username_label": "Nome utente",
+  "username_taken": "Questo nome è già in uso",
+  "username_available_label": "Disponibili:",
+  "username_check_error": "Impossibile verificare il nome utente. Riprova",
+  "username_invalid_format": "Formato del nome utente non valido",
+  "username_min_length": "Il nome utente deve avere almeno 3 caratteri",
+  "username_max_length": "Il nome utente non può superare i 30 caratteri",
+  "username_no_spaces": "Il nome utente non può contenere spazi",
+  "username_invalid_chars": "Sono consentiti solo lettere, numeri e _ . -",
+  "username_must_start_alphanumeric": "Il nome utente deve iniziare con una lettera o un numero",
+  "username_must_end_alphanumeric": "Il nome utente deve terminare con una lettera o un numero",
+  "person_name_min_length": "Deve contenere almeno 1 carattere",
+  "person_name_max_length": "Non può superare i 50 caratteri",
+  "person_name_invalid_chars": "Sono consentiti solo lettere, spazi, trattini e apostrofi",
+  "onboarding_profile_title": "Come ti chiami?",
+  "onboarding_profile_subtitle": "È il nome con cui ti vedranno gli altri nella comunità",
+  "onboarding_profile_note": "Puoi modificarlo in qualsiasi momento in Impostazioni.",
+  "onboarding_profile_display_name_required": "Inserisci un nome visibile",
+  "about_title": "Informazioni",
+  "about_connect_with_us": "Resta in contatto con noi...",
+  "about_description": "Aiutiamo i buddhisti a fare meno male, fare più bene e conoscere meglio la propria mente, imparando, praticando e restando in connessione ogni giorno.",
+  "about_social_website": "Sito web",
+  "me_guest_headline": "Accedi all'esperienza completa",
+  "me_guest_subtitle": "Crea un account gratuito per salvare i tuoi progressi",
+  "me_my_stats": "Le mie statistiche",
+  "me_day_streak": "Serie di {count} giorni",
+  "@me_day_streak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "me_best_streak": "Serie più lunga: {count} giorni",
+  "@me_best_streak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accumulations": "Accumuli",
+  "accumulations_search": "Cerca accumuli...",
+  "accumulations_search_for": "Cerca accumuli",
+  "accumulations_no_found": "Nessun accumulo trovato",
+  "me_accumulation": "Accumuli totali",
+  "me_minutes": "minuti",
+  "me_hours": "ore",
+  "me_total_meditation_time": "Tempo totale di meditazione",
+  "me_days_plan_practiced_suffix": "giorni di piano completati in totale",
+  "me_streak_share_quote": "La mia serie attuale su WeBuddhist!",
+  "me_streak_days_count": "{count} giorni",
+  "@me_streak_days_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "share_this_streak": "Condividi la mia serie",
+  "me_streak_share_error": "Impossibile condividere la serie. Riprova",
+  "delete_account_title": "Elimina account",
+  "delete_account_description": "Se elimini il tuo account, tutti i tuoi dati, la cronologia e le impostazioni personalizzate su WeBuddhist verranno eliminati definitivamente. Questa operazione è irreversibile. Per procedere, tocca il pulsante qui sotto.",
+  "delete_account_button": "Elimina account",
+  "delete_account_confirm_message": "Vuoi davvero eliminare il tuo account WeBuddhist?",
+  "legal_title": "Note legali",
+  "legal_terms_of_service": "Termini di servizio",
+  "legal_privacy_policy": "Informativa sulla privacy",
+  "follow": "Segui",
+  "calendar_title": "Calendario",
+  "calendar_choose_calendar": "Scegli calendario",
+  "settings_calendar_row": "Calendario",
+  "calendar_tradition_vajrayana": "Vajrayana",
+  "calendar_tradition_theravada": "Theravada",
+  "calendar_tradition_mahayana": "Mahayana",
+  "calendar_type_phugpa": "Tibetano (Phugpa)",
+  "calendar_type_tsurphu": "Tibetano (Tsurphu)",
+  "calendar_type_nyingmapa": "Nyingma",
+  "calendar_type_sinhalese": "Singalese",
+  "calendar_type_thai": "Thailandese",
+  "calendar_type_burmese": "Birmano",
+  "calendar_type_mahanikaya": "Maha Nikaya",
+  "calendar_type_myanmar": "Myanmar",
+  "calendar_type_lao": "Laotiano",
+  "calendar_type_chinese": "Cinese",
+  "calendar_type_vietnamese": "Vietnamita",
+  "calendar_type_korean": "Coreano",
+  "calendar_type_japanese": "Giapponese",
+  "calendar_today": "Oggi",
+  "calendar_no_events": "Nessun evento",
+  "calendar_source_lunar": "Calendario lunare",
+  "calendar_add_event": "Aggiungi evento",
+  "calendar_event_name": "Nome dell'evento",
+  "calendar_event_name_hint": "Aggiungi un evento al tuo calendario",
+  "calendar_repeat": "Ripeti",
+  "calendar_does_not_repeat": "Non si ripete",
+  "calendar_repeat_weekly": "Ogni settimana",
+  "calendar_repeat_monthly": "Ogni mese",
+  "calendar_repeat_yearly": "Ogni anno",
+  "calendar_repeat_monthly_lunar": "Ogni mese ({day} lunare)",
+  "@calendar_repeat_monthly_lunar": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_repeat_yearly_lunar": "Ogni anno (data lunare)",
+  "calendar_delete_event": "Elimina evento",
+  "calendar_delete_event_title": "Eliminare l'evento?",
+  "calendar_delete_event_body": "\"{title}\" verrà rimosso dal tuo calendario. Questa azione non può essere annullata.",
+  "@calendar_delete_event_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_delete_repeating_title": "Eliminare l'evento ricorrente?",
+  "calendar_delete_repeating_body": "Tutte le date di \"{title}\" ({repeat}) verranno rimosse dal tuo calendario. Questa azione non può essere annullata.",
+  "@calendar_delete_repeating_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "repeat": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_event_deleted": "Evento eliminato",
+  "calendar_upcoming_events": "Prossimi eventi",
+  "calendar_day_short": "GIORNO",
+  "calendar_day_label": "Giorno",
+  "calendar_lunar_month": "{ordinal} mese lunare",
+  "@calendar_lunar_month": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "moon_phase_new_moon": "Luna nuova",
+  "moon_phase_first_quarter": "Primo quarto",
+  "moon_phase_full_moon": "Luna piena",
+  "join": "Unisciti",
+  "group_member": "membro",
+  "group_members": "membri",
+  "group_tab_members": "Membri",
+  "group_tab_followers": "Follower",
+  "group_members_heading": "Membri ({count})",
+  "group_followers_heading": "Follower ({count})",
+  "@group_members_heading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@group_followers_heading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_invite": "Invita",
+  "group_notifications_title": "Notifiche",
+  "group_notifications_chat": "Chat dello spazio",
+  "group_notifications_content": "Contenuti dello spazio",
+  "group_notifications_master_off": "Le notifiche sono disattivate per l'app",
+  "group_notifications_open_settings": "Attiva",
+  "group_notifications_update_failed": "Impossibile aggiornare le impostazioni di notifica. Riprova",
+  "group_notifications_load_failed": "Impossibile caricare le impostazioni di notifica",
+  "group_chat_mute_notifications": "Silenzia notifiche della chat",
+  "group_chat_unmute_notifications": "Riattiva notifiche della chat",
+  "group_chat_notifications_muted": "Notifiche della chat silenziate",
+  "group_chat_notifications_unmuted": "Notifiche della chat attive",
+  "group_leave_confirm_message": "Non riceverai più messaggi e aggiornamenti da questo spazio",
+  "space_mala_name_label": "Nome del mala",
+  "space_mala_name_hint": "es. Buddha della Medicina",
+  "space_mala_mantra": "Mantra",
+  "space_mala_script_label": "Scrittura originale",
+  "space_mala_script_hint": "es. tibetano o sanscrito",
+  "space_mala_pronunciation_hint": "Come si pronuncia in questa lingua",
+  "space_mala_back_to_space": "Torna allo spazio",
+  "space_malas_heading": "Mala",
+  "space_mala_request_title": "Richiedi un mala",
+  "space_mala_request_row": "Richiedi un nuovo mala",
+  "space_mala_request_banner_title": "La tua richiesta viene inviata al team di WeBuddhist",
+  "space_mala_request_banner_body": "Esaminiamo ogni richiesta e aggiungiamo il mala. Riceverai una notifica quando sarà pronto.",
+  "space_mala_mantra_add_one": "Scrittura originale obbligatoria, pronuncia facoltativa",
+  "space_mala_pronunciation": "Pronuncia",
+  "space_mala_beads_per_round": "Grani per giro",
+  "space_mala_reference_image": "Immagine di riferimento (facoltativa)",
+  "space_mala_notes_label": "Note per il nostro team (facoltative)",
+  "space_mala_notes_hint": "Lignaggio, maestro, fonti o qualsiasi altra informazione utile per il nostro team",
+  "space_mala_send_request": "Invia richiesta",
+  "space_mala_send_helper": "Aggiungi un nome e la scrittura originale per inviare",
+  "space_mala_request_discard_title": "Annullare questa richiesta?",
+  "space_mala_request_failed": "Impossibile inviare la richiesta. Riprova.",
+  "space_mala_request_forbidden": "Solo gli amministratori dello spazio possono richiedere un mala.",
+  "space_mala_request_sent_title": "Richiesta inviata",
+  "space_mala_request_sent_body": "Grazie. Esamineremo la tua richiesta e aggiungeremo il mala alla libreria. Riceverai una notifica quando sarà pronto.",
+  "space_mala_in_review": "In revisione",
+  "space_mala_beads_sent_now": "{count} grani · Inviata proprio ora",
+  "@space_mala_beads_sent_now": {
+    "description": "Under a requested mala's name on the Request sent sheet. count is already formatted for the locale.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "group_leave_space": "Lascia lo spazio",
+  "group_leave_space_confirm_title": "Lasciare questo spazio?",
+  "group_leave_space_failed": "Impossibile lasciare lo spazio. Riprova",
+  "group_request_to_join": "Chiedi di unirti",
+  "group_request": "Chiedi di unirti",
+  "group_request_sent": "Richiesta inviata",
+  "group_join_request_title": "Chiedi di unirti",
+  "group_join_request_message_label": "Messaggio (facoltativo)",
+  "group_join_request_message_hint": "Qual è la tua pratica, o chi ti ha invitato?",
+  "group_join_request_send": "Invia richiesta",
+  "group_join_request_sent_snackbar": "Richiesta inviata. Un amministratore la esaminerà",
+  "group_join_request_error": "Impossibile inviare la richiesta. Riprova",
+  "group_join_requests_title": "Richieste di adesione",
+  "group_join_requests_admit": "Accetta",
+  "group_join_requests_deny": "Rifiuta",
+  "group_join_requests_empty": "Nessuna richiesta in sospeso",
+  "group_join_requests_load_error": "Impossibile caricare le richieste di adesione. Riprova",
+  "group_join_requests_admit_error": "Impossibile accettare questa richiesta. Riprova",
+  "group_join_requests_deny_error": "Impossibile rifiutare questa richiesta. Riprova",
+  "group_reports_title": "Segnalazioni",
+  "group_reports_section_posts": "Post",
+  "group_reports_section_comments": "Commenti",
+  "group_reports_section_messages": "Messaggi",
+  "group_reports_count": "{count, plural,\n=1 {1 segnalazione}\nother {{count} segnalazioni}\n}",
+  "@group_reports_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_reports_view_post": "Vedi post",
+  "group_reports_view_message": "Vedi messaggio",
+  "group_reports_delete_post": "Elimina post",
+  "group_reports_delete_comment": "Elimina commento",
+  "group_reports_delete_message": "Elimina messaggio",
+  "group_reports_empty": "Nessuna segnalazione da esaminare",
+  "group_reports_load_error": "Impossibile caricare le segnalazioni. Riprova",
+  "group_reports_delete_confirm_title": "Confermi?",
+  "group_reports_delete_message_confirm": "Questo messaggio verrà rimosso definitivamente",
+  "group_reports_message_removed": "Il messaggio è stato rimosso",
+  "group_reports_delete_message_error": "Impossibile eliminare il messaggio. Riprova",
+  "group_members_only_title": "Solo per i membri",
+  "group_members_only_message": "Unisciti a questo spazio per vederne i contenuti",
+  "group_join_request_waiting_title": "In attesa di un amministratore",
+  "group_join_request_waiting_message": "Ti avviseremo quando la tua richiesta sarà stata esaminata",
+  "group_members_load_error": "Impossibile caricare i membri. Riprova",
+  "group_followers_load_error": "Impossibile caricare i follower. Riprova.",
+  "group_members_empty": "Ancora nessun membro",
+  "group_member_admin": "Admin",
+  "group_member_owner": "Proprietario",
+  "group_remove_member": "Rimuovi {name}",
+  "@group_remove_member": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "group_remove_member_title": "Rimuovi {name}",
+  "@group_remove_member_title": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "group_remove_member_message": "Verrà rimosso da questo spazio e non potrà rientrare per {duration}.",
+  "@group_remove_member_message": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "group_remove_member_blocked_for": "Non può rientrare per",
+  "group_remove_member_duration_day": "1 giorno",
+  "group_remove_member_duration_days": "{count} giorni",
+  "@group_remove_member_duration_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_remove_member_duration_year": "1 anno",
+  "group_remove_member_reason_label": "Motivo (facoltativo)",
+  "group_remove_member_reason_hint": "Perché stai rimuovendo questo membro?",
+  "group_remove_member_action": "Rimuovi membro",
+  "group_remove_member_success": "{name} è stato rimosso dallo spazio",
+  "@group_remove_member_success": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "group_remove_member_error": "Impossibile rimuovere questo membro. Riprova",
+  "group_join_banned_until": "Sei stato rimosso da questo spazio e non puoi rientrare fino al {date}",
+  "@group_join_banned_until": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_join_banned": "Sei stato rimosso da questo spazio e non puoi ancora rientrare",
+  "group_removed_title": "Sei stato rimosso da questo spazio",
+  "group_removed_message": "Un amministratore di {group} ti ha rimosso da questo spazio. Non potrai vedere post, eventi e pratiche né chiedere di rientrare per {duration}.",
+  "@group_removed_message": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "group_removed_message_no_date": "Un amministratore di {group} ti ha rimosso da questo spazio. Non potrai rientrare finché un amministratore non lo consentirà",
+  "@group_removed_message_no_date": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_removed_rejoin_label": "Potrai chiedere di unirti a questo spazio il",
+  "group_removed_rejoin_value": "{date} · {remaining}",
+  "@group_removed_rejoin_value": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "group_removed_day_left": "1 giorno rimanente",
+  "group_removed_days_left": "{count} giorni rimanenti",
+  "@group_removed_days_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_removed_last_day": "Meno di un giorno rimanente",
+  "group_followers_empty": "Ancora nessun follower",
+  "group_follower": "follower",
+  "group_followers": "follower",
+  "group_links_title": "Link",
+  "group_about_description": "Descrizione",
+  "group_about_empty": "Nessuna informazione ancora disponibile",
+  "group_and_more_links": "e altri {count} link",
+  "group_practice_with_us": "Pratica con noi",
+  "series_practicing_with_group": "In pratica con {groupName}",
+  "@series_practicing_with_group": {
+    "placeholders": {
+      "groupName": {
+        "type": "String"
+      }
+    }
+  },
+  "group_change_practice_title": "Cambia spazio di pratica",
+  "group_change_practice_message": "Stai già praticando questo piano con un altro spazio. Vuoi cambiare spazio di pratica?",
+  "group_join_to_contribute": "Unisciti per contribuire",
+  "group_accumulator_join_error": "Impossibile unirsi all'accumulo. Riprova",
+  "group_accumulator_practice_unavailable": "Questa pratica non può essere aperta al momento.",
+  "group_accumulator_join_before_practice": "Unisciti a questo accumulo prima di aggiungerlo alle tue pratiche",
+  "group_accumulator_participants": "{count} partecipanti",
+  "@group_accumulator_participants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_accumulator_leaderboard": "Classifica",
+  "group_accumulator_everyone": "Tutti",
+  "group_accumulator_me": "Io",
+  "group_accumulator_my_contributions": "I miei contributi",
+  "group_accumulator_recited": "Recitazioni",
+  "group_accumulator_total": "Totale",
+  "group_accumulator_contributions_empty": "Unisciti a questo accumulo per tenere traccia dei tuoi contributi",
+  "group_accumulator_leaderboard_empty": "Ancora nessuna recitazione",
+  "group_accumulator_recite_now": "Recita ora",
+  "group_accumulator_view_practice": "Vedi pratica",
+  "group_accumulator_chant_again": "Recita di nuovo",
+  "group_accumulator_finish_session": "Termina sessione",
+  "group_accumulator_completed_recitations": "Recitazioni completate",
+  "@group_accumulator_completed_recitations": {
+    "description": "Label above the big number of recitations at the end of a group chant"
+  },
+  "group_accumulator_recite_again": "Recita di nuovo",
+  "@group_accumulator_recite_again": {
+    "description": "Counts the recitation just finished and jumps back to the start of the chant"
+  },
+  "group_accumulator_finish_and_count": "Termina e conta",
+  "@group_accumulator_finish_and_count": {
+    "description": "Counts the recitation just finished and ends the chant session"
+  },
+  "group_accumulator_finish_without_counting": "Termina senza contare",
+  "@group_accumulator_finish_without_counting": {
+    "description": "Ends the chant session without counting the recitation just finished"
+  },
+  "group_accumulator_recitations_counted": "{count, plural,\n=1 {1 recitazione conteggiata}\nother {{count} recitazioni conteggiate}\n}",
+  "@group_accumulator_recitations_counted": {
+    "description": "Toast after Recite again; count is the recitations counted so far in this visit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_accumulator_recitation_count_badge": "×{count}",
+  "@group_accumulator_recitation_count_badge": {
+    "description": "Running recitation count on the reader's section chip",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "undo": "Annulla",
+  "group_accumulator_offline_recitation": "Recitazione offline",
+  "group_accumulator_add_offline_chants_title": "Aggiungi recitazioni offline:",
+  "group_accumulator_add_offline_chants_message": "Aggiungi il numero di recitazioni fatte fuori dall'app",
+  "group_accumulator_session_complete": "Sessione completata!",
+  "group_accumulator_session_recitations": "Hai completato {count} recitazioni in questa sessione",
+  "@group_accumulator_session_recitations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_accumulator_session_share_message": "Ho completato {count} recitazioni in \"{accumulation}\", un'accumulazione di {group} su WeBuddhist. Unisciti a me!",
+  "@group_accumulator_session_share_message": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "accumulation": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_accumulator_session_share_message_no_group": "Ho completato {count} recitazioni nell'accumulazione \"{accumulation}\" su WeBuddhist. Unisciti a me!",
+  "@group_accumulator_session_share_message_no_group": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "accumulation": {
+        "type": "String"
+      }
+    }
+  },
+  "group_accumulator_session_share_error": "Impossibile condividere la sessione. Riprova",
+  "group_recitation_collection_share_message": "Scopri \"{collection}\", una raccolta di canti di {group} su WeBuddhist. Unisciti a noi nella pratica!",
+  "@group_recitation_collection_share_message": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_recitation_collection_share_message_no_group": "Scopri la raccolta di canti \"{collection}\" su WeBuddhist. Unisciti a noi nella pratica!",
+  "@group_recitation_collection_share_message_no_group": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      }
+    }
+  },
+  "group_recitation_collection_completed_title": "{collection} completata",
+  "@group_recitation_collection_completed_title": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      }
+    }
+  },
+  "group_recitation_collection_dedication": "Per questo merito, possano tutti gli esseri\nessere liberi dalla sofferenza",
+  "@group_and_more_links": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "share_this_verse": "Condividi questa strofa",
+  "shared_from": "Condiviso da",
+  "verse_share_error": "Impossibile condividere la citazione. Riprova",
+  "verse_comments_title": "Commenti · {count}",
+  "@verse_comments_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verse_likes_title": "Mi piace · {count}",
+  "@verse_likes_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "likes_title": "Mi piace",
+  "likes_empty": "Ancora nessun Mi piace",
+  "verse_like_failed": "Impossibile aggiornare il Mi piace. Riprova",
+  "verse_comment_failed": "Impossibile pubblicare il commento. Riprova",
+  "verse_comment_replying_to": "In risposta a {name}",
+  "@verse_comment_replying_to": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_app_message": "Uso questa app per costruire una pratica buddhista quotidiana e ho pensato che ti piacerebbe.",
+  "share_streak_message": "Sto costruendo l'abitudine di praticare ogni giorno e volevo condividerla con te. Con un amico è più facile essere costanti. Unisciti a me su WeBuddhist.",
+  "share_chant_message": "Volevo condividere questo canto con te. Puoi praticarlo e trovare un'intera libreria di altri canti e testi su WeBuddhist.",
+  "share_quote_message": "Mi è piaciuta questa citazione su WeBuddhist e volevo condividerla con te. Leggi altre citazioni ispiranti sull'app WeBuddhist.",
+  "share_poem_message": "Mi è piaciuta questa poesia su WeBuddhist e volevo condividerla con te.",
+  "share_poem_title": "“{title}”",
+  "@share_poem_title": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "share_mala_message": "Sto usando questo mala digitale su WeBuddhist e volevo condividerlo con te. È un modo semplice per praticare ovunque tu vada.",
+  "share_passage_message": "Mi è piaciuto questo brano e volevo condividerlo con te. Puoi leggerlo nel suo contesto su WeBuddhist.",
+  "share_timer_message": "Volevo condividere con te questo timer di meditazione di WeBuddhist. Rende facile creare una pratica di meditazione.",
+  "share_plan_message": "Sto seguendo questo piano di pratica buddhista e volevo condividerlo con te. Puoi unirti a me gratuitamente su WeBuddhist.",
+  "share_plan_subject": "Unisciti a me su WeBuddhist",
+  "share_group_invite_message": "Unisciti a me in questo spazio. Pratichiamo insieme su WeBuddhist!",
+  "weekday_monday": "LUN",
+  "weekday_tuesday": "MAR",
+  "weekday_wednesday": "MER",
+  "weekday_thursday": "GIO",
+  "weekday_friday": "VEN",
+  "weekday_saturday": "SAB",
+  "weekday_sunday": "DOM",
+  "reader_search_failed": "Ricerca non riuscita.\nRiprova",
+  "reader_swipe_up_for_more": "Scorri verso l'alto per altro",
+  "reader_videos": "Video",
+  "mala_no_mantras": "Nessun mantra disponibile",
+  "mala_count_load_error": "Impossibile caricare il tuo conteggio",
+  "bookmarks_empty_all_title": "Ancora nessun segnalibro",
+  "bookmarks_empty_all_subtitle": "Aggiungi ai segnalibri qualsiasi contenuto per salvarlo qui",
+  "bookmarks_empty_plans_title": "Ancora nessun piano salvato",
+  "bookmarks_empty_plans_subtitle": "Aggiungine uno ai segnalibri per salvarlo qui",
+  "bookmarks_empty_malas_title": "Ancora nessun mala salvato",
+  "bookmarks_empty_malas_subtitle": "Aggiungine uno ai segnalibri per salvarlo qui",
+  "bookmarks_empty_group_accumulations_title": "Ancora nessuna accumulazione salvata",
+  "bookmarks_empty_group_accumulations_subtitle": "Aggiungine una ai segnalibri per salvarla qui",
+  "bookmarks_empty_timers_title": "Ancora nessun timer salvato",
+  "bookmarks_empty_timers_subtitle": "Aggiungine uno ai segnalibri per salvarlo qui",
+  "bookmarks_empty_texts_title": "Ancora nessun testo salvato",
+  "bookmarks_empty_texts_subtitle": "Aggiungine uno ai segnalibri per salvarlo qui",
+  "bookmark_removed": "Segnalibro rimosso",
+  "bookmark_remove_failed": "Impossibile rimuovere il segnalibro",
+  "bookmark_saved": "Segnalibro salvato",
+  "bookmark_save_failed": "Impossibile salvare il segnalibro",
+  "bookmarks_yesterday": "Ieri",
+  "webview_timeout_error": "Il caricamento della pagina ha richiesto troppo tempo. Controlla la tua connessione internet",
+  "webview_load_failed": "Impossibile caricare la pagina",
+  "privacy_policy_load_error": "Impossibile caricare l'informativa sulla privacy",
+  "terms_of_service_load_error": "Impossibile caricare i termini di servizio",
+  "series_enroll_error": "Impossibile iscriversi alla serie",
+  "series_share_message": "Unisciti a me nella pratica di {title} su WeBuddhist.\n\n{url}",
+  "@series_share_message": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "player_back_10": "Indietro di 10 secondi",
+  "player_pause": "Pausa",
+  "player_play": "Riproduci",
+  "player_forward_10": "Avanti di 10 secondi",
+  "player_fullscreen": "Schermo intero",
+  "player_exit_fullscreen": "Esci da schermo intero",
+  "session_plans_load_error": "Impossibile caricare i piani.\nRiprova più tardi",
+  "session_chants_load_error": "Impossibile caricare i canti",
+  "session_no_chants": "Nessun canto trovato",
+  "session_malas_load_error": "Impossibile caricare i mala",
+  "session_no_malas": "Nessun mala trovato",
+  "session_timers_load_error": "Impossibile caricare i timer",
+  "session_no_timers": "Nessun timer trovato",
+  "days_count": "{count, plural,\n=1 {1 giorno}\nother {{count} giorni}\n}",
+  "@days_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timer_minute_session": "Sessione di {minutes} min",
+  "@timer_minute_session": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timer_notification_in_progress": "Meditazione in corso",
+  "timer_notification_paused": "In pausa · {time} rimanenti",
+  "@timer_notification_paused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_notification_complete": "La tua sessione è completata",
+  "plan_day_of": "Giorno {day} di {total}",
+  "@plan_day_of": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pagination_position": "{current} di {total}",
+  "@pagination_position": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "plan_shorts_title": "Video brevi dalla comunità",
+  "author_details_load_error": "Impossibile caricare i dettagli dell'autore.\nRiprova",
+  "link_cannot_open": "Impossibile aprire questo link",
+  "link_invalid": "URL non valido",
+  "author_no_plans": "Ancora nessun piano creato",
+  "author_plans_load_error": "Impossibile caricare i piani",
+  "drag_to_resize": "Trascina per ridimensionare",
+  "day_completion_share_message": "Ho appena completato un giorno della mia pratica su WeBuddhist. Unisciti a me per costruire insieme l'abitudine di praticare ogni giorno.",
+  "group_accumulator_share_message": "Sto partecipando a \"{accumulation}\", un'accumulazione di {group} su WeBuddhist. Unisciti a me!",
+  "@group_accumulator_share_message": {
+    "placeholders": {
+      "accumulation": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_accumulator_share_message_no_group": "Sto partecipando all'accumulazione \"{accumulation}\" su WeBuddhist. Unisciti a me!",
+  "@group_accumulator_share_message_no_group": {
+    "placeholders": {
+      "accumulation": {
+        "type": "String"
+      }
+    }
+  },
+  "chats_title": "Chat",
+  "chats_empty_title": "Ancora nessuna chat",
+  "chats_empty_body": "Unisciti a uno spazio per iniziare a chattare",
+  "group_chat_inappropriate": "Non è stato possibile inviare questo messaggio perché contiene espressioni non consentite",
+  "group_chat_not_a_member": "Solo i membri possono aprire questa chat",
+  "group_chat_open": "Chat",
+  "group_chat_message_hint": "Messaggio",
+  "group_chat_today": "Oggi",
+  "group_chat_yesterday": "Ieri",
+  "group_chat_empty_title": "Ancora nessun messaggio",
+  "group_chat_empty_body": "Inizia la conversazione con il tuo spazio",
+  "group_chat_load_failed": "Impossibile caricare i messaggi",
+  "chat_room_closed": "Questa chat è stata chiusa.",
+  "group_chat_message_not_found": "Questo messaggio non è più nella chat",
+  "group_chat_message_too_far_back": "Questo messaggio è più indietro nella chat",
+  "group_chat_keep_looking": "Continua a cercare",
+  "group_chat_retry": "Riprova",
+  "group_chat_unknown_sender": "Membro",
+  "group_chat_reactions_all": "Tutte",
+  "group_chat_reacted": "Ha reagito",
+  "group_chat_reply": "Rispondi",
+  "group_chat_copy": "Copia",
+  "group_chat_copied": "Messaggio copiato",
+  "group_chat_report": "Segnala",
+  "group_chat_report_title": "Perché stai segnalando questo messaggio?",
+  "group_chat_report_privacy": "Il tuo nome resta privato",
+  "group_chat_report_reason_harassment": "Molestie o bullismo",
+  "group_chat_report_reason_hate": "Incitamento all'odio o linguaggio offensivo",
+  "group_chat_report_reason_sexual": "Contenuti sessuali o espliciti",
+  "group_chat_report_reason_spam": "Spam o truffe",
+  "group_chat_report_reason_off_topic": "Fuori tema o di disturbo",
+  "group_chat_report_reason_other": "Altro",
+  "group_chat_report_note_title": "Aggiungi una nota",
+  "group_chat_report_note_hint": "Altro...",
+  "group_chat_report_submit": "Invia segnalazione",
+  "group_chat_report_thanks": "Grazie per la segnalazione",
+  "group_chat_report_offline": "Sei offline. Riprova più tardi",
+  "group_chat_report_failed": "Impossibile inviare la segnalazione",
+  "group_chat_report_retry": "Riprova",
+  "group_chat_delete": "Elimina",
+  "group_chat_delete_title": "Eliminare il messaggio?",
+  "group_chat_delete_title_many": "Eliminare {count} messaggi?",
+  "@group_chat_delete_title_many": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_delete_confirm_body": "{count, plural,\n=1 {Questo messaggio verrà rimosso dalla chat per tutti}\nother {Questi messaggi verranno rimossi dalla chat per tutti}\n}",
+  "@group_chat_delete_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_delete_failed": "{count, plural,\n=1 {Impossibile eliminare il messaggio}\nother {Impossibile eliminare {count} messaggi}\n}",
+  "@group_chat_delete_failed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_selection_limit": "Puoi selezionare fino a {count} messaggi",
+  "@group_chat_selection_limit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_message_deleted_by_sender": "Questo messaggio è stato eliminato",
+  "group_chat_reaction_failed": "Impossibile salvare la tua reazione",
+  "group_chat_reactions_count": "{count, plural,\n=1 {1 reazione}\nother {{count} reazioni}\n}",
+  "@group_chat_reactions_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_you": "Tu",
+  "group_chat_tap_to_remove": "Tocca per rimuovere",
+  "group_chat_reply_parent_gone": "Quel messaggio non è più disponibile, quindi la citazione è stata rimossa. Invia di nuovo per pubblicare il tuo messaggio",
+  "group_chat_preview_photo": "Foto",
+  "group_chat_preview_photos": "{count, plural,\n=1 {1 foto}\nother {{count} foto}\n}",
+  "@group_chat_preview_photos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_preview_video": "Video",
+  "group_chat_preview_videos": "{count, plural,\n=1 {1 video}\nother {{count} video}\n}",
+  "@group_chat_preview_videos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_preview_media": "Media",
+  "group_chat_media_upload_failed": "Impossibile caricare il file multimediale. Riprova",
+  "group_chat_media_sending": "Invio {current} di {total}",
+  "@group_chat_media_sending": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_failed": "Non riuscito",
+  "group_chat_media_share_title": "Condividi in chat",
+  "group_chat_media_gallery": "Galleria",
+  "group_chat_media_camera": "Fotocamera",
+  "group_chat_media_photo": "Foto",
+  "group_chat_media_video": "Video",
+  "group_chat_media_caption_hint": "Messaggio…",
+  "group_chat_media_camera_caption_hint": "Aggiungi una didascalia…",
+  "group_chat_media_send": "Invia",
+  "group_chat_media_limited_access": "Vengono mostrate solo le foto che hai autorizzato.",
+  "group_chat_media_select_more": "Seleziona altre",
+  "group_chat_media_permission_title": "Consenti l'accesso alle foto",
+  "group_chat_media_permission_body": "Consenti l'accesso alle tue foto in Impostazioni per condividere foto e video.",
+  "group_chat_media_open_settings": "Apri Impostazioni",
+  "group_chat_media_empty": "Nessuna foto o video trovato su questo dispositivo.",
+  "group_chat_media_empty_limited": "Nessuna delle foto che hai autorizzato è ancora qui.",
+  "group_chat_media_unreadable": "Alcuni elementi non sono stati caricati e sono stati deselezionati. Selezionali di nuovo o invia il resto.",
+  "group_chat_media_photo_limit": "Puoi selezionare fino a {count} foto.",
+  "@group_chat_media_photo_limit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_mixed_selection": "Invia fino a {count} foto, oppure un video da solo.",
+  "@group_chat_media_mixed_selection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_video_unreadable": "Impossibile aprire questo video. Scegline un altro.",
+  "group_chat_media_error_photo_too_large": "Questa foto è troppo grande per essere inviata, anche dopo la compressione.",
+  "group_chat_media_error_too_large": "Questo file è troppo grande per essere inviato.",
+  "group_chat_media_error_too_long": "I video possono durare fino a {max}.",
+  "@group_chat_media_error_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_error_unsupported": "Questo tipo di file non può essere inviato.",
+  "group_chat_media_error_rate_limited": "Hai condiviso molte foto e video. Riprova più tardi.",
+  "group_chat_media_error_disabled": "Foto e video sono disattivati in questa chat.",
+  "group_chat_media_video_busy": "Un altro video è ancora in preparazione. Riprova tra un istante.",
+  "group_chat_media_video_too_large": "Questo video pesa {size} MB. I video possono arrivare fino a {max} MB, quindi non può essere aggiunto.",
+  "@group_chat_media_video_too_large": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_video_too_long": "Questo video dura {duration}. I video possono durare fino a {max}, quindi non può essere aggiunto.",
+  "@group_chat_media_video_too_long": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_camera_too_large": "Questo video pesa {size} MB. I video possono arrivare fino a {max} MB. Registra un video più breve.",
+  "@group_chat_media_camera_too_large": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_camera_too_long": "Questo video dura {duration}. I video possono durare fino a {max}. Registra un video più breve.",
+  "@group_chat_media_camera_too_long": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_position": "{index} di {total}",
+  "@group_chat_media_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_download": "Scarica",
+  "group_chat_media_saved": "Salvato nelle tue foto",
+  "group_chat_media_save_failed": "Impossibile salvare. Riprova",
+  "group_chat_media_save_denied": "Consenti l'accesso alle foto in Impostazioni per salvare",
+  "group_chat_media_mute": "Disattiva audio",
+  "group_chat_media_unmute": "Attiva audio",
+  "group_chat_browser_open_external": "Apri nel browser",
+  "group_chat_browser_copy_link": "Copia link",
+  "group_chat_browser_link_copied": "Link copiato",
+  "group_chat_browser_back": "Indietro",
+  "group_chat_browser_forward": "Avanti",
+  "group_chat_browser_load_failed": "Impossibile caricare questa pagina",
+  "group_tab_posts": "Post",
+  "group_tab_events": "Eventi",
+  "group_tab_learn": "Impara",
+  "@group_tab_learn": {
+    "description": "Space profile: tab with the space's reels (short videos and image carousels) as a grid"
+  },
+  "group_learn_empty_title": "Ancora nessun reel",
+  "@group_learn_empty_title": {
+    "description": "Space profile, Learn tab: title when the space has published no reels"
+  },
+  "group_learn_empty_message": "I video brevi e i caroselli pubblicati da questo spazio appariranno qui",
+  "@group_learn_empty_message": {
+    "description": "Space profile, Learn tab: line under the empty title"
+  },
+  "group_learn_load_error": "Impossibile caricare i reel. Riprova",
+  "@group_learn_load_error": {
+    "description": "Space profile, Learn tab: the reels failed to load"
+  },
+  "group_learn_reel": "Reel",
+  "@group_learn_reel": {
+    "description": "Space profile, Learn tab: screen-reader label of a grid tile whose reel has no caption"
+  },
+  "group_learn_views": "{count} visualizzazioni",
+  "@group_learn_views": {
+    "description": "Space profile, Learn tab: screen-reader label of a tile's view count; count is already formatted (1.2K)",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "learn_just_watched": "Appena visto",
+  "@learn_just_watched": {
+    "description": "Space profile, Learn tab: label over the reel the viewer was watching in the Learn feed before opening the space"
+  },
+  "group_posts_empty_title": "Ancora nessun post",
+  "group_posts_empty_message": "Condividi il primo aggiornamento del tuo spazio",
+  "group_posts_load_error": "Impossibile caricare i post. Riprova",
+  "group_post_button": "Pubblica",
+  "group_post_new_title": "Nuovo post",
+  "group_post_posting_to": "Pubblica in:",
+  "group_post_caption_hint": "Che c'è di nuovo?",
+  "group_post_photos": "Foto",
+  "group_post_link": "Link",
+  "group_post_discard_title": "Scartare il post?",
+  "group_post_discard_message": "Perderai quello che hai scritto",
+  "group_post_keep_editing": "Continua a modificare",
+  "group_post_discard": "Scarta",
+  "group_post_add_link_title": "Aggiungi link",
+  "group_post_add_link_hint": "Incolla un link e mostreremo un'anteprima",
+  "group_post_link_field_hint": "Link",
+  "group_post_attach": "Allega",
+  "group_post_attach_as_link": "Allega come link",
+  "group_post_preview_failed_title": "Impossibile caricare l'anteprima",
+  "group_post_preview_failed_message": "Puoi comunque allegarlo come link",
+  "group_post_invalid_link": "Inserisci un link valido, ad esempio: https://example.com",
+  "group_post_in_app_content": "Contenuto dell'app",
+  "group_post_add_in_app_content_title": "Aggiungi contenuto dell'app",
+  "group_post_in_app_content_empty": "Ancora nulla da aggiungere",
+  "group_post_photo_limit": "Puoi aggiungere fino a {count} foto",
+  "@group_post_photo_limit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_post_upload_error": "Impossibile caricare le foto. Riprova",
+  "group_post_publish_error": "Impossibile pubblicare il post. Riprova",
+  "group_post_published": "Il tuo post è stato pubblicato.",
+  "group_post_delete_title": "Eliminare il post?",
+  "group_post_delete_message": "Questo post verrà rimosso definitivamente",
+  "group_post_delete_failed": "Impossibile eliminare il post. Riprova",
+  "edit": "Modifica",
+  "group_post_edit_title": "Modifica post",
+  "group_post_update_error": "Impossibile salvare le modifiche. Riprova",
+  "group_post_updated": "Le tue modifiche sono state salvate",
+  "chant_book_already_in_practices": "Questa raccolta di canti è già nelle tue pratiche",
+  "practice_group_accumulator_already_added": "Questa accumulazione è già nelle tue pratiche",
+  "event_live_badge": "IN DIRETTA",
+  "event_live_video_mode": "Video",
+  "event_live_audio_mode": "Audio",
+  "event_live_go_live": "In diretta",
+  "event_replays": "Registrazioni",
+  "event_replay_session": "Giorno {day} · Sessione {session}",
+  "@event_replay_session": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "event_replay_recording": "Registrazione",
+  "event_replay_back_to_live": "Torna alla diretta",
+  "event_replays_empty": "Ancora nessuna registrazione",
+  "event_puja_starts_in": "La puja inizia tra",
+  "event_puja_not_started": "La puja non è ancora iniziata",
+  "event_prayer_requests": "Richiesta di benedizione",
+  "event_prayer_request_count": "{count, plural,\n=1 {1 richiesta}\nother {{count} richieste}\none {1 richiesta}\n}",
+  "@event_prayer_request_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_empty_title": "Ancora nessuna richiesta di benedizione",
+  "event_prayer_empty_body": "La tua richiesta e quelle del tuo spazio appariranno qui",
+  "event_prayer_add": "Aggiungi una richiesta di benedizione",
+  "event_prayer_hint": "Condividi una richiesta di benedizione",
+  "event_prayer_hint_intention": "Richiedi una preghiera per: {topics}",
+  "@event_prayer_hint_intention": {
+    "placeholders": {
+      "topics": {
+        "type": "String"
+      }
+    }
+  },
+  "event_prayer_load_failed": "Impossibile caricare le richieste di benedizione",
+  "event_prayer_closed": "Le richieste di benedizione sono chiuse per questo evento",
+  "group_prayer_closed": "Le richieste di preghiera sono chiuse per questo spazio",
+  "group_prayer_delete_body": "Verrà rimossa per tutti in questo spazio.",
+  "event_prayer_pray": "Benedizione",
+  "event_prayer_my_count": "+{count}",
+  "@event_prayer_my_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_new_request": "Nuova richiesta di benedizione",
+  "event_prayer_edit_request": "Modifica richiesta di preghiera",
+  "event_prayer_delete_title": "Eliminare la richiesta di preghiera?",
+  "event_prayer_delete_body": "Verrà rimossa per tutti in questo evento.",
+  "event_prayer_delete_failed": "Impossibile eliminare la richiesta di preghiera",
+  "event_prayer_choose_intention": "Scegli un'intenzione",
+  "event_prayer_intentions_failed": "Impossibile caricare le intenzioni",
+  "event_prayer_request_button": "Richiedi benedizione",
+  "event_prayer_you": "Tu",
+  "event_prayer_waiting_first": "In attesa della prima benedizione...",
+  "event_prayer_more_praying": "+{count} altre benedizioni",
+  "@event_prayer_more_praying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_people_praying": "{count, plural,\n=1 {{count} benedizione}\nother {{count} altre benedizioni}\n}",
+  "@event_prayer_people_praying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_praying_for_you": "Hai ricevuto una benedizione",
+  "event_prayer_your_request": "La tua richiesta",
+  "event_prayer_supporters_failed": "Impossibile caricare chi sta pregando.",
+  "event_prayer_no_supporters": "Ancora nessuna benedizione",
+  "event_prayer_sort_by": "Prega per",
+  "event_prayer_sort_needs_prayers": "In attesa di preghiere",
+  "event_prayer_sort_most_prayed": "Più pregate",
+  "event_prayer_sort_newest": "Più recenti",
+  "event_prayer_sort_oldest": "Meno recenti",
+  "event_prayer_sort_by_intention": "Per intenzione",
+  "event_prayer_clear_intention": "Rimuovi intenzione",
+  "event_prayer_filter_empty_title": "Nessuna richiesta corrispondente",
+  "event_prayer_filter_empty_body": "Prova un altro ordine o un'altra intenzione",
+  "event_prayer_see_translation": "Vedi traduzione",
+  "event_prayer_see_original": "Vedi originale",
+  "event_prayer_translated_from": "Tradotto da {language}",
+  "@event_prayer_translated_from": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "event_prayer_translated": "Tradotto",
+  "event_prayer_sort_mine": "Le mie preghiere",
+  "event_prayer_section_active": "Attive",
+  "event_prayer_section_accomplished": "Esaudite",
+  "event_prayer_mark_accomplished": "Esaudita",
+  "event_prayer_mark_active": "Segna come attiva",
+  "event_prayer_mine_empty_title": "Non hai ancora inviato richieste di preghiera",
+  "event_prayer_mine_empty_body": "Le richieste che pubblichi qui appariranno in questo elenco",
+  "event_prayer_update_failed": "Impossibile aggiornare la richiesta di preghiera",
+  "event_prayer_find": "Trova una preghiera per te",
+  "event_prayer_random": "Casuale",
+  "event_prayer_finding": "Ricerca di una richiesta di benedizione...",
+  "event_prayer_found": "Questa persona ha bisogno della tua preghiera",
+  "event_prayer_skip": "Salta",
+  "event_prayer_next": "Prossima richiesta di preghiera",
+  "event_prayer_be_first": "Prega per primo",
+  "event_prayer_random_empty_title": "Ancora nessuna preghiera da trovare",
+  "event_prayer_random_empty_body": "Nessun altro ha ancora pubblicato una richiesta qui",
+  "event_prayer_random_failed": "Impossibile trovare una preghiera",
+  "event_prayer_people_count": "{count, plural,\n=1 {1 persona}\nother {{count} persone}\n}",
+  "@event_prayer_people_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_prayers_count": "{count, plural,\n=1 {1 preghiera}\nother {{count} preghiere}\n}",
+  "@event_prayer_prayers_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "me_prayer_requests": "Le mie richieste di preghiera",
+  "me_prayer_requests_empty_title": "Ancora nessuna richiesta di preghiera",
+  "me_prayer_requests_empty_body": "Le richieste che pubblichi negli spazi e negli eventi appariranno qui",
+  "me_prayer_delete_body": "Verrà rimossa per tutti in quello spazio o evento.",
+  "recitation_live_sync": "Sincronizza",
+  "recitation_live_label": "Dal vivo",
+  "recitation_live_session_ended": "La sessione dal vivo è terminata",
+  "feedback_add_image": "Aggiungi immagine",
+  "feedback_image_limit": "Puoi allegare fino a {count} immagini",
+  "@feedback_image_limit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedback_send": "Invia",
+  "feedback_error_offline": "Sei offline. Riprova più tardi",
+  "feedback_error_rate_limited": "Troppe richieste. Attendi un istante e riprova",
+  "feedback_error_too_large": "Le immagini sono troppo grandi. Rimuovine una e riprova",
+  "feedback_error_failed": "Impossibile inviare il feedback. Riprova",
+  "feedback_error_unavailable": "Il feedback non è disponibile al momento",
+  "settings_help_contact_row": "Aiuto e contatti",
+  "help_contact_title": "Aiuto e contatti",
+  "help_contact_intro": "Segnala un problema, condividi un'idea o proponiti per aiutare o collaborare. Leggiamo ogni messaggio.",
+  "help_contact_message": "Messaggio",
+  "help_contact_photos": "Foto o screenshot (facoltativo)",
+  "help_contact_topic": "Di cosa si tratta? (facoltativo)",
+  "help_contact_hint_default": "Cosa vorresti dirci?",
+  "help_contact_hint_report_problem": "Cosa è successo e cosa stavi facendo appena prima? Uno screenshot è utile.",
+  "help_contact_hint_idea_feedback": "Cosa renderebbe WeBuddhist più utile per la tua pratica?",
+  "help_contact_hint_suggest_content": "Quale insegnamento, testo o maestro vorresti trovare qui? I link sono benvenuti.",
+  "help_contact_hint_help_collaborate": "Come vorresti aiutare? Raccontaci le tue competenze, le lingue che conosci o il tempo che puoi offrire.",
+  "help_topic_report_problem": "Segnala un problema",
+  "help_topic_idea_feedback": "Idea o feedback",
+  "help_topic_suggest_content": "Suggerisci contenuti",
+  "help_topic_help_collaborate": "Aiuta o collabora",
+  "help_contact_footer": "Le risposte arrivano dal Team WeBuddhist nelle tue chat.",
+  "help_contact_sent_title": "Messaggio inviato",
+  "help_contact_sent_body": "Grazie. Di solito rispondiamo entro 1 giorno. Troverai la risposta nelle tue chat, da parte del Team WeBuddhist.",
+  "help_contact_sent_body_named": "Grazie, {name}. Di solito rispondiamo entro 1 giorno. Troverai la risposta nelle tue chat, da parte del Team WeBuddhist.",
+  "@help_contact_sent_body_named": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "help_contact_your_request": "LA TUA RICHIESTA",
+  "help_contact_open_chat": "Apri chat",
+  "help_context_sent_from": "Inviato da Aiuto e contatti",
+  "help_context_photos": "{count, plural,\n=1 {1 foto}\nother {{count} foto}\n}",
+  "@help_context_photos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chat_official_badge": "Ufficiale",
+  "chat_team_reply_time": "Di solito risponde entro 1 giorno",
+  "connect_failed_load_discover_groups_error": "Impossibile caricare gli spazi",
+  "connect_failed_like_post_error": "Impossibile mettere Mi piace al post",
+  "connect_failed_unlike_post_error": "Impossibile rimuovere Mi piace dal post",
+  "group_events_load_error": "Impossibile caricare gli eventi. Riprova.",
+  "group_events_empty": "Ancora nessun evento",
+  "group_events_empty_message": "Crea il tuo primo incontro: i membri riceveranno una notifica.",
+  "group_event_create_button": "Crea evento",
+  "group_event_new_title": "Nuovo evento",
+  "group_event_step_of": "Passaggio {current} di {total}",
+  "@group_event_step_of": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_step_about": "Informazioni",
+  "group_event_cover_image": "Immagine di copertina",
+  "group_event_add_cover_photo": "Aggiungi foto di copertina",
+  "group_event_change_cover": "Cambia",
+  "group_event_name_and_description": "Nome e descrizione",
+  "group_event_name_label": "Nome dell'evento",
+  "group_event_name_hint": "es. Pratica di gruppo del mercoledì",
+  "group_event_description_label": "Descrizione (facoltativa)",
+  "group_event_description_hint": "Cosa praticherete insieme? C'è qualcosa da portare?",
+  "group_event_write": "Scrivi",
+  "group_event_preview": "Anteprima",
+  "group_event_preview_empty": "Ancora nulla da mostrare in anteprima",
+  "group_event_continue": "Continua",
+  "group_event_name_required_hint": "Aggiungi un nome all'evento per continuare",
+  "group_event_languages_title": "Lingue dell'evento",
+  "group_event_languages_add": "Aggiungi lingua",
+  "group_event_languages_hint": "Preselezionate dalle lingue del tuo spazio. Chi legge vede l'evento nella propria lingua quando disponibile.",
+  "group_event_discard_title": "Scartare l'evento?",
+  "group_event_discard_message": "Perderai ciò che hai inserito",
+  "group_event_format_bold": "Grassetto",
+  "group_event_format_italic": "Corsivo",
+  "group_event_format_heading": "Titolo",
+  "group_event_format_bullet_list": "Elenco puntato",
+  "group_event_format_numbered_list": "Elenco numerato",
+  "group_event_format_link": "Link",
+  "group_event_link_title": "Inserisci link",
+  "group_event_link_text_hint": "Testo",
+  "group_event_link_url_hint": "https://",
+  "group_event_link_insert": "Inserisci",
+  "group_event_step_when_where": "Quando e dove",
+  "group_event_when": "Quando",
+  "group_event_where": "Dove",
+  "group_event_one_time": "Singolo",
+  "group_event_recurring": "Ricorrente",
+  "group_event_date": "Data",
+  "group_event_start_date": "Data di inizio",
+  "group_event_end_date": "Data di fine",
+  "group_event_first_date": "Prima data",
+  "group_event_choose_date": "Scegli una data",
+  "group_event_multi_day": "Evento di più giorni",
+  "group_event_all_day": "Tutto il giorno",
+  "group_event_all_day_hint": "Mostrato come tutto il giorno nella pagina dell'evento.",
+  "group_event_start_time": "Ora di inizio",
+  "group_event_end_time": "Ora di fine",
+  "group_event_add_start_time": "Aggiungi ora di inizio",
+  "group_event_add_end_time": "Aggiungi ora di fine",
+  "group_event_time_starts": "inizia alle {time}",
+  "@group_event_time_starts": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_time_ends": "termina alle {time}",
+  "@group_event_time_ends": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_timezone": "Fuso orario",
+  "group_event_repeats": "Ripetizione",
+  "group_event_choose_repeats": "Scegli come si ripete",
+  "group_event_duration": "Durata",
+  "group_event_duration_decrease": "Riduci durata",
+  "group_event_duration_increase": "Aumenta durata",
+  "group_event_duration_days": "{count, plural,\n=1 {1 giorno}\nother {{count} giorni}\n}",
+  "@group_event_duration_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_repeats_weekly": "Ogni settimana di {weekday}",
+  "@group_event_repeats_weekly": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_monthly": "Ogni mese il {day}",
+  "@group_event_repeats_monthly": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_monthly_lunar": "Ogni mese nel {day} giorno lunare",
+  "@group_event_repeats_monthly_lunar": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_yearly": "Ogni anno il {date}",
+  "@group_event_repeats_yearly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_yearly_lunar": "Ogni anno in questa data lunare",
+  "group_event_full_moon": "Luna piena",
+  "group_event_new_moon": "Luna nuova",
+  "group_event_gregorian": "Gregoriano",
+  "group_event_tibetan_lunar": "Lunare tibetano",
+  "group_event_next_dates": "Prossime date",
+  "group_event_repeats_hint": "Le opzioni si basano sulla prima data.",
+  "group_event_in_person": "In presenza",
+  "group_event_live": "Dal vivo",
+  "group_event_both": "Entrambi",
+  "group_event_venue": "Luogo",
+  "group_event_add_venue": "Aggiungi luogo",
+  "group_event_venue_search_hint": "Cerca zona, via o punto di riferimento",
+  "group_event_venue_no_results": "Nessun luogo trovato",
+  "group_event_venue_search_error": "La ricerca non è disponibile al momento",
+  "group_event_drop_pin": "Posiziona un segnaposto",
+  "group_event_drop_pin_hint": "Scegli il punto sulla mappa",
+  "group_event_pin_marker": "Luogo dell'evento",
+  "group_event_selected_location": "Posizione selezionata",
+  "group_event_pin_unnamed": "Posizione fissata",
+  "group_event_confirm_location": "Conferma posizione",
+  "group_event_name_location": "Dai un nome al luogo",
+  "group_event_venue_name": "Nome del luogo",
+  "group_event_venue_name_hint": "es. Centro Dharma Vajrasattva",
+  "group_event_save_venue": "Salva luogo",
+  "group_event_live_link": "Link della diretta",
+  "group_event_live_link_hint": "youtube.com/… o link di partecipazione",
+  "group_event_use_channel_link": "Usa il link del canale",
+  "group_event_live_link_youtube_help": "La diretta YouTube del tuo spazio. Si riproduce dentro WeBuddhist. Incolla un link diverso per cambiarlo.",
+  "group_event_live_link_custom_help": "Link personalizzato. Si apre fuori da WeBuddhist.",
+  "group_event_live_link_invalid": "Non sembra ancora un link valido",
+  "group_event_pick_date_hint": "Scegli una data per continuare",
+  "group_event_pick_repeats_hint": "Scegli la ripetizione per continuare",
+  "group_event_end_date_hint": "La data di fine deve essere successiva alla data di inizio",
+  "group_event_end_time_hint": "L'ora di fine deve essere successiva all'ora di inizio",
+  "group_event_venue_hint": "Scegli un luogo per continuare",
+  "group_event_link_required_hint": "Aggiungi un link di partecipazione per continuare",
+  "group_event_map_attribution": "© Contributori di OpenStreetMap",
+  "group_event_step_practices": "Pratiche e video",
+  "group_event_optional_note": "Tutto qui è facoltativo. Puoi aggiungere questi dettagli più tardi.",
+  "group_event_practices_section": "Pratiche dell'evento",
+  "group_event_add_practice": "Aggiungi pratica",
+  "group_event_practice_search_hint": "Cerca le pratiche del tuo spazio",
+  "group_event_practice_filter_all": "Tutte",
+  "group_event_practice_filter_content": "Piani e serie",
+  "group_event_practice_filter_collections": "Raccolte di canti",
+  "group_event_practice_filter_accumulators": "Accumulazioni",
+  "group_event_practice_rule": "Un piano o una serie e una raccolta di canti per evento. Aggiungi tutte le accumulazioni che ti servono.",
+  "group_event_practice_replaced": "La scelta di {chosen} ha sostituito {previous}.",
+  "@group_event_practice_replaced": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_practices_empty": "Ancora nessuna pratica in questo spazio",
+  "group_event_practices_load_error": "Impossibile caricare le pratiche. Riprova.",
+  "group_event_practices_none_match": "Nessuna pratica corrispondente",
+  "group_event_add_practices_count": "{count, plural,\n=0 {Aggiungi pratiche}\n=1 {Aggiungi 1 pratica}\nother {Aggiungi {count} pratiche}\n}",
+  "@group_event_add_practices_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_counted_by": "Conteggiato da",
+  "group_event_count_mode_title": "Chi aggiunge il conteggio?",
+  "group_event_count_mode_attendees": "I partecipanti lo aggiungono nell'app",
+  "group_event_count_mode_attendees_hint": "Ogni persona aggiunge le proprie recitazioni, durante o dopo l'evento",
+  "group_event_count_mode_admin": "L'amministratore lo aggiunge per i presenti",
+  "group_event_count_mode_admin_hint": "Inserisci tu il conteggio del gruppo, cioè persone × giri",
+  "group_event_count_mode_admin_short": "Aggiunto dall'admin",
+  "group_event_count_mode_attendees_taken": "Un'altra accumulazione usa già questa modalità. I partecipanti possono aggiungere conteggi a una sola accumulazione per evento.",
+  "group_event_remove_practice": "Rimuovi {title}",
+  "@group_event_remove_practice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_videos_section": "Video informativi",
+  "group_event_videos_hint": "Mostrati nella pagina Informazioni dell'evento. Usali per presentare l'evento o spiegare cosa aspettarsi.",
+  "group_event_add_video": "Aggiungi video",
+  "group_event_video_link": "Link YouTube",
+  "group_event_video_link_hint": "https://youtu.be/…",
+  "group_event_paste": "Incolla",
+  "group_event_video_loading": "Recupero dettagli del video…",
+  "group_event_video_invalid": "Non sembra un link di YouTube. Incolla un link da YouTube.",
+  "group_event_video_source": "YouTube",
+  "group_event_video_untitled": "Video di YouTube",
+  "group_event_remove_video": "Rimuovi video",
+  "group_event_skip": "Salta",
+  "group_event_step_review": "Controlla e pubblica",
+  "group_event_review_event": "Evento",
+  "group_event_review_settings": "Impostazioni",
+  "group_event_review_name": "Nome",
+  "group_event_review_languages": "Lingue",
+  "group_event_review_when": "Quando",
+  "group_event_review_where": "Dove",
+  "group_event_review_live_link": "Link della diretta",
+  "group_event_review_practices": "Pratiche",
+  "group_event_review_videos": "Video informativi",
+  "group_event_review_event_settings": "Impostazioni evento",
+  "group_event_review_none": "Nessuno",
+  "group_event_review_tap_hint": "Tocca una riga per modificarla.",
+  "group_event_review_notify_hint": "I membri ricevono una notifica quando pubblichi.",
+  "group_event_review_more": "{first} + altri {count}",
+  "@group_event_review_more": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_review_recurring_from": "{rule} · {times} · dal {date}",
+  "@group_event_review_recurring_from": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_review_youtube_live": "Diretta YouTube",
+  "group_event_review_online": "Online",
+  "group_event_chat_on": "Chat attiva",
+  "group_event_chat_off": "Chat disattivata",
+  "group_event_notifications_on": "Notifiche attive",
+  "group_event_notifications_off": "Notifiche disattivate",
+  "group_event_all_intentions": "Tutte le intenzioni",
+  "group_event_intentions_count": "{count, plural,\n=1 {1 intenzione}\nother {{count} intenzioni}\n}",
+  "@group_event_intentions_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_publish": "Pubblica",
+  "group_event_publish_error": "Impossibile pubblicare l'evento. Riprova",
+  "group_event_settings_title": "Impostazioni evento",
+  "group_event_settings_chat": "Chat dell'evento",
+  "group_event_settings_chat_hint": "Dà all'evento una chat dedicata, in cui i membri possono parlare e condividere richieste di preghiera.",
+  "group_event_settings_notifications": "Notifiche",
+  "group_event_settings_notifications_hint": "L'avviso alla pubblicazione, il promemoria prima dell'inizio e le notifiche che invii tu.",
+  "group_event_settings_intentions": "Intenzioni di preghiera",
+  "group_event_settings_intentions_hint": "Lascia tutto deselezionato per consentire ogni intenzione.",
+  "group_event_settings_intentions_error": "Impossibile caricare le intenzioni al momento.",
+  "group_event_published_title": "Pubblicato",
+  "group_event_published_headline": "{name} è pubblicato",
+  "@group_event_published_headline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_published_message": "I membri di {group} hanno ricevuto una notifica. Puoi modificarlo in qualsiasi momento dalla pagina dell'evento.",
+  "@group_event_published_message": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_published_message_silent": "Puoi modificarlo in qualsiasi momento dalla pagina dell'evento.",
+  "group_event_view_event": "Vedi evento",
+  "group_event_drafts_section": "Bozze",
+  "group_event_draft_label": "Bozza",
+  "group_event_draft_untitled": "Evento senza titolo",
+  "group_event_draft_menu_continue": "Continua a modificare",
+  "group_event_draft_menu_delete": "Elimina bozza",
+  "group_event_draft_menu_delete_hint": "Questa azione non può essere annullata",
+  "group_event_draft_saved": "Salvato come bozza",
+  "group_event_draft_save_error": "Impossibile salvare la bozza. Riprova",
+  "group_event_draft_deleted": "Bozza eliminata",
+  "group_event_draft_delete_error": "Impossibile eliminare la bozza. Riprova",
+  "group_event_draft_delete_title": "Eliminare la bozza?",
+  "group_event_draft_delete_message": "Questa bozza verrà rimossa definitivamente",
+  "group_event_edit_draft_title": "Modifica bozza",
+  "group_event_edit_title": "Modifica evento",
+  "group_event_save_changes": "Salva modifiche",
+  "group_event_changes_saved": "Modifiche salvate",
+  "group_event_manage": "Gestisci evento",
+  "group_event_manage_details": "Dettagli",
+  "group_event_manage_counts": "Conteggi",
+  "group_event_manage_accumulations": "Accumulazioni",
+  "group_event_manage_admin_adds_pending": "Aggiunti dall'amministratore",
+  "group_event_manage_admin_adds": "Aggiunti dall'amministratore · {count} finora",
+  "@group_event_manage_admin_adds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_manage_attendees_add_pending": "Aggiunti dai partecipanti nell'app",
+  "group_event_manage_attendees_add": "{people, plural,\n=1 {Aggiunti dai partecipanti nell'app · {count} da 1 persona}\nother {Aggiunti dai partecipanti nell'app · {count} da {people} persone}\n}",
+  "@group_event_manage_attendees_add": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_manage_add_count": "Aggiungi conteggio",
+  "group_event_manage_no_accumulations": "Questo evento non ha accumulazioni.",
+  "group_event_manage_recurring_note": "L'elenco dei partecipanti non viene salvato per gli eventi ricorrenti. I conteggi si sommano tra tutte le sessioni.",
+  "group_event_in_person_of_target": "{count} di {target}",
+  "@group_event_in_person_of_target": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_in_total": "{count} in totale",
+  "@group_event_in_person_in_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_legend_app": "App",
+  "group_event_in_person_legend_in_person": "In presenza",
+  "group_event_in_person_add_day": "Aggiungi giorno",
+  "group_event_in_person_day": "Giorno",
+  "group_event_in_person_count": "Conteggio",
+  "group_event_in_person_empty": "Ancora nessun conteggio in presenza.",
+  "group_event_in_person_invalid_count": "Inserisci un numero intero di almeno 1",
+  "group_event_in_person_added": "Conteggio in presenza aggiunto",
+  "group_event_in_person_updated": "Conteggio in presenza aggiornato",
+  "group_event_in_person_deleted": "Conteggio in presenza eliminato",
+  "group_event_in_person_delete_title": "Eliminare il conteggio in presenza?",
+  "group_event_in_person_delete_message": "{count} per {day} verrà sottratto dal totale dell'accumulazione.",
+  "@group_event_in_person_delete_message": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_exists": "Quel giorno ha già un conteggio. Modificalo.",
+  "group_event_in_person_no_accumulation": "Collega un'accumulazione di gruppo a questo evento per registrare i conteggi in presenza.",
+  "group_event_in_person_save_error": "Impossibile salvare il conteggio.",
+  "group_event_in_person_load_more": "Carica altro",
+  "mala_failed_load_catalogue_error": "Impossibile caricare il catalogo",
+  "chant_collection_reload_error": "Impossibile ricaricare il libro dei canti per riordinarlo",
+  "chant_collection_reorder_error": "Impossibile riordinare i canti",
+  "timer_duration_label": "DURATA",
+  "timer_ambient_sound_label": "SUONO AMBIENTALE",
+  "timer_begin_session": "Inizia sessione",
+  "timer_save_changes": "Salva modifiche",
+  "timer_new_title": "Nuovo timer",
+  "timer_title_hint": "Titolo...",
+  "timer_edit_title": "Modifica timer",
+  "timer_your_timers": "I tuoi timer",
+  "timer_ambient_sounds_title": "Suoni ambientali",
+  "timer_ambient_sound_none": "Predefinito (nessun suono)",
+  "timer_ambient_sounds_load_error": "Impossibile caricare i suoni ambientali",
+  "timer_volume_label": "VOLUME",
+  "timer_duration_title": "Durata",
+  "timer_edit": "Modifica timer",
+  "timer_delete": "Elimina timer",
+  "timer_delete_title": "Eliminare il timer?",
+  "timer_delete_message": "Questo timer verrà rimosso dai tuoi timer.",
+  "timer_duration_must_be_greater_than_error": "La durata deve essere maggiore di 0",
+  "timer_duplicate_setup": "Esiste già un timer con questa durata, suono e titolo.",
+  "splash_tagline_1": "Noi buddhisti pratichiamo insieme",
+  "splash_tagline_2": "Noi buddhisti pratichiamo ogni giorno",
+  "timer_create_custom": "Crea un timer personalizzato",
+  "timer_starting": "Avvio...",
+  "timer_duration_hours": "ore",
+  "timer_duration_hr": "h",
+  "timer_duration_sec": "sec",
+  "timer_resume": "Riprendi",
+  "timer_paused_caption": "In pausa · tocca per riprendere",
+  "timer_discard_title": "Scartare questa sessione?",
+  "timer_discard_message": "I tuoi {elapsed} di pratica non verranno salvati",
+  "@timer_discard_message": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_save_session": "Salva sessione",
+  "timer_session_saved": "Sessione salvata",
+  "timer_session_complete": "Sessione completata",
+  "timer_saved_to_practice": "{elapsed} · salvata nella tua pratica",
+  "@timer_saved_to_practice": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_display_title": "Aspetto",
+  "text_size": "Dimensione testo",
+  "reader_more_settings": "Altre impostazioni",
+  "reader_spacing": "Interlinea",
+  "reader_spacing_compact": "Compatta",
+  "reader_spacing_normal": "Normale",
+  "reader_spacing_relaxed": "Ampia",
+  "reader_background": "Sfondo",
+  "reader_background_rice_paper": "Carta di riso",
+  "reader_background_gold": "Oro",
+  "reader_background_sky": "Cielo",
+  "reader_background_white": "Bianco",
+  "reader_background_plum": "Prugna",
+  "reader_background_temple_red": "Rosso tempio",
+  "reader_background_robe_saffron": "Zafferano",
+  "reader_in_the_text": "Nel testo",
+  "reader_ritual_instructions": "Istruzioni rituali",
+  "reader_verse_numbers": "Numeri dei versi",
+  "reader_change_languages": "Cambia lingue",
+  "reader_live_paused": "In pausa",
+  "reader_follow_live": "Segui la diretta",
+  "@reader_follow_live": {
+    "description": "Button at the bottom of the reader during a live recitation, shown once the person has scrolled away or opened a verse: takes the page back to the verse being recited now and follows it again"
+  },
+  "reader_text_smaller": "Testo più piccolo",
+  "reader_text_larger": "Testo più grande",
+  "reader_section_position": "Sezione {current} / {total}",
+  "@reader_section_position": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_round_position": "Giro {current} / {total}",
+  "@reader_round_position": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_round_number": "Giro {current}",
+  "@reader_round_number": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_count_position": "{current} / {total}",
+  "@reader_count_position": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_transliteration_stale": "Questa traslitterazione potrebbe non essere aggiornata.",
+  "@reader_transliteration_stale": {
+    "description": "Note under the script chips of the reader's Languages sheet when the chosen stored transliteration was made before the original text was last edited"
+  },
+  "reader_show_script_in": "Mostra {language} in",
+  "@reader_show_script_in": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_verse_label": "Verso {number}",
+  "@reader_verse_label": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_tab_commentary": "Commento",
+  "reader_tab_versions": "Versioni",
+  "chants_filter_all": "Tutti",
+  "chants_chant_books": "Libri di canti",
+  "chants_filter_single_chants": "Canti singoli",
+  "chants_my_chant_books_title": "I miei libri di canti",
+  "chants_text_only": "Canti solo testo",
+  "chants_from_your_spaces": "Dai tuoi spazi",
+  "chants_explore_more": "Esplora altro",
+  "chants_create_chant_book": "Libro di canti",
+  "chants_open_chant": "Apri canto",
+  "chants_your_spaces": "I tuoi spazi",
+  "chants_other_spaces": "Altri spazi",
+  "chants_search_hint_chant_books": "Cerca canti e libri di canti",
+  "chants_cant_find": "Non trovi il testo che cerchi?",
+  "chants_request_text": "Richiedi testo",
+  "chants_request_done": "Richiesto",
+  "chants_request_sent": "Grazie. Abbiamo ricevuto la tua richiesta.",
+  "chants_request_limit": "Hai inviato molte richieste oggi. Riprova più tardi.",
+  "chants_with_audio": "Canti con audio",
+  "chants_audio_chants": "Canti audio",
+  "reader_no_resources_title": "Nessun commento o versione disponibile per questo passo",
+  "reader_no_resources_subtitle": "Aggiungiamo nuovi testi regolarmente; torna a controllare presto",
+  "mala_section_practice": "Pratica",
+  "mala_section_appearance": "Aspetto",
+  "mala_section_save_share": "Salva e condividi",
+  "mala_mantra_animation": "Animazione del mantra",
+  "mala_play_animation": "Riproduci animazione",
+  "mala_speed": "Velocità",
+  "mala_animation_off": "Disattivata",
+  "mala_bead_style": "Stile dei grani",
+  "mala_bead_default": "Predefinito",
+  "mala_use_this_style": "Usa questo stile",
+  "mala_bead_style_updated": "Stile dei grani aggiornato",
+  "mala_change_image": "Cambia immagine",
+  "mala_use_image": "Usa",
+  "mala_restore_default_image": "Ripristina predefinita",
+  "mala_image_updated": "Immagine aggiornata",
+  "mala_images_empty": "Nessuna immagine disponibile",
+  "mala_images_load_error": "Impossibile caricare le immagini",
+  "mala_bookmarked": "Salvato nei segnalibri",
+  "mala_beads_load_error": "Impossibile caricare gli stili dei grani",
+  "mala_appearance_save_failed": "Impossibile salvare. Riprova",
+  "session_search_plans_hint": "Cerca piani",
+  "@session_search_plans_hint": {
+    "description": "Search field hint on the Plans tab of Add to session."
+  },
+  "session_search_chants_hint": "Cerca canti",
+  "@session_search_chants_hint": {
+    "description": "Search field hint on the Chants tab of Add to session."
+  },
+  "session_search_malas_hint": "Cerca mala",
+  "@session_search_malas_hint": {
+    "description": "Search field hint on the Malas tab of Add to session."
+  },
+  "session_search_timers_hint": "Cerca timer per nome o durata",
+  "@session_search_timers_hint": {
+    "description": "Search field hint on the Timers tab of Add to session; timers match by name or by duration such as '10 min'."
+  },
+  "search_min_query_length": "{count, plural, =1{Digita almeno 1 carattere per cercare} other{Digita almeno {count} caratteri per cercare}}",
+  "@search_min_query_length": {
+    "description": "Shown instead of results while a search query is shorter than the minimum the server accepts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practice_next_session": "Prossima sessione",
+  "practice_more_in_session": "+{count} altri in questa sessione",
+  "@practice_more_in_session": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practice_from_your_spaces": "Dai tuoi spazi",
+  "practice_discover_more": "Scopri altro",
+  "practice_space_accumulations": "Accumulazioni degli spazi",
+  "practice_no_space_accumulations": "Nessuna accumulazione da altri spazi al momento",
+  "practice_search_hint": "Cerca pratiche",
+  "practice_search_recent": "Recenti",
+  "practice_search_no_results": "Nessun risultato per \"{query}\"",
+  "@practice_search_no_results": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_popular_practices": "Pratiche popolari",
+  "practice_start_routine": "Inizia una routine",
+  "@practice_start_routine": {
+    "description": "Label on the My practices pill when the routine is empty; tap opens Edit routine."
+  },
+  "practice_start_routine_hint": "Oppure tocca una pratica e scegli Aggiungi alle mie pratiche.",
+  "@practice_start_routine_hint": {
+    "description": "Helper line under the Start a routine pill on the Practice tab."
+  },
+  "plan_day_locked": "Questo giorno è bloccato",
+  "@plan_day_locked": {
+    "description": "Shown in place of a plan day's tasks when the author has locked that day."
+  },
+  "plan_day_opens_at": "Si sblocca il {date}",
+  "@plan_day_opens_at": {
+    "description": "Shown on a locked plan day that opens at a set time. {date} is the local date and time, e.g. 8 Dec, 10:30.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_create_a_space": "Crea uno spazio",
+  "space_create_title": "Crea spazio di pratica",
+  "space_create_logo": "Logo",
+  "space_create_banner": "Banner",
+  "space_create_optional": "(Facoltativo)",
+  "space_create_change_logo": "Cambia logo",
+  "space_create_change_banner": "Cambia banner",
+  "space_create_upload_photo": "Carica dalle tue foto",
+  "space_create_choose_preset": "Scegli tra le immagini predefinite",
+  "space_create_use": "Usa",
+  "space_create_title_and_about": "Titolo e informazioni",
+  "space_create_add_language": "Aggiungi lingua",
+  "space_create_title_label": "Titolo in {language}",
+  "@space_create_title_label": {
+    "description": "Label above a language's title field, e.g. 'English title'",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_description_label": "Descrizione in {language}",
+  "@space_create_description_label": {
+    "description": "Label above a language's description field, e.g. 'English description'",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_description_hint": "Una breve descrizione dello spazio",
+  "space_create_title_required": "Inserisci un titolo",
+  "space_create_visibility": "Rendi questo spazio",
+  "space_create_private": "Privato",
+  "space_create_public": "Pubblico",
+  "space_create_tradition": "Tradizione",
+  "space_create_tradition_required": "Scegli una tradizione",
+  "space_create_terms_agree": "Ho letto e accetto i {terms}",
+  "@space_create_terms_agree": {
+    "description": "Checkbox sentence on the create-space form; {terms} is the tappable space_create_terms_link",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_terms_link": "Termini e condizioni",
+  "space_create_success": "Il tuo spazio di pratica è pronto",
+  "space_create_failed": "Impossibile creare lo spazio. Riprova.",
+  "space_create_publish_failed": "Lo spazio è stato salvato ma non è stato possibile pubblicarlo. Riprova.",
+  "space_create_name_rejected": "Il nome dello spazio contiene termini inappropriati. Modificalo e riprova.",
+  "space_edit_title": "Modifica spazio",
+  "space_edit_load_failed": "Impossibile caricare questo spazio. Riprova.",
+  "space_edit_save": "Salva modifiche",
+  "space_edit_saved": "Modifiche salvate",
+  "space_edit_save_failed": "Impossibile salvare le modifiche. Riprova.",
+  "space_edit_markdown_hint": "Markdown supportato. Tocca l'occhio per l'anteprima.",
+  "space_edit_links": "Link",
+  "space_edit_links_subtitle": "Sito web e social",
+  "space_edit_add_link": "+ Aggiungi link",
+  "space_edit_link_type": "Tipo",
+  "space_edit_link_url": "URL",
+  "space_edit_link_invalid": "Inserisci un link valido per questo tipo",
+  "space_edit_remove_link": "Rimuovi link",
+  "about_social_email": "Email",
+  "space_settings_title": "Impostazioni del gruppo",
+  "space_settings_profile": "Profilo",
+  "space_settings_edit_details": "Modifica dettagli",
+  "space_settings_edit_details_subtitle": "Nome, descrizione, copertina, tradizione",
+  "space_settings_notifications": "Notifiche",
+  "space_settings_delete": "Elimina gruppo",
+  "space_settings_delete_confirm_title": "Eliminare questo gruppo?",
+  "space_settings_delete_confirm_message": "Il gruppo e tutti i suoi contenuti verranno rimossi per tutti i membri. Questa azione non può essere annullata.",
+  "space_settings_delete_failed": "Impossibile eliminare il gruppo. Riprova.",
+  "space_settings_deleted": "Gruppo eliminato",
+  "space_accumulator_create_title": "Crea accumulo",
+  "space_accumulator_edit_title": "Modifica accumulo",
+  "space_accumulator_cover": "Immagine di copertina",
+  "space_accumulator_change_image": "Cambia immagine",
+  "space_accumulator_cover_required": "Aggiungi un'immagine di copertina",
+  "space_accumulator_description_required": "Inserisci una descrizione",
+  "space_accumulator_target": "Obiettivo di conteggio",
+  "space_accumulator_target_hint": "es. 10000",
+  "space_accumulator_target_invalid": "Inserisci un numero intero pari o superiore a 1",
+  "space_accumulator_start_date": "Data di inizio",
+  "space_accumulator_end_date": "Data di fine",
+  "space_accumulator_choose_date": "Scegli data",
+  "space_accumulator_end_before_start": "La data di fine non può precedere quella di inizio",
+  "space_accumulator_preset": "Preimpostazione collegata",
+  "space_accumulator_preset_none": "Nessuna (facoltativo)",
+  "space_accumulator_preset_help": "Collegamento facoltativo a una preimpostazione pubblica (mantra e/o testo) usata per il conteggio.",
+  "space_accumulator_mantra": "Mantra",
+  "space_accumulator_mantra_search": "Cerca mantra",
+  "space_accumulator_mantra_help": "Facoltativo. Usato al posto del mantra della preimpostazione. Mostra la libreria condivisa e i mantra di questo gruppo.",
+  "space_accumulator_mantra_preset_conflict": "I mantra propri di questo gruppo non possono essere usati con una preimpostazione collegata. Scegli un mantra dalla libreria o rimuovi la preimpostazione.",
+  "space_accumulator_mantra_empty": "Nessun mantra trovato",
+  "space_accumulator_mantras_load_failed": "Impossibile caricare i mantra.",
+  "space_accumulator_bead": "Grano del mala",
+  "space_accumulator_links_subtitle": "Video e altri link",
+  "space_accumulator_link_invalid": "Inserisci un indirizzo web che inizi con https://",
+  "space_accumulator_created": "Accumulo creato",
+  "space_accumulator_save_failed": "Impossibile salvare l'accumulo. Riprova.",
+  "space_accumulator_load_failed": "Impossibile caricare l'accumulo.",
+  "space_accumulator_delete_message": "Verrà rimosso per tutti i membri. Questa azione non può essere annullata.",
+  "space_practices_title": "Pratiche",
+  "space_practices_add_accumulator": "Aggiungi accumulo",
+  "space_practices_new_chant_book": "Nuovo libro dei canti",
+  "space_practices_empty_title": "Ancora nessuna pratica",
+  "space_practices_empty_message": "Aggiungi un accumulo o un libro dei canti per praticare insieme ai membri.",
+  "space_practices_add": "Aggiungi pratica",
+  "space_practices_drafts": "Bozze",
+  "space_practice_deleted": "Pratica eliminata",
+  "space_practice_delete_failed": "Impossibile eliminare. Riprova.",
+  "space_practices_drafts_load_failed": "Impossibile caricare le bozze dei libri dei canti.",
+  "calendar_settings_title": "Impostazioni calendario",
+  "calendar_menu_calendars": "Calendari",
+  "calendar_menu_birthday": "Data di nascita",
+  "calendar_choose_calendars": "Scegli i calendari",
+  "calendar_default_label": "{name} (predefinito)",
+  "@calendar_default_label": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_from_your_groups": "Dai tuoi gruppi",
+  "calendar_intro_calendars": "{count, plural,\n=1 {Calendario {names}}\nother {Calendari {names}}\n}",
+  "@calendar_intro_calendars": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendar_list_and": "{first} e {last}",
+  "@calendar_list_and": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_change": "Cambia",
+  "calendar_more_options": "Altre opzioni",
+  "calendar_todays_astrology": "Astrologia di oggi",
+  "calendar_astrology": "Astrologia",
+  "calendar_day_repeated": "Giorno {day} (ripetuto)",
+  "@calendar_day_repeated": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_day_number": "Giorno {day}",
+  "@calendar_day_number": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_tibetan_year": "Anno tibetano {year}",
+  "@calendar_tibetan_year": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_show_more_count": "Mostra altri {count}",
+  "@calendar_show_more_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendar_observance_medicine_buddha": "Giorno del Buddha della Medicina",
+  "calendar_observance_guru_rinpoche": "Giorno di Guru Rinpoche",
+  "calendar_observance_dakini": "Giorno delle Dakini",
+  "calendar_observance_losar": "Losar · Capodanno tibetano",
+  "calendar_observance_uposatha_eve": "Vigilia di Uposatha",
+  "calendar_astrology_yours": "La tua astrologia",
+  "calendar_astrology_general": "Astrologia generale",
+  "calendar_astrology_month": "Mese: {designation}",
+  "@calendar_astrology_month": {
+    "placeholders": {
+      "designation": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_birth_sign": "Segno di nascita",
+  "calendar_tibetan_age": "Età tibetana",
+  "calendar_birth_mewa": "Mewa di nascita",
+  "calendar_la_rests_at": "Il la risiede in",
+  "calendar_gu_mig_title": "Anno Gu-mig",
+  "calendar_gu_mig_body": " — un anno tradizionalmente affrontato con maggiore attenzione e pratiche di protezione.",
+  "calendar_five_energies": "Le tue cinque energie",
+  "calendar_energy": "Energia",
+  "calendar_this_year": "Quest'anno",
+  "calendar_energy_life_force": "Forza vitale (sog)",
+  "calendar_energy_body": "Corpo (lü)",
+  "calendar_energy_power": "Potere (wangthang)",
+  "calendar_energy_wind_horse": "Cavallo del vento (lungta)",
+  "calendar_energy_soul": "Anima (la)",
+  "calendar_rating_very_good": "Molto buona",
+  "calendar_rating_good": "Buona",
+  "calendar_rating_neutral": "Neutra",
+  "calendar_rating_bad": "Sfavorevole",
+  "calendar_rating_very_bad": "Molto sfavorevole",
+  "calendar_days_of_week": "I tuoi giorni della settimana",
+  "calendar_soul_day": "Giorno dell'anima",
+  "calendar_life_force_day": "Giorno della forza vitale",
+  "calendar_obstacle_day": "Giorno di ostacolo",
+  "calendar_add_birthday_prompt": "Aggiungi la tua data di nascita per vedere il segno di nascita, le cinque energie e i giorni della settimana.",
+  "calendar_add_birthday": "Aggiungi data di nascita",
+  "calendar_daily_guidance": "Indicazioni del giorno",
+  "calendar_lunar_mansion": "Dimora lunare",
+  "calendar_solar_term": "Termine solare",
+  "calendar_auspicious_times": "Momenti favorevoli",
+  "calendar_torma_offering": "Offerta di torma",
+  "calendar_empty_vase": "Vaso vuoto",
+  "calendar_avoid": "Da evitare",
+  "calendar_guidance_naga_day": "Giorno dei Naga",
+  "calendar_guidance_flag_day": "Bandiere di preghiera",
+  "calendar_guidance_fire_ritual": "Rituale del fuoco",
+  "calendar_guidance_hair_cutting": "Taglio dei capelli",
+  "calendar_guidance_inauspicious_day": "Giorno sfavorevole",
+  "calendar_status_very_auspicious": "molto favorevole",
+  "calendar_status_auspicious": "favorevole",
+  "calendar_status_neutral": "neutro",
+  "calendar_status_avoid": "da evitare",
+  "calendar_status_caution": "prudenza",
+  "calendar_status_not_recommended": "sconsigliato",
+  "calendar_guidance_tag": "{type}: {status}",
+  "@calendar_guidance_tag": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_astrology_unavailable": "L'astrologia non è ancora disponibile per questo giorno.",
+  "calendar_birthday_title": "Data di nascita",
+  "calendar_birthday_privacy": "Solo tu puoi vedere la tua data di nascita. Viene usata per la tua astrologia.",
+  "calendar_remove_birthday": "Rimuovi data di nascita",
+  "calendar_birthday_removed": "Data di nascita rimossa",
+  "calendar_offline_toast": "Sei offline. Vengono mostrate le date salvate.",
+  "calendar_load_failed_toast": "Impossibile caricare il calendario.",
+  "calendar_try_again": "Riprova",
+  "guest_name_title": "Come ti chiami?",
+  "guest_name_subtitle": "Inserisci il tuo nome per continuare come ospite. Accedi quando vuoi per conservare ciò che hai fatto.",
+  "guest_name_hint": "Il tuo nome",
+  "guest_name_required": "Inserisci il tuo nome per continuare.",
+  "login_error_guest_too_many": "Troppi accessi come ospite da questa rete. Riprova più tardi.",
+  "guest_activity_added_to_account": "Le attività svolte come ospite sono state aggiunte al tuo account.",
+  "@guest_activity_added_to_account": {
+    "description": "Shown after a guest signs in to an account they already had: what they did as a guest (spaces, events, mala counts) was merged into it"
+  },
+  "space_entry_event_missing": "Impossibile trovare questo evento.",
+  "@space_entry_event_missing": {
+    "description": "Shown when a link from a space's web page points to an event the app cannot find"
+  },
+  "event_prayer_sign_in_hint": "Accedi per aggiungere richieste di benedizione e pregare per gli altri.",
+  "event_live_tab_text": "Testo",
+  "@event_live_tab_text": {
+    "description": "Tab under a live collection event's stream that shows the text being recited"
+  },
+  "home_live_events": "Eventi dal vivo",
+  "@home_live_events": {
+    "description": "Heading of the sessions live now at the top of Home"
+  },
+  "event_prayer_voice_hint": "Oppure detta la tua richiesta",
+  "@event_prayer_voice_hint": {
+    "description": "Beside the mic in an empty blessing request box"
+  },
+  "event_prayer_voice_add_more": "Aggiungi altro a voce",
+  "@event_prayer_voice_add_more": {
+    "description": "Beside the mic once the request box has text"
+  },
+  "event_prayer_voice_start": "Detta la tua richiesta di benedizione",
+  "@event_prayer_voice_start": {
+    "description": "Mic button label: records the blessing request and writes it as text"
+  },
+  "event_prayer_voice_listening": "In ascolto…",
+  "@event_prayer_voice_listening": {
+    "description": "Placeholder in the request box while recording"
+  },
+  "event_prayer_voice_cancel": "Elimina registrazione",
+  "@event_prayer_voice_cancel": {
+    "description": "Button that throws the voice recording away"
+  },
+  "event_prayer_voice_done": "Ho finito",
+  "@event_prayer_voice_done": {
+    "description": "Button that stops recording and writes the speech as text"
+  },
+  "event_prayer_voice_transcribing": "Trascrizione in corso…",
+  "@event_prayer_voice_transcribing": {
+    "description": "Shown while the recording is turned into text"
+  },
+  "event_prayer_voice_seconds_left": "{seconds} s rimasti",
+  "@event_prayer_voice_seconds_left": {
+    "description": "Countdown in the last seconds before recording stops by itself",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_voice_nothing_heard": "Non abbiamo sentito nulla. Riprova.",
+  "@event_prayer_voice_nothing_heard": {
+    "description": "The recording had no speech"
+  },
+  "event_prayer_voice_failed": "Impossibile convertire la voce in testo. Riprova o scrivi la tua richiesta.",
+  "@event_prayer_voice_failed": {
+    "description": "Recording or speech-to-text failed"
+  },
+  "event_prayer_voice_mic_off": "Microfono disattivato — attivalo in Impostazioni",
+  "@event_prayer_voice_mic_off": {
+    "description": "The user refused microphone access"
+  },
+  "event_prayer_too_long": "Troppo lunga — abbrevia la tua richiesta",
+  "@event_prayer_too_long": {
+    "description": "Under the request box when the text is over the length limit"
+  },
+  "learn_tab_for_you": "Per te",
+  "@learn_tab_for_you": {
+    "description": "Learn feed tab: ranked reels from all spaces"
+  },
+  "learn_tab_following": "Seguiti",
+  "@learn_tab_following": {
+    "description": "Learn feed tab: reels from spaces the user joined"
+  },
+  "learn_like": "Mi piace",
+  "@learn_like": {
+    "description": "Learn reel rail: like button label for screen readers"
+  },
+  "learn_comments": "Commenti",
+  "@learn_comments": {
+    "description": "Learn reel rail and comments sheet title"
+  },
+  "learn_save": "Salva",
+  "@learn_save": {
+    "description": "Learn reel rail: save button label"
+  },
+  "learn_saved": "Salvato",
+  "@learn_saved": {
+    "description": "Learn reel rail: save button label once saved"
+  },
+  "learn_share": "Condividi",
+  "@learn_share": {
+    "description": "Learn reel rail: share button label"
+  },
+  "learn_more_options": "Altre opzioni",
+  "@learn_more_options": {
+    "description": "Learn reel rail: the ••• button, for screen readers"
+  },
+  "learn_caption_more": "altro",
+  "@learn_caption_more": {
+    "description": "Learn reel caption: expands a clipped caption, after an ellipsis"
+  },
+  "learn_source": "Fonte",
+  "@learn_source": {
+    "description": "Learn reel rail button that opens the source the reel was cut from — a text, a plan or the full video"
+  },
+  "learn_source_named": "Fonte: {title}",
+  "@learn_source_named": {
+    "description": "Learn reel rail: screen-reader label for the Source button, with the source's title",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "learn_description_open": "Apre la descrizione",
+  "@learn_description_open": {
+    "description": "Learn reel caption: screen reader hint for tapping the one-line caption, which opens the description panel"
+  },
+  "learn_description_close": "Chiudi descrizione",
+  "@learn_description_close": {
+    "description": "Learn reel description panel: the X button, and tapping the shrunken video above the panel"
+  },
+  "learn_description_likes": "Mi piace",
+  "@learn_description_likes": {
+    "description": "Learn reel description panel: label under the like count in the stats row"
+  },
+  "learn_join": "Unisciti",
+  "@learn_join": {
+    "description": "Learn reel: join the space that posted the reel"
+  },
+  "learn_open_space": "Apri {space}",
+  "@learn_open_space": {
+    "description": "Learn reel: screen-reader label for the space avatar and name",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
+  "learn_following_empty_title": "Unisciti agli spazi di pratica",
+  "@learn_following_empty_title": {
+    "description": "Learn Following tab: empty state title"
+  },
+  "learn_following_empty_body": "Qui appaiono i post degli spazi a cui ti unisci, dai più recenti.",
+  "@learn_following_empty_body": {
+    "description": "Learn Following tab: empty state text"
+  },
+  "learn_discover_spaces": "Scopri gli spazi",
+  "@learn_discover_spaces": {
+    "description": "Learn Following tab: button to the space list"
+  },
+  "learn_following_guest_title": "Accedi per seguire gli spazi",
+  "@learn_following_guest_title": {
+    "description": "Learn Following tab for guests: title"
+  },
+  "learn_following_guest_body": "Qui appaiono i video degli spazi a cui ti unisci.",
+  "@learn_following_guest_body": {
+    "description": "Learn Following tab for guests: text"
+  },
+  "learn_sign_in": "Accedi",
+  "@learn_sign_in": {
+    "description": "Learn Following tab for guests: button"
+  },
+  "learn_feed_empty_title": "Ancora nulla da guardare",
+  "@learn_feed_empty_title": {
+    "description": "Learn For you tab: no reels at all"
+  },
+  "learn_feed_empty_body": "I brevi insegnamenti degli spazi di pratica appariranno qui.",
+  "@learn_feed_empty_body": {
+    "description": "Learn For you tab: no reels at all, text"
+  },
+  "learn_feed_error": "Impossibile caricare gli insegnamenti",
+  "@learn_feed_error": {
+    "description": "Learn feed: the first page failed"
+  },
+  "learn_retry": "Riprova",
+  "@learn_retry": {
+    "description": "Learn feed: retry button"
+  },
+  "learn_comments_empty": "Ancora nessun commento. Inizia la conversazione.",
+  "@learn_comments_empty": {
+    "description": "Learn comments sheet: no comments"
+  },
+  "learn_comments_error": "Impossibile caricare i commenti",
+  "@learn_comments_error": {
+    "description": "Learn comments sheet: load failed"
+  },
+  "learn_comment_delete": "Elimina commento",
+  "@learn_comment_delete": {
+    "description": "Learn comments sheet: delete your own comment"
+  },
+  "learn_comment_delete_not_yours": "Puoi eliminare solo i tuoi commenti",
+  "@learn_comment_delete_not_yours": {
+    "description": "Learn comments sheet: the server refused to delete a comment because it is someone else's"
+  },
+  "learn_not_interested": "Non mi interessa",
+  "@learn_not_interested": {
+    "description": "Learn more sheet: hide this reel and show fewer like it"
+  },
+  "learn_not_interested_done": "Vedrai meno post come questo",
+  "@learn_not_interested_done": {
+    "description": "Learn: snackbar after Not interested"
+  },
+  "learn_undo": "Annulla",
+  "@learn_undo": {
+    "description": "Learn: undo button in a snackbar"
+  },
+  "learn_report": "Segnala",
+  "@learn_report": {
+    "description": "Learn more sheet: report the reel"
+  },
+  "learn_report_sent": "Grazie. I moderatori dello spazio esamineranno la segnalazione.",
+  "@learn_report_sent": {
+    "description": "Learn: snackbar after a report is sent"
+  },
+  "learn_auto_advance": "Avanzamento automatico",
+  "@learn_auto_advance": {
+    "description": "Learn more sheet: setting title"
+  },
+  "learn_auto_advance_body": "Passa al post successivo quando uno termina",
+  "@learn_auto_advance_body": {
+    "description": "Learn more sheet: setting subtitle"
+  },
+  "learn_action_failed": "Qualcosa è andato storto. Riprova.",
+  "@learn_action_failed": {
+    "description": "Learn: an action (like, save, join, comment) failed"
+  },
+  "learn_image_label": "Immagine {index} di {total}",
+  "@learn_image_label": {
+    "description": "Learn carousel: screen-reader label for an image with no alt text",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learn_play": "Riproduci",
+  "@learn_play": {
+    "description": "Learn video: screen-reader label of the play button"
+  },
+  "learn_scrub_hint": "Trascina per scorrere · tieni premuto a destra per 2x",
+  "@learn_scrub_hint": {
+    "description": "Learn video, paused: how to seek and speed up"
+  },
+  "learn_speed_2x": "2x",
+  "@learn_speed_2x": {
+    "description": "Learn video: badge while the right edge is held for double speed"
+  },
+  "learn_clean_view_exit": "Mostra dettagli e pulsanti del post",
+  "@learn_clean_view_exit": {
+    "description": "Learn feed, clean view (pinched in so only the video shows): screen-reader label of the bottom-right button that brings the post details and buttons back"
+  },
+  "plan_audio_seek_label": "Posizione di riproduzione",
+  "plan_audio_seek_value": "{position} di {duration}"
+}

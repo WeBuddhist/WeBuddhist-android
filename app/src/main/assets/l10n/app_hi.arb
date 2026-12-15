@@ -1,0 +1,2684 @@
+{
+  "@@locale": "hi",
+  "appTitle": "WeBuddhist",
+  "sign_in": "साइन इन करें",
+  "logout": "लॉग आउट",
+  "onboarding_welcome": "आपका स्वागत है",
+  "onboarding_tagline": "सीखें, अभ्यास करें और जुड़ें। हर दिन।",
+  "onboarding_find_peace": "शुरू करें",
+  "onboarding_continue": "जारी रखें",
+  "onboarding_first_question": "अपनी भाषा चुनें",
+  "onboarding_language_subtitle": "इससे ऐप की भाषा सेट होती है",
+  "onboarding_all_set": "सब तैयार है",
+  "onboarding_all_set_description": "आपके लिए यह सब इंतज़ार कर रहा है:",
+  "onboarding_all_set_practice_title": "अभ्यास",
+  "onboarding_all_set_practice_body": "योजनाएँ, पाठ, माला और ध्यान",
+  "onboarding_all_set_connect_title": "जुड़ें",
+  "onboarding_all_set_connect_body": "स्पेस, कार्यक्रम, न्यूज़फ़ीड और चैट",
+  "home_today": "आज",
+  "home_overall_stats": "संपूर्ण आँकड़े",
+  "home_plans_count": "{count} योजनाएँ",
+  "@home_plans_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_recitation_count": "{count} पाठ",
+  "@home_recitation_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_practices_sessions": "{count, plural,\n=1 {{count} सत्र}\nother {{count} सत्र}\n}",
+  "@home_practices_sessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_shortcut_plans": "योजनाएँ",
+  "home_chants": "जप",
+  "home_mala": "माला",
+  "session_mala": "मालाएँ",
+  "bookmark_mala": "मालाएँ",
+  "bookmark_timers": "टाइमर",
+  "bookmark_texts": "ग्रंथ",
+  "mala_add_to_practice": "मेरे अभ्यास में जोड़ें",
+  "mala_add_mala_round": "माला राउंड जोड़ें",
+  "mala_add_rounds_title": "माला राउंड जोड़ें:",
+  "mala_add_rounds_message": "इस ऐप के बाहर किए गए माला राउंड की संख्या जोड़ें",
+  "mala_add_to_bookmark": "बुकमार्क",
+  "mala_sound": "ध्वनि",
+  "mala_vibration": "कंपन",
+  "mala_reset_count": "गिनती रीसेट करें",
+  "mala_reset_title": "क्या इस माला को रीसेट करें?",
+  "mala_reset_count_confirm": "आपकी वर्तमान गिनती शून्य हो जाएगी, लेकिन आपके संचय आपके जीवनभर के कुल में बने रहेंगे",
+  "mala_reset_confirm": "रीसेट करें",
+  "mala_action_coming_soon": "जल्द आ रहा है",
+  "mala_rounds_count": "{count, plural,\n=0 {0 राउंड}\n=1 {1 राउंड}\nother {{count} राउंड}\n}",
+  "@mala_rounds_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mala_counter_semantics": "गिनती {bead}/{total}, {rounds}",
+  "@mala_counter_semantics": {
+    "placeholders": {
+      "bead": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "mala_group_accumulations": "पाठ को इसमें जोड़ें",
+  "mala_groups_section": "स्पेस",
+  "mala_group_untitled": "बिना शीर्षक वाला स्पेस",
+  "mala_all_time_accumulation": "मेरा अब तक का कुल संचय",
+  "mala_personal_practice": "व्यक्तिगत अभ्यास",
+  "mala_events_section": "कार्यक्रम",
+  "mala_my_total": "मेरा कुल: {count}",
+  "@mala_my_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mala_group_total": "समूह का कुल: {count}",
+  "@mala_group_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "home_timer": "टाइमर",
+  "preset_timers": "पूर्व-निर्धारित टाइमर",
+  "meditation_timer": "ध्यान टाइमर",
+  "timer_min": "मिनट",
+  "timer_finish": "समाप्त करें",
+  "timer_discard_session": "सत्र छोड़ें",
+  "home_hello_prefix": "नमस्ते, ",
+  "home_share_prompt": "{appName} पसंद आ रहा है?",
+  "@home_share_prompt": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "home_share_support": "आपका सहयोग हमारे समुदाय को बढ़ने में मदद करता है",
+  "no_feature_content": "कोई विशेष सामग्री उपलब्ध नहीं",
+  "nav_home": "होम",
+  "nav_explore": "एक्सप्लोर",
+  "nav_learn": "सीखें",
+  "nav_practice": "अभ्यास",
+  "nav_settings": "सेटिंग्स",
+  "nav_connect": "कनेक्ट",
+  "nav_me": "मैं",
+  "tab_practices": "अभ्यास",
+  "text_search": "खोजें",
+  "text_commentary": "टीकाएँ",
+  "resources": "संसाधन",
+  "no_translation": "कोई अनुवाद नहीं मिला",
+  "show_more": "और दिखाएँ",
+  "show_less": "कम दिखाएँ",
+  "more": "और",
+  "less": "कम",
+  "no_content": "कोई सामग्री नहीं मिली",
+  "commentary_not_available_for_language": "{language} में टीका उपलब्ध नहीं",
+  "@commentary_not_available_for_language": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "loading": "लोड हो रहा है...",
+  "save": "सेव करें",
+  "done": "हो गया",
+  "my_plans": "मेरी योजनाएँ",
+  "browse_plans": "योजनाएँ देखें",
+  "plan_info": "योजना की जानकारी",
+  "start_reading": "अभी अभ्यास करें",
+  "tibetan": "तिब्बती",
+  "sanskrit": "संस्कृत",
+  "english": "अंग्रेज़ी",
+  "chinese": "चीनी",
+  "classicalChinese": "शास्त्रीय चीनी",
+  "pali": "पालि",
+  "language": "भाषा",
+  "plan_unenroll": "नामांकन रद्द करें",
+  "unenroll_confirmation": "क्या आप वाकई इससे नामांकन रद्द करना चाहते हैं",
+  "unenroll_message": "आपकी प्रगति स्थायी रूप से मिट जाएगी और पुनः प्राप्त नहीं की जा सकेगी",
+  "practice_plan": "एक दैनिक अभ्यास बनाएँ। जानें कि आपके लिए क्या सही है।",
+  "search_plans": "योजनाएँ खोजें...",
+  "search_for_plans": "योजनाएँ खोजें",
+  "no_plans_found": "कोई योजना नहीं मिली",
+  "no_days_available": "कोई दिन नहीं मिला",
+  "recitations_search": "पाठ खोजें...",
+  "recitations_search_for": "पाठ खोजें",
+  "recitations_no_found": "कोई पाठ नहीं मिला",
+  "recitations_no_content": "कोई पाठ उपलब्ध नहीं",
+  "chant_book_new_title": "नई जप पुस्तक",
+  "my_recitation_collection_next": "आगे",
+  "my_recitation_collection_create": "बनाएँ",
+  "my_recitation_collection_change_title": "शीर्षक बदलें",
+  "my_recitation_collection_change": "बदलें",
+  "my_recitation_collection_add_chants": "पाठ जोड़ें",
+  "my_recitation_collection_search_chants": "पाठ खोजें",
+  "chant_book_add_to": "जप पुस्तक में जोड़ें",
+  "chant_book_edit": "जप पुस्तक एडिट करें",
+  "chant_book_delete": "जप पुस्तक हटाएँ",
+  "chant_book_delete_title": "जप पुस्तक हटाएँ?",
+  "chant_book_delete_message": "यह जप पुस्तक स्थायी रूप से हटा दी जाएगी",
+  "chant_book_fallback_title": "जप पुस्तक",
+  "chant_book_your_books": "आपकी जप पुस्तकें",
+  "chant_book_name_hint": "जप पुस्तक का नाम",
+  "chant_book_added_to": "{book} में जोड़ा गया",
+  "chant_book_view": "देखें",
+  "chant_book_only_you": "केवल आप",
+  "chant_book_private_note": "आपकी जप पुस्तकें निजी हैं",
+  "chant_book_status_draft": "ड्राफ़्ट",
+  "chant_book_status_draft_note": "केवल एडमिन इसे देख सकते हैं",
+  "chant_book_status_members": "केवल सदस्य",
+  "chant_book_status_members_note": "{spaceName} के सदस्य",
+  "chant_book_status_members_note_no_space": "इस स्पेस के सदस्य",
+  "chant_book_status_everyone": "सभी",
+  "chant_book_status_everyone_note": "WeBuddhist पर कोई भी इसे ढूँढ सकता है",
+  "chant_book_add_chants_count": "{count, plural,\n=0 {पाठ जोड़ें}\nother {{count} पाठ जोड़ें}\n}",
+  "chant_book_add_to_label": "इसमें जोड़ें",
+  "chant_book_just_me": "केवल मैं",
+  "chant_book_suggested_name": "{chant} जप पुस्तक",
+  "chant_book_remove_chant_short": "पाठ हटाएँ",
+  "chant_book_removed_chant": "{chant} हटाया गया",
+  "chant_book_empty_title": "{name} खाली हो जाएगी",
+  "chant_book_empty_message": "जप पुस्तक हटाएँ, या बाद में पाठ जोड़ने के लिए इसे रखें। हटाना पूर्ववत नहीं किया जा सकता।",
+  "chant_book_keep_it": "इसे रखें",
+  "chant_book_save_failed": "सहेजा नहीं जा सका। अपना कनेक्शन जाँचें।",
+  "chant_book_no_chants_yet": "अभी कोई पाठ नहीं",
+  "chant_book_change": "बदलें",
+  "chant_book_who_can_see": "इसे कौन देख सकता है",
+  "chant_book_visible_members_toast": "अब {spaceName} के सदस्य इसे देख सकते हैं",
+  "chant_book_visible_members_toast_no_space": "अब सदस्य इसे देख सकते हैं",
+  "chant_book_visible_everyone_toast": "अब WeBuddhist पर कोई भी इसे ढूँढ सकता है",
+  "chant_book_visible_draft_toast": "अब केवल एडमिन इसे देख सकते हैं",
+  "chant_book_delete_named_title": "{name} हटाएँ?",
+  "chant_book_delete_space_message": "इसके पाठ और ऑडियो लाइब्रेरी में रहेंगे। इसे पूर्ववत नहीं किया जा सकता।",
+  "chant_book_audio": "ऑडियो",
+  "chant_book_add_audio": "ऑडियो जोड़ें",
+  "chant_book_update_audio": "ऑडियो अपडेट करें",
+  "chant_book_default_voice": "डिफ़ॉल्ट आवाज़",
+  "chant_book_choose_default": "डिफ़ॉल्ट चुनें",
+  "chant_book_default_badge": "डिफ़ॉल्ट",
+  "chant_book_now_default": "अब {name} डिफ़ॉल्ट है",
+  "chant_book_audio_limit": "एक पाठ में अधिकतम {count} रिकॉर्डिंग हो सकती हैं",
+  "chant_book_no_recordings": "इस स्पेस में अभी कोई रिकॉर्डिंग नहीं",
+  "chant_book_upload_audio": "ऑडियो अपलोड करें",
+  "chant_book_uploading": "अपलोड हो रहा है… {percent}%",
+  "chant_book_upload_failed": "अपलोड नहीं हो सका · फिर से कोशिश करने के लिए टैप करें",
+  "chant_book_upload_too_large": "{max} MB से छोटी फ़ाइल चुनें",
+  "chant_book_upload_wrong_type": "MP3, M4A, WAV, AAC या OGG फ़ाइल चुनें",
+  "chant_book_audio_added_to_space": "{spaceName} के ऑडियो में जोड़ा गया",
+  "chant_book_recording_name_hint": "रिकॉर्डिंग का नाम",
+  "chant_book_remove_file": "फ़ाइल हटाएँ",
+  "chant_book_yours": "आपकी जप पुस्तक",
+  "chant_book_start": "शुरू करें",
+  "chant_book_read_along": "साथ में पढ़ें",
+  "chant_book_remove_chant": "जप पुस्तक से हटाएँ",
+  "chant_book_remove_chant_title": "जप हटाएँ?",
+  "chant_book_remove_chant_message": "\"{chant}\" इस जप पुस्तक से हटा दिया जाएगा",
+  "chant_book_remove": "हटाएँ",
+  "chant_book_change_cover": "कवर बदलें",
+  "chant_book_cover_image": "कवर चित्र",
+  "chant_book_rename": "जप पुस्तक का नाम बदलें",
+  "chant_book_reorder_chant": "क्रम बदलने के लिए खींचें",
+  "chant_book_chant_options": "जप विकल्प",
+  "chant_book_share_message": "WeBuddhist पर मेरी जप पुस्तक \"{name}\":",
+  "my_recitation_collection_unavailable": "अब उपलब्ध नहीं",
+  "my_recitation_collection_chant_count": "{count, plural,\n=0 {0 पाठ}\n=1 {1 पाठ}\nother {{count} पाठ}\n}",
+  "@my_recitation_collection_chant_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "my_recitation_collection_chant_count_owner": "{count, plural,\n=0 {0 पाठ • मैं}\n=1 {1 पाठ • मैं}\nother {{count} पाठ • मैं}\n}",
+  "@my_recitation_collection_chant_count_owner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chant_book_bookmarks_empty_title": "अभी तक कोई जप पुस्तक बुकमार्क नहीं की गई",
+  "chant_book_bookmarks_empty_subtitle": "इसे यहाँ सहेजने के लिए किसी जप पुस्तक को बुकमार्क करें",
+  "notification_allow_title": "नोटिफिकेशन की अनुमति दें",
+  "notification_allow_subtitle_disabled": "अनुमति आवश्यक है। अनुमति देने के लिए सेटिंग्स में टैप करें",
+  "notification_snack_permission_denied": "नोटिफिकेशन ब्लॉक हैं। उन्हें सेटिंग्स में चालू करें",
+  "notification_snack_disable_alarms_in_settings": "सेटिंग्स में अलार्म और रिमाइंडर बंद करें",
+  "notification_allow_subtitle_on": "WeBuddhist से रिमाइंडर और अपडेट",
+  "notification_allow_subtitle_off": "बंद है। रिमाइंडर और अपडेट पाने के लिए चालू करें।",
+  "notification_section_practice": "अभ्यास",
+  "notification_section_connect": "कनेक्ट",
+  "notification_row_plans": "योजनाएँ",
+  "notification_row_chants": "पाठ",
+  "notification_row_mala": "माला और संचय",
+  "notification_row_timer": "टाइमर",
+  "notification_row_group_posts": "स्पेस पोस्ट",
+  "notification_row_group_chats": "स्पेस चैट",
+  "notification_row_my_prayer_requests": "मेरे प्रार्थना अनुरोध",
+  "notification_row_others_prayer_requests": "दूसरों के प्रार्थना अनुरोध",
+  "profile_default_bio": "WeBuddhist में आपका स्वागत है",
+  "profile_guest_title": "अतिथि उपयोगकर्ता",
+  "profile_guest_subtitle": "आप अतिथि के रूप में ब्राउज़ कर रहे हैं",
+  "profile_guest_benefits_header": "अनलॉक करने के लिए साइन इन करें:",
+  "profile_guest_benefit_save_progress": "अपनी प्रगति सेव करें",
+  "profile_guest_benefit_personalized": "वैयक्तिकृत सामग्री",
+  "profile_guest_benefit_notifications": "कस्टम नोटिफिकेशन",
+  "auth_drawer_title": "जारी रखने के लिए लॉग इन करें",
+  "auth_drawer_subtitle": "किसी भी डिवाइस पर, जहाँ भी आप जाएँ, अपना अभ्यास जारी रखें",
+  "routine_delete_block_message": "टाइम ब्लॉक और उसकी सभी सामग्री हटा दी जाएगी",
+  "something_went_wrong": "कुछ गलत हो गया। कृपया फिर से प्रयास करें",
+  "onboarding_tradition_title": "आप बुद्ध की शिक्षाओं का अनुसरण कैसे करते हैं?",
+  "onboarding_tradition_subtitle": "अपनी सामग्री के लिए एक या अधिक परंपराएँ चुनें। आप इसे कभी भी सेटिंग्स में बदल सकते हैं।",
+  "onboarding_tradition_show_all_title": "मुझे सब कुछ दिखाएँ",
+  "home_no_series_found": "कोई सीरीज़ नहीं मिली",
+  "plan_go_to_practice": "अभ्यास पर जाएँ",
+  "plan_starts_soon_title": "जल्द शुरू होगा",
+  "plan_joining_late_title": "प्रारंभ तिथि के बाद शामिल हो रहे हैं",
+  "got_it": "समझ गया",
+  "plan_no_tasks_error": "कार्य लोड नहीं हो सके",
+  "plan_day_tasks_load_error": "कार्य लोड नहीं हो सके",
+  "plans_empty_title": "और भी आ रहा है",
+  "plans_empty_subtitle": "हमारी लाइब्रेरी बढ़ रही है। जल्द फिर देखें।",
+  "find_plans_load_error": "लोड नहीं हो सका।\nअपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "explore_coming_soon_subtitle": "अभ्यास, शिक्षाएँ और सामुदायिक इवेंट खोजने के लिए एक चुनिंदा स्थान",
+  "learn_coming_soon_subtitle": "आपकी निजी अध्ययन योजनाएँ, रोज़मर्रा की ज़िंदगी में ढलने के लिए बनाई गईं",
+  "creator_featured_plan": "विशेष योजनाएँ",
+  "home_no_tags_found": "कोई टैग नहीं मिला",
+  "home_celebrated_by": "इनके द्वारा मनाया जाता है:",
+  "reader_font_size_tooltip": "फ़ॉन्ट आकार",
+  "reader_versions_load_error": "संस्करण लोड नहीं हो सके",
+  "reader_languages_load_error": "भाषाएँ लोड नहीं हो सकीं",
+  "reader_no_versions_in_language": "{language} में कोई संस्करण उपलब्ध नहीं",
+  "@reader_no_versions_in_language": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_no_languages": "इस पाठ के लिए कोई भाषा उपलब्ध नहीं",
+  "reader_license": "लाइसेंस",
+  "text_search_hint": "खोजने के लिए टाइप करें",
+  "text_search_press_button": "खोजने के लिए सर्च बटन दबाएँ",
+  "text_search_error": "खोज नहीं हो सकी।\nकृपया फिर से प्रयास करें",
+  "create_image_share_error": "शेयर नहीं हो सका। कृपया फिर से प्रयास करें",
+  "my_plans_sign_in_prompt": "अपनी योजनाएँ देखने के लिए साइन इन करें",
+  "plan_starts_soon_message": "{date} को शुरू होगा। आप अभी सामग्री देख सकते हैं",
+  "@plan_starts_soon_message": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_joining_late_message": "{date} को शुरू हुआ। आप पिछले दिनों के कार्य भी पूरे कर सकते हैं",
+  "@plan_joining_late_message": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "select_language": "भाषा चुनें",
+  "logout_confirmation": "क्या आप वाकई लॉग आउट करना चाहते हैं?",
+  "cancel": "रद्द करें",
+  "copy": "कॉपी करें",
+  "copied": "कॉपी हो गया",
+  "share": "शेयर करें",
+  "bookmark": "बुकमार्क",
+  "collection_audio_versions": "ऑडियो संस्करण",
+  "author": "लेखक",
+  "plans_created": "बनाई गई योजनाएँ",
+  "ai_confirm": "पुष्टि करें",
+  "search_no_results": "\"{query}\" के लिए कोई परिणाम नहीं मिला",
+  "@search_no_results": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "search_all": "सभी",
+  "common_ok": "ठीक है",
+  "comingSoonHeadline": "जल्द आ रहा है",
+  "routine_title": "मेरे अभ्यास",
+  "routine_block_default_title": "{title} +{count} और",
+  "bookmarks": "बुकमार्क",
+  "routine_empty_title": "अभ्यास",
+  "routine_edit": "एडिट  करें",
+  "routine_empty_description": "अपनी दिनचर्या में जोड़ने के लिए और शिक्षाएँ व अभ्यास खोजें",
+  "routine_build": "अपनी दिनचर्या बनाएँ",
+  "routine_add_session": "सत्र में जोड़ें",
+  "routine_edit_title": "अपनी दिनचर्या एडिट करें",
+  "routine_delete_block": "ब्लॉक हटाएँ",
+  "routine_add_plan": "योजना जोड़ें",
+  "routine_add_recitation": "पाठ जोड़ें",
+  "routine_add_plan_to_routine": "दिनचर्या में जोड़ें",
+  "routine_load_error": "लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "routine_time_conflict": "यह समय आपकी दिनचर्या में पहले से है। कोई दूसरा समय चुनें।",
+  "routine_already_exists": "आपकी दिनचर्या पहले से मौजूद है। यह स्क्रीन बंद करके फिर से खोलें।",
+  "routine_empty_block_title_singular": "खाली टाइम ब्लॉक",
+  "routine_empty_block_title_plural": "खाली टाइम ब्लॉक ({count})",
+  "@routine_empty_block_title_plural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_empty_block_message_singular": "यह टाइम ब्लॉक खाली है। कोई आइटम जोड़ें, या इसे अपनी दिनचर्या से हटाएँ?",
+  "routine_empty_block_message_plural": "{count} टाइम ब्लॉक खाली हैं। आइटम जोड़ें, या उन्हें अपनी दिनचर्या से हटाएँ?",
+  "@routine_empty_block_message_plural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_empty_block_add_items": "आइटम जोड़ें",
+  "routine_empty_block_delete_singular": "ब्लॉक हटाएँ",
+  "routine_empty_block_delete_plural": "ब्लॉक हटाएँ",
+  "routine_notification_title": "अभ्यास को आदत बनाएँ",
+  "routine_notification_description": "नोटिफिकेशन की अनुमति दें ताकि हम आपको अभ्यास के लिए याद दिला सकें",
+  "routine_notification_enable": "नोटिफिकेशन चालू करें",
+  "routine_notification_skip": "छोड़ें",
+  "routine_time_adjusted": "{time} पर समायोजित ({gap}-मिनट का न्यूनतम अंतर)",
+  "@routine_time_adjusted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "gap": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_add_block_label": "टाइम ब्लॉक",
+  "continueWithGoogle": "Google के साथ जारी रखें",
+  "continueWithApple": "Apple के साथ जारी रखें",
+  "continueWithPhone": "फ़ोन के साथ जारी रखें",
+  "login_last_used": "पिछली बार इस्तेमाल किया",
+  "phone_login_title": "अपना फ़ोन नंबर दर्ज करें",
+  "phone_login_subtitle": "आपकी पहचान की पुष्टि के लिए हम आपको एक कोड भेजेंगे।",
+  "phone_login_number_hint": "फ़ोन नंबर",
+  "phone_login_country_search": "देश खोजें",
+  "phone_login_send_code": "कोड भेजें",
+  "phone_login_code_title": "कोड दर्ज करें",
+  "phone_login_code_subtitle": "हमने {phoneNumber} पर 6 अंकों का कोड भेजा है।",
+  "phone_login_code_hint": "6 अंकों का कोड",
+  "phone_login_verify": "सत्यापित करें",
+  "phone_login_resend": "कोड दोबारा भेजें",
+  "phone_login_resend_in": "{seconds} सेकंड में कोड दोबारा भेजें",
+  "phone_login_change_number": "नंबर बदलें",
+  "login_error_invalid_phone": "कृपया मान्य फ़ोन नंबर दर्ज करें।",
+  "login_error_invalid_code": "यह कोड सही नहीं है। जाँचकर फिर से कोशिश करें।",
+  "login_error_code_expired": "इस कोड की समय-सीमा समाप्त हो गई है। नया कोड मँगाएँ।",
+  "login_error_too_many_requests": "बहुत अधिक प्रयास हो गए हैं। कृपया बाद में फिर कोशिश करें।",
+  "login_error_network": "अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
+  "login_error_email_not_verified": "इस खाते का ईमेल पता अभी सत्यापित नहीं है। अपने प्रदाता के पास इसे सत्यापित करके फिर से कोशिश करें।",
+  "login_error_generic": "हम आपको साइन इन नहीं कर सके। कृपया फिर से कोशिश करें।",
+  "exploreAsGuest": "अतिथि के रूप में एक्सप्लोर करें",
+  "signIn": "साइन इन",
+  "profileError": "प्रोफ़ाइल लोड करने में त्रुटि",
+  "profileTitle": "प्रोफ़ाइल",
+  "notLoggedIn": "लॉग इन नहीं हैं",
+  "retry": "फिर से प्रयास करें",
+  "back": "वापस",
+  "delete": "हटाएँ",
+  "close": "बंद करें",
+  "tryAgain": "फिर से प्रयास करें",
+  "pleaseTryAgain": "कृपया फिर से प्रयास करें",
+  "error": "त्रुटि",
+  "anonymous": "अनाम",
+  "noContentAvailable": "कोई सामग्री उपलब्ध नहीं",
+  "unableToLoad": "लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "reader_not_translated": "अनुवादित नहीं",
+  "error_offline_title": "कनेक्शन नहीं है",
+  "error_server_title": "अभी लोड नहीं हो सका",
+  "reader_error_server_message": "यह पाठ अभी लोड नहीं हो सकता। कृपया बाद में फिर से प्रयास करें।",
+  "chants_error_server_message": "जप अभी लोड नहीं हो सकते। कृपया बाद में फिर से प्रयास करें।",
+  "error_offline_message": "कनेक्शन नहीं है। अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
+  "error_server_message": "हमारी ओर से कुछ गलत हो गया। कृपया बाद में फिर से प्रयास करें।",
+  "error_no_permission": "आपको यह करने की अनुमति नहीं है।",
+  "error_too_many_requests": "बहुत अधिक प्रयास हो गए हैं। कृपया थोड़ी देर रुककर फिर कोशिश करें।",
+  "somethingWrong": "कुछ गलत हो गया। अपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "source": "स्रोत",
+  "noTasks": "कोई कार्य उपलब्ध नहीं",
+  "taskNotFound": "कार्य नहीं मिला",
+  "updateTaskError": "कार्य की स्थिति अपडेट नहीं हो सकी",
+  "enrollError": "आपका नामांकन नहीं हो सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "unenrollSuccess": "आपने {planTitle} से नामांकन रद्द कर दिया है",
+  "unenrollError": "आपका नामांकन रद्द नहीं हो सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "unenrollGenericError": "कुछ गलत हो गया। अपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "notFound": "यह अब उपलब्ध नहीं है। अपडेट करने के लिए अपनी दिनचर्या एडिट करें",
+  "noTimeSlot": "कोई टाइम स्लॉट उपलब्ध नहीं। पहले कोई ब्लॉक हटाकर देखें",
+  "maxBlocks": "अधिकतम {max} टाइम ब्लॉक की सीमा पूरी हुई",
+  "duplicateItem": "यह आइटम पहले से ही ब्लॉक में है",
+  "removeItem": "आइटम हटाएँ?",
+  "removeConfirmation": "\"{itemName}\" इस ब्लॉक से हटा दिया जाएगा",
+  "shareError": "शेयर नहीं हो सका। कृपया फिर से प्रयास करें",
+  "captureError": "QR कोड कैप्चर नहीं हो सका। कृपया फिर से प्रयास करें",
+  "qrShareError": "QR कोड शेयर नहीं हो सका। बाद में फिर प्रयास करें",
+  "errorDetail": "त्रुटि: {error}",
+  "@errorDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@unenrollSuccess": {
+    "placeholders": {
+      "planTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@maxBlocks": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@removeConfirmation": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "missedDaysCount": "{count, plural,\n=0 {0 छूटे हुए दिन}\n=1 {1 छूटा हुआ दिन}\nother {{count} छूटे हुए दिन}\n}",
+  "@missedDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plan_status_on_track": "सही राह पर",
+  "start_now": "अभी शुरू करें",
+  "plan_enroll": "नामांकन करें",
+  "root_text": "मूल पाठ",
+  "version": "संस्करण",
+  "reader_languages_title": "भाषाएँ",
+  "reader_sections_title": "खंड",
+  "reader_original_label": "मूल",
+  "reader_translation_label": "अनुवाद",
+  "version_not_available": "उपलब्ध नहीं है",
+  "series_stats": "{planCount} अध्याय · {totalDays} दिन",
+  "@series_stats": {
+    "placeholders": {
+      "planCount": {
+        "type": "int"
+      },
+      "totalDays": {
+        "type": "int"
+      }
+    }
+  },
+  "force_update_title": "अपडेट आवश्यक",
+  "force_update_message": "ऐप का एक नया संस्करण उपलब्ध है। जारी रखने के लिए कृपया अपडेट करें",
+  "force_update_button": "अभी अपडेट करें",
+  "settings_section_personalisation": "वैयक्तिकरण",
+  "settings_section_more": "अधिक",
+  "settings_section_account": "अकाउंट",
+  "settings_edit_profile": "प्रोफ़ाइल एडिट करें",
+  "settings_theme": "थीम",
+  "settings_notification_row": "नोटिफिकेशन",
+  "settings_feedback_row": "फ़ीडबैक",
+  "edit_profile_title": "प्रोफ़ाइल एडिट करें",
+  "edit_profile_save": "सेव करें",
+  "edit_profile_display_name": "प्रदर्शन नाम",
+  "edit_profile_bio": "बायो",
+  "edit_profile_bio_hint": "अपने बारे में थोड़ा बताएँ",
+  "edit_profile_delete_account": "अकाउंट हटाएँ",
+  "edit_profile_photo_not_uploaded": "फ़ोटो अपलोड नहीं हुई",
+  "edit_profile_photo_too_large": "इमेज बहुत बड़ी है। कृपया 1 MB से कम की फ़ोटो चुनें और फिर से प्रयास करें",
+  "edit_profile_photo_upload_failed": "आपकी फ़ोटो अपलोड नहीं हो सकी। कृपया फिर से प्रयास करें",
+  "edit_profile_choose_from_library": "लाइब्रेरी से चुनें",
+  "edit_profile_take_photo": "फ़ोटो लें",
+  "edit_profile_offline": "आप ऑफ़लाइन हैं। इंटरनेट से कनेक्ट करें और फिर से प्रयास करें",
+  "edit_profile_save_failed": "आपके बदलाव सेव नहीं हो सके। कृपया फिर से प्रयास करें",
+  "edit_profile_traditions": "परंपराएँ",
+  "edit_profile_choose_traditions": "अपनी परंपराएँ चुनें",
+  "edit_profile_tradition_remove_failed": "परंपरा हटाई नहीं जा सकी। कृपया फिर से प्रयास करें",
+  "edit_profile_tradition_save_failed": "परंपराएँ सेव नहीं हो सकीं। कृपया फिर से प्रयास करें",
+  "username_label": "यूज़रनेम",
+  "username_taken": "यह नाम पहले से किसी ने ले लिया है",
+  "username_available_label": "उपलब्ध:",
+  "username_check_error": "यूज़रनेम जाँचा नहीं जा सका। फिर से प्रयास करें",
+  "username_invalid_format": "अमान्य यूज़रनेम प्रारूप",
+  "username_min_length": "यूज़रनेम कम से कम 3 अक्षरों का होना चाहिए",
+  "username_max_length": "यूज़रनेम 30 अक्षरों या उससे कम का होना चाहिए",
+  "username_no_spaces": "यूज़रनेम में स्पेस नहीं हो सकता",
+  "username_invalid_chars": "केवल अक्षर, संख्याएँ, _ . - की अनुमति है",
+  "username_must_start_alphanumeric": "यूज़रनेम अक्षर या संख्या से शुरू होना चाहिए",
+  "username_must_end_alphanumeric": "यूज़रनेम अक्षर या संख्या पर समाप्त होना चाहिए",
+  "person_name_min_length": "कम से कम 1 अक्षर होना चाहिए",
+  "person_name_max_length": "50 अक्षरों या उससे कम का होना चाहिए",
+  "person_name_invalid_chars": "केवल अक्षर, स्पेस, हाइफ़न और अपॉस्ट्रॉफ़ी की अनुमति है",
+  "onboarding_profile_title": "हम आपको किस नाम से बुलाएँ?",
+  "onboarding_profile_subtitle": "समुदाय में दूसरे लोग आपको इसी तरह देखेंगे",
+  "onboarding_profile_note": "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।",
+  "onboarding_profile_display_name_required": "प्रदर्शन नाम दर्ज करें",
+  "about_title": "परिचय",
+  "about_connect_with_us": "हमसे जुड़ें...",
+  "about_description": "हम बौद्धों को रोज़ सीखने, अभ्यास करने और जुड़ने के माध्यम से कम नुकसान करने, अधिक भला करने और अपने मन को बेहतर ढंग से जानने में मदद करते हैं।",
+  "about_social_website": "वेबसाइट",
+  "me_guest_headline": "पूरा अनुभव पाएँ",
+  "me_guest_subtitle": "अपनी प्रगति सेव करने के लिए मुफ्त अकाउंट बनाएँ।",
+  "me_my_stats": "मेरे आँकड़े",
+  "me_day_streak": "{count} दिन की स्ट्रीक",
+  "@me_day_streak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "me_best_streak": "सबसे लंबी स्ट्रीक: {count} दिन",
+  "@me_best_streak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accumulations": "संचय",
+  "accumulations_search": "संचय खोजें...",
+  "accumulations_search_for": "संचय खोजें",
+  "accumulations_no_found": "कोई संचय नहीं मिला",
+  "me_accumulation": "कुल संचय",
+  "me_minutes": "मिनट",
+  "me_hours": "घंटे",
+  "me_total_meditation_time": "कुल ध्यान समय",
+  "me_days_plan_practiced_suffix": "कुल पूरे किए गए योजना दिवस",
+  "me_streak_share_quote": "WeBuddhist पर मेरी मौजूदा स्ट्रीक!",
+  "me_streak_days_count": "{count} दिन",
+  "@me_streak_days_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "share_this_streak": "मेरी स्ट्रीक शेयर करें",
+  "me_streak_share_error": "स्ट्रीक शेयर नहीं हो सकी। कृपया फिर से प्रयास करें",
+  "delete_account_title": "अकाउंट हटाएँ",
+  "delete_account_description": "यदि आप अपना अकाउंट हटाते हैं, तो WeBuddhist में आपकी सारी जानकारी, हिस्ट्री और वैयक्तिकृत सेटिंग्स स्थायी रूप से मिटा दी जाएँगी। कृपया ध्यान दें कि यह क्रिया अपरिवर्तनीय है। आगे बढ़ने के लिए, नीचे दिए गए बटन पर टैप करें।",
+  "delete_account_button": "अकाउंट हटाएँ",
+  "delete_account_confirm_message": "क्या आप वाकई अपना WeBuddhist अकाउंट हटाना चाहते हैं?",
+  "legal_title": "कानूनी",
+  "legal_terms_of_service": "सेवा की शर्तें",
+  "legal_privacy_policy": "प्राइवेसी पॉलिसी",
+  "follow": "फ़ॉलो करें",
+  "calendar_title": "कैलेंडर",
+  "calendar_upcoming_events": "आगामी इवेंट",
+  "calendar_day_short": "दिन",
+  "calendar_day_label": "दिन",
+  "calendar_lunar_month": "{ordinal} चंद्र माह",
+  "@calendar_lunar_month": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_choose_calendar": "कैलेंडर चुनें",
+  "calendar_tradition_vajrayana": "वज्रयान",
+  "calendar_tradition_theravada": "थेरवाद",
+  "calendar_tradition_mahayana": "महायान",
+  "calendar_type_phugpa": "तिब्बती (फुगपा)",
+  "calendar_type_tsurphu": "तिब्बती (त्सुरफू)",
+  "calendar_type_nyingmapa": "ञिङमा",
+  "calendar_type_sinhalese": "सिंहली",
+  "calendar_type_thai": "थाई",
+  "calendar_type_burmese": "बर्मी",
+  "calendar_type_mahanikaya": "महानिकाय",
+  "calendar_type_myanmar": "म्यांमार",
+  "calendar_observance_uposatha_eve": "उपोसथ की पूर्व संध्या",
+  "calendar_type_lao": "लाओ",
+  "calendar_type_chinese": "चीनी",
+  "calendar_type_vietnamese": "वियतनामी",
+  "calendar_type_korean": "कोरियाई",
+  "calendar_type_japanese": "जापानी",
+  "calendar_today": "आज",
+  "calendar_no_events": "कोई कार्यक्रम नहीं",
+  "calendar_source_lunar": "चंद्र कैलेंडर",
+  "calendar_add_event": "कार्यक्रम जोड़ें",
+  "calendar_event_name": "कार्यक्रम का नाम",
+  "calendar_event_name_hint": "अपने कैलेंडर में कार्यक्रम जोड़ें",
+  "calendar_repeat": "दोहराएँ",
+  "calendar_does_not_repeat": "दोहराया नहीं जाता",
+  "calendar_repeat_weekly": "साप्ताहिक",
+  "calendar_repeat_monthly": "मासिक",
+  "calendar_repeat_yearly": "वार्षिक",
+  "calendar_repeat_monthly_lunar": "मासिक (चंद्र तिथि {day})",
+  "@calendar_repeat_monthly_lunar": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_repeat_yearly_lunar": "वार्षिक (चंद्र तिथि)",
+  "calendar_delete_event": "कार्यक्रम हटाएँ",
+  "calendar_delete_event_title": "कार्यक्रम हटाएँ?",
+  "calendar_delete_event_body": "\"{title}\" आपके कैलेंडर से हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+  "@calendar_delete_event_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_delete_repeating_title": "दोहराया जाने वाला कार्यक्रम हटाएँ?",
+  "calendar_delete_repeating_body": "\"{title}\" ({repeat}) की सभी तिथियाँ आपके कैलेंडर से हटा दी जाएँगी। इसे पूर्ववत नहीं किया जा सकता।",
+  "@calendar_delete_repeating_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "repeat": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_event_deleted": "कार्यक्रम हटा दिया गया",
+  "moon_phase_new_moon": "अमावस्या",
+  "moon_phase_first_quarter": "प्रथम चतुर्थांश",
+  "moon_phase_full_moon": "पूर्णिमा",
+  "join": "शामिल हों",
+  "group_member": "सदस्य",
+  "group_members": "सदस्य",
+  "group_tab_members": "सदस्य",
+  "group_tab_followers": "अनुयायी",
+  "group_members_heading": "सदस्य ({count})",
+  "group_followers_heading": "अनुयायी({count})",
+  "@group_members_heading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@group_followers_heading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_invite": "आमंत्रित करें",
+  "group_request_to_join": "शामिल होने का अनुरोध",
+  "group_request": "शामिल होने का अनुरोध",
+  "group_request_sent": "अनुरोध भेजा गया",
+  "group_join_request_title": "शामिल होने का अनुरोध",
+  "group_join_request_message_label": "संदेश (वैकल्पिक)",
+  "group_join_request_message_hint": "आप कैसे अभ्यास करते हैं, या आपको किसने आमंत्रित किया?",
+  "group_join_request_send": "अनुरोध भेजें",
+  "group_join_request_sent_snackbar": "अनुरोध भेजा गया। एक एडमिन इसकी समीक्षा करेगा",
+  "group_join_request_error": "अनुरोध भेजने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_join_requests_title": "शामिल होने के अनुरोध",
+  "group_join_requests_admit": "स्वीकारें",
+  "group_join_requests_deny": "अस्वीकारें",
+  "group_join_requests_empty": "कोई लंबित अनुरोध नहीं",
+  "group_join_requests_load_error": "शामिल होने के अनुरोध लोड करने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_join_requests_admit_error": "यह अनुरोध स्वीकार करने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_join_requests_deny_error": "यह अनुरोध अस्वीकार करने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_reports_title": "रिपोर्ट",
+  "group_reports_section_posts": "पोस्ट",
+  "group_reports_section_comments": "टिप्पणियाँ",
+  "group_reports_section_messages": "संदेश",
+  "group_reports_count": "{count, plural,\n=1 {{count} रिपोर्ट}\nother {{count} रिपोर्ट}\n}",
+  "@group_reports_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_reports_view_post": "पोस्ट देखें",
+  "group_reports_view_message": "संदेश देखें",
+  "group_reports_delete_post": "पोस्ट हटाएँ",
+  "group_reports_delete_comment": "टिप्पणी हटाएँ",
+  "group_reports_delete_message": "संदेश हटाएँ",
+  "group_reports_empty": "समीक्षा के लिए कोई रिपोर्ट नहीं",
+  "group_reports_load_error": "रिपोर्ट लोड करने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_reports_delete_confirm_title": "क्या आप निश्चित हैं?",
+  "group_reports_delete_message_confirm": "यह संदेश स्थायी रूप से हटा दिया जाएगा",
+  "group_reports_message_removed": "संदेश हटा दिया गया है",
+  "group_reports_delete_message_error": "संदेश हटाने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_members_only_title": "केवल सदस्यों के लिए",
+  "group_members_only_message": "इसकी सामग्री देखने के लिए इस स्पेस में शामिल हों",
+  "group_join_request_waiting_title": "एडमिन की प्रतीक्षा में",
+  "group_join_request_waiting_message": "आपके अनुरोध की समीक्षा होने पर हम आपको सूचित करेंगे",
+  "group_members_load_error": "सदस्य लोड नहीं हो सके। कृपया पुनः प्रयास करें",
+  "group_followers_load_error": "अनुयायी लोड नहीं हो सके। कृपया पुनः प्रयास करें।",
+  "group_members_empty": "अभी कोई सदस्य नहीं",
+  "group_member_admin": "एडमिन",
+  "group_remove_member": "{name} को हटाएँ",
+  "group_remove_member_title": "{name} को हटाएँ",
+  "group_remove_member_message": "उन्हें इस स्पेस से हटा दिया जाएगा और वे {duration} तक फिर से शामिल नहीं हो पाएँगे।",
+  "group_remove_member_blocked_for": "फिर से शामिल होने पर रोक",
+  "group_remove_member_duration_day": "1 दिन",
+  "group_remove_member_duration_days": "{count} दिन",
+  "group_remove_member_duration_year": "1 वर्ष",
+  "group_remove_member_reason_label": "कारण (वैकल्पिक)",
+  "group_remove_member_reason_hint": "आप इस सदस्य को क्यों हटा रहे हैं?",
+  "group_remove_member_action": "सदस्य हटाएँ",
+  "group_remove_member_success": "{name} को स्पेस से हटा दिया गया",
+  "group_remove_member_error": "इस सदस्य को हटाया नहीं जा सका। पुनः प्रयास करें",
+  "group_join_banned_until": "आपको इस स्पेस से हटा दिया गया था और आप {date} तक फिर से शामिल नहीं हो सकते",
+  "group_join_banned": "आपको इस स्पेस से हटा दिया गया था और आप अभी फिर से शामिल नहीं हो सकते",
+  "group_removed_title": "आपको इस स्पेस से हटा दिया गया है",
+  "group_removed_message": "{group} के एक एडमिन ने आपको इस स्पेस से हटा दिया है। आप इसकी पोस्ट, कार्यक्रम और अभ्यास नहीं देख पाएँगे और {duration} तक फिर से शामिल होने का अनुरोध भी नहीं कर पाएँगे।",
+  "group_removed_message_no_date": "{group} के एक एडमिन ने आपको इस स्पेस से हटा दिया है। जब तक कोई एडमिन अनुमति न दे, आप फिर से शामिल नहीं हो पाएँगे",
+  "group_removed_rejoin_label": "आप इस स्पेस में शामिल होने का अनुरोध इस तारीख को कर सकते हैं",
+  "group_removed_rejoin_value": "{date} · {remaining}",
+  "group_removed_day_left": "1 दिन बाकी",
+  "group_removed_days_left": "{count} दिन बाकी",
+  "group_removed_last_day": "एक दिन से कम बाकी",
+  "group_followers_empty": "अभी कोई अनुयायी नहीं",
+  "group_follower": "अनुयायी",
+  "group_followers": "अनुयायी",
+  "group_links_title": "लिंक",
+  "group_about_description": "विवरण",
+  "group_about_empty": "अभी कोई जानकारी उपलब्ध नहीं",
+  "group_and_more_links": "और {count} और लिंक",
+  "group_practice_with_us": "हमारे साथ अभ्यास करें",
+  "series_practicing_with_group": "{groupName} के साथ अभ्यास",
+  "group_change_practice_title": "अभ्यास स्पेस बदलें",
+  "group_change_practice_message": "आप पहले से ही किसी दूसरे स्पेस के साथ इस योजना का अभ्यास कर रहे हैं। क्या आप अपना अभ्यास स्पेस बदलना चाहेंगे?",
+  "group_join_to_contribute": "योगदान के लिए शामिल हों",
+  "group_accumulator_join_error": "संचय में शामिल होने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_accumulator_participants": "{count} प्रतिभागी",
+  "group_accumulator_leaderboard": "लीडरबोर्ड",
+  "group_accumulator_everyone": "सभी",
+  "group_accumulator_me": "मैं",
+  "group_accumulator_my_contributions": "मेरा योगदान",
+  "group_accumulator_recited": "जाप",
+  "group_accumulator_total": "कुल",
+  "group_accumulator_contributions_empty": "अपने योगदान को ट्रैक करने के लिए इस संचय में शामिल हों",
+  "group_accumulator_leaderboard_empty": "अभी कोई जाप नहीं",
+  "group_accumulator_recite_now": "अभी जाप करें",
+  "group_accumulator_chant_again": "फिर से जाप करें",
+  "group_accumulator_finish_session": "सत्र समाप्त करें",
+  "group_accumulator_offline_recitation": "ऑफ़लाइन जाप",
+  "group_accumulator_add_offline_chants_title": "ऑफ़लाइन जाप जोड़ें:",
+  "group_accumulator_add_offline_chants_message": "इस ऐप के बाहर किए गए जापों की संख्या जोड़ें",
+  "group_accumulator_session_complete": "सत्र पूरा हुआ!",
+  "group_accumulator_session_recitations": "आपने इस सत्र में {count} जाप पूरे किए",
+  "group_accumulator_session_share_message": "मैंने WeBuddhist पर {group} स्पेस के संचय \"{accumulation}\" में {count} जाप पूरे किए। आप भी मेरे साथ जुड़ें!",
+  "group_accumulator_session_share_message_no_group": "मैंने WeBuddhist पर \"{accumulation}\" संचय में {count} जाप पूरे किए। आप भी मेरे साथ जुड़ें!",
+  "group_accumulator_session_share_error": "सत्र साझा नहीं कर सके। कृपया पुनः प्रयास करें",
+  "share_this_verse": "यह श्लोक शेयर करें",
+  "shared_from": "यहाँ से शेयर किया गया",
+  "verse_share_error": "उद्धरण शेयर नहीं हो सका। कृपया फिर से प्रयास करें",
+  "share_app_message": "मैं इस ऐप का उपयोग दैनिक बौद्ध अभ्यास बनाने के लिए कर रहा हूँ, और मुझे लगा कि आपको यह पसंद आएगा।",
+  "share_streak_message": "मैं एक दैनिक अभ्यास की आदत बना रहा हूँ और इसे आपके साथ साझा करना चाहता था। किसी मित्र के साथ इसे जारी रखना आसान होता है। WeBuddhist पर मेरे साथ जुड़ें।",
+  "share_chant_message": "मैं यह मंत्र आपके साथ साझा करना चाहता था। आप इसका अभ्यास कर सकते हैं और WeBuddhist पर अन्य मंत्रों और ग्रंथों का पूरा संग्रह पा सकते हैं।",
+  "share_quote_message": "मुझे WeBuddhist का यह उद्धरण पसंद आया और मैं इसे आपके साथ साझा करना चाहता था। WeBuddhist ऐप पर और अधिक ऐसे ज्ञानवर्धक उद्धरण पढ़ें।",
+  "share_poem_message": "मुझे WeBuddhist की यह कविता पसंद आई और मैं इसे आपके साथ साझा करना चाहता था।",
+  "share_poem_title": "“{title}”",
+  "share_mala_message": "मैं WeBuddhist पर इस डिजिटल माला का उपयोग कर रहा हूँ और इसे आपके साथ साझा करना चाहता था। यह जहाँ भी जाएँ, अभ्यास करने का एक आसान तरीका है।",
+  "share_passage_message": "मुझे यह अंश पसंद आया और मैं इसे आपके साथ साझा करना चाहता था। आप WeBuddhist पर पूरा संदर्भ पढ़ सकते हैं।",
+  "share_timer_message": "मैं WeBuddhist का यह ध्यान टाइमर आपके साथ साझा करना चाहता था। यह ध्यान अभ्यास बनाने में आसान बनाता है।",
+  "share_plan_message": "मैं इस बौद्ध अभ्यास योजना का अनुसरण कर रहा हूँ और इसे आपके साथ साझा करना चाहता था। आप WeBuddhist पर मुफ़्त में मेरे साथ जुड़ सकते हैं।",
+  "share_plan_subject": "WeBuddhist पर मेरे साथ जुड़ें",
+  "share_group_invite_message": "इस स्पेस में मेरे साथ जुड़ें। चलिए WeBuddhist पर एक साथ अभ्यास करें!",
+  "connect_subtitle": "अपने समूह खोजें और साथ मिलकर अभ्यास करें",
+  "connect_looking_for": "खोज रहे हैं",
+  "connect_sort_spaces": "स्पेस क्रमबद्ध करें",
+  "connect_sort_popular": "लोकप्रिय",
+  "connect_sort_newly_added": "नए जोड़े गए",
+  "connect_sort_most_active": "सबसे सक्रिय",
+  "connect_find_your_space": "अपना स्पेस खोजें",
+  "connect_your_spaces": "आपके स्पेस",
+  "connect_no_spaces_match": "\"{query}\" से मेल खाता कोई स्पेस नहीं मिला",
+  "@connect_no_spaces_match": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "discover_groups": "समूह खोजें",
+  "my_groups": "मेरे स्पेस",
+  "see_all": "सभी देखें",
+  "search_groups": "स्पेस खोजें",
+  "search_for_groups": "स्पेस की खोज करें",
+  "no_groups_found": "कोई मिलता-जुलता स्पेस नहीं मिला",
+  "connect_groups_empty_title": "अभी कोई समूह नहीं",
+  "connect_groups_load_error": "समूह लोड नहीं हो सके।\nअपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "weekday_monday": "सोम",
+  "weekday_tuesday": "मंगल",
+  "weekday_wednesday": "बुध",
+  "weekday_thursday": "गुरु",
+  "weekday_friday": "शुक्र",
+  "weekday_saturday": "शनि",
+  "weekday_sunday": "रवि",
+  "reader_search_failed": "खोज विफल रही।\nकृपया पुनः प्रयास करें",
+  "reader_swipe_up_for_more": "अधिक के लिए ऊपर स्वाइप करें",
+  "reader_videos": "वीडियो",
+  "mala_no_mantras": "कोई मंत्र उपलब्ध नहीं",
+  "mala_count_load_error": "आपकी गिनती लोड नहीं हो सकी",
+  "bookmarks_empty_all_title": "अभी तक कुछ भी बुकमार्क नहीं किया गया",
+  "bookmarks_empty_all_subtitle": "इसे यहाँ सहेजने के लिए किसी भी चीज़ को बुकमार्क करें",
+  "bookmarks_empty_plans_title": "अभी तक कोई योजना बुकमार्क नहीं की गई",
+  "bookmarks_empty_plans_subtitle": "इसे यहाँ सहेजने के लिए किसी योजना को बुकमार्क करें",
+  "bookmarks_empty_malas_title": "अभी तक कोई माला बुकमार्क नहीं की गई",
+  "bookmarks_empty_malas_subtitle": "इसे यहाँ सहेजने के लिए किसी माला को बुकमार्क करें",
+  "bookmarks_empty_timers_title": "अभी तक कोई टाइमर बुकमार्क नहीं किया गया",
+  "bookmarks_empty_timers_subtitle": "इसे यहाँ सहेजने के लिए किसी टाइमर को बुकमार्क करें",
+  "bookmarks_empty_texts_title": "अभी तक कोई पाठ बुकमार्क नहीं किया गया",
+  "bookmarks_empty_texts_subtitle": "इसे यहाँ सहेजने के लिए किसी पाठ को बुकमार्क करें",
+  "bookmark_removed": "बुकमार्क हटाया गया",
+  "bookmark_remove_failed": "बुकमार्क हटाने में असमर्थ",
+  "bookmark_saved": "बुकमार्क सहेजा गया",
+  "bookmark_save_failed": "बुकमार्क सहेजने में असमर्थ",
+  "bookmarks_yesterday": "कल",
+  "webview_timeout_error": "पेज लोड होने में बहुत समय लगा। कृपया अपना इंटरनेट कनेक्शन जांचें",
+  "webview_load_failed": "पेज लोड करने में असमर्थ",
+  "privacy_policy_load_error": "गोपनीयता नीति पेज लोड करने में असमर्थ",
+  "terms_of_service_load_error": "सेवा की शर्तें पेज लोड करने में असमर्थ",
+  "series_enroll_error": "श्रृंखला में नामांकन करने में असमर्थ",
+  "series_share_message": "WeBuddhist पर {title} का अभ्यास करने में मेरे साथ जुड़ें।\n\n{url}",
+  "player_back_10": "10 सेकंड पीछे",
+  "player_pause": "रोकें",
+  "player_play": "चलाएं",
+  "player_forward_10": "10 सेकंड आगे",
+  "session_plans_load_error": "योजनाएँ लोड करने में असमर्थ।\nकृपया बाद में पुनः प्रयास करें",
+  "session_chants_load_error": "जाप लोड करने में असमर्थ",
+  "session_no_chants": "कोई जाप नहीं मिला",
+  "session_malas_load_error": "माला लोड करने में असमर्थ",
+  "session_no_malas": "कोई माला नहीं मिली",
+  "session_timers_load_error": "टाइमर लोड करने में असमर्थ",
+  "session_no_timers": "कोई टाइमर नहीं मिला",
+  "days_count": "{count, plural,\n=1 {{count} दिन}\nother {{count} दिन}\n}",
+  "timer_minute_session": "{minutes} मिनट का सत्र",
+  "plan_day_of": "दिन {day} / {total}",
+  "pagination_position": "{current} / {total}",
+  "plan_shorts_title": "समुदाय के शॉर्ट्स",
+  "author_details_load_error": "लेखक विवरण लोड करने में असमर्थ।\nकृपया पुनः प्रयास करें",
+  "link_cannot_open": "यह लिंक नहीं खोल सकते",
+  "link_invalid": "अमान्य URL",
+  "author_no_plans": "अभी तक कोई योजना नहीं बनाई गई",
+  "author_plans_load_error": "योजनाएँ लोड करने में असमर्थ",
+  "drag_to_resize": "आकार बदलने के लिए खींचें",
+  "day_completion_share_message": "मैंने WeBuddhist पर अपने अभ्यास का एक दिन पूरा किया। मेरे साथ जुड़ें और साथ मिलकर रोज़ाना अभ्यास की आदत बनाएं।",
+  "group_accumulator_share_message": "मैं WeBuddhist पर {group} स्पेस के संचय \"{accumulation}\" में भाग ले रहा हूँ। आप भी मेरे साथ जुड़ें!",
+  "group_accumulator_share_message_no_group": "मैं WeBuddhist पर \"{accumulation}\" संचय में भाग ले रहा हूँ। आप भी मेरे साथ जुड़ें!",
+  "connect_tab_feed": "फ़ीड",
+  "connect_tab_events": "कार्यक्रम",
+  "connect_tab_practices": "अभ्यास",
+  "connect_tab_groups": "स्पेस",
+  "connect_segment_my": "आपके स्पेस",
+  "connect_segment_discover": "खोजें",
+  "connect_empty_discover_events": "खोजने के लिए कोई कार्यक्रम नहीं",
+  "connect_empty_discover_feed": "खोजने के लिए कुछ नहीं",
+  "connect_empty_discover_groups": "खोजने के लिए कोई स्पेस नहीं",
+  "connect_all_groups": "सभी स्पेस",
+  "connect_my_empty_feed_title": "कोई नया अपडेट नहीं",
+  "connect_my_empty_events_title": "कोई आगामी कार्यक्रम नहीं",
+  "connect_my_empty_groups_title": "अभी कोई समूह नहीं",
+  "connect_my_empty_feed_subtitle": "आपके स्पेस ने कुछ नया साझा नहीं किया है",
+  "connect_my_empty_events_subtitle": "आपके स्पेस ने कोई कार्यक्रम तय नहीं किया है",
+  "connect_my_empty_groups_subtitle": "आपने अभी तक कोई समूह नहीं जोड़ा है। साथ अभ्यास करने के लिए समुदाय खोजें।",
+  "connect_my_empty_feed_browse": "देखें अन्य स्पेस क्या साझा कर रहे हैं",
+  "connect_my_empty_events_browse": "खुले कार्यक्रम देखें",
+  "connect_comment_replying_to": "@{handle} को उत्तर दे रहे हैं",
+  "@connect_comment_replying_to": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_comment_hint": "आप इस बारे में क्या सोचते हैं?",
+  "connect_comment_reply_hint": "उत्तर लिखें...",
+  "connect_comment_reply": "उत्तर दें",
+  "connect_comment_delete_title": "टिप्पणी हटाएँ?",
+  "connect_comment_delete_message": "यह टिप्पणी स्थायी रूप से हटा दी जाएगी",
+  "connect_comment_delete_failed": "टिप्पणी हटाने में असमर्थ",
+  "connect_post_comments_count": "{count, plural,\n=1 {{count} टिप्पणी}\nother {{count} टिप्पणियाँ}\n}",
+  "@connect_post_comments_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connect_post_comments_empty": "अभी कोई टिप्पणी नहीं। बातचीत शुरू करें",
+  "connect_post_unavailable": "यह पोस्ट अब उपलब्ध नहीं है",
+  "connect_post_media_viewer_hint": "ज़ूम करने के लिए पिंच करें या दो बार टैप करें · अगली तस्वीर के लिए स्वाइप करें",
+  "connect_online": "ऑनलाइन",
+  "home_group_events": "विशेष कार्यक्रम",
+  "home_poems": "कविताएँ",
+  "poems_load_error": "कविताएँ लोड नहीं हो सकीं।\nअपना कनेक्शन जाँचें और फिर से प्रयास करें",
+  "poems_empty": "अभी कोई कविता नहीं है। जल्द वापस देखें।",
+  "connect_events_filter_all": "सभी",
+  "connect_events_filter_in_person": "व्यक्तिगत रूप से",
+  "connect_events_filter_empty_online": "कोई ऑनलाइन इवेंट नहीं",
+  "connect_events_filter_empty_in_person": "कोई व्यक्तिगत कार्यक्रम नहीं",
+  "connect_events_filter_hybrid": "हाइब्रिड",
+  "connect_events_filter_empty_hybrid": "कोई हाइब्रिड इवेंट नहीं",
+  "connect_event_fallback_title": "कार्यक्रम",
+  "connect_group_fallback_title": "स्पेस",
+  "connect_event_participants_attending": "{count} प्रतिभागी",
+  "@connect_event_participants_attending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connect_event_participants_empty": "अभी तक कोई प्रतिभागी नहीं",
+  "connect_event_tab_videos": "वीडियो",
+  "connect_event_tab_about": "परिचय",
+  "connect_event_links_title": "इवेंट की ज़्यादा जानकारी",
+  "connect_event_date_tba": "तारीख की घोषणा की जाएगी",
+  "connect_event_about_empty": "अभी कार्यक्रम की कोई जानकारी नहीं है",
+  "timer_notification_in_progress": "ध्यान जारी है",
+  "timer_notification_paused": "रुका हुआ · {time} शेष",
+  "@timer_notification_paused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_notification_complete": "आपका सत्र पूरा हुआ",
+  "chats_title": "चैट",
+  "chats_empty_title": "अभी कोई चैट नहीं",
+  "chats_empty_body": "चैट शुरू करने के लिए किसी स्पेस में शामिल हों",
+  "group_chat_inappropriate": "यह संदेश नहीं भेजा जा सका क्योंकि इसमें ऐसी भाषा है जिसकी अनुमति नहीं है",
+  "group_chat_not_a_member": "केवल सदस्य ही यह चैट खोल सकते हैं",
+  "group_chat_open": "चैट",
+  "group_chat_message_hint": "संदेश",
+  "group_chat_today": "आज",
+  "group_chat_yesterday": "कल",
+  "group_chat_empty_title": "अभी कोई संदेश नहीं",
+  "group_chat_empty_body": "अपने स्पेस के साथ बातचीत शुरू करें",
+  "group_chat_load_failed": "संदेश लोड नहीं हो सके",
+  "group_chat_message_not_found": "यह संदेश अब चैट में नहीं है",
+  "group_chat_retry": "पुनः प्रयास करें",
+  "group_chat_unknown_sender": "सदस्य",
+  "group_chat_reactions_all": "सभी",
+  "group_chat_reacted": "प्रतिक्रिया दी",
+  "group_chat_reply": "जवाब दें",
+  "group_chat_copy": "कॉपी करें",
+  "group_chat_copied": "संदेश कॉपी किया गया",
+  "group_chat_report": "रिपोर्ट करें",
+  "group_chat_report_title": "आप इसे रिपोर्ट क्यों कर रहे हैं?",
+  "group_chat_report_privacy": "आपका नाम गोपनीय रहेगा",
+  "group_chat_report_reason_harassment": "उत्पीड़न या धमकाना",
+  "group_chat_report_reason_hate": "नफ़रत भरी या हानिकारक भाषा",
+  "group_chat_report_reason_sexual": "यौन या अश्लील सामग्री",
+  "group_chat_report_reason_spam": "स्पैम या धोखाधड़ी",
+  "group_chat_report_reason_off_topic": "विषय से हटकर या बाधा डालने वाला",
+  "group_chat_report_reason_other": "कुछ और",
+  "group_chat_report_note_title": "नोट जोड़ें",
+  "group_chat_report_note_hint": "कुछ और...",
+  "group_chat_report_submit": "रिपोर्ट भेजें",
+  "group_chat_report_thanks": "आपकी प्रतिक्रिया के लिए धन्यवाद",
+  "group_chat_report_offline": "आप ऑफ़लाइन हैं। बाद में पुनः प्रयास करें",
+  "group_chat_report_failed": "रिपोर्ट नहीं भेजी जा सकी",
+  "group_chat_report_retry": "पुनः प्रयास",
+  "group_chat_delete": "हटाएँ",
+  "group_chat_delete_title": "संदेश हटाएँ?",
+  "group_chat_delete_title_many": "{count} संदेश हटाएँ?",
+  "group_chat_delete_confirm_body": "{count, plural,\n=1 {यह संदेश सभी के लिए चैट से हटा दिया जाएगा}\nother {ये संदेश सभी के लिए चैट से हटा दिए जाएँगे}\n}",
+  "@group_chat_delete_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_delete_failed": "{count, plural,\n=1 {संदेश हटाया नहीं जा सका}\nother {{count} संदेश हटाए नहीं जा सके}\n}",
+  "@group_chat_delete_failed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_selection_limit": "आप अधिकतम {count} संदेश चुन सकते हैं",
+  "group_chat_mute_notifications": "चैट नोटिफिकेशन म्यूट करें",
+  "group_chat_unmute_notifications": "चैट नोटिफिकेशन अनम्यूट करें",
+  "group_chat_notifications_muted": "चैट नोटिफिकेशन म्यूट किए गए",
+  "group_chat_notifications_unmuted": "चैट नोटिफिकेशन चालू हैं",
+  "group_chat_message_deleted_by_sender": "यह संदेश हटा दिया गया",
+  "group_chat_reaction_failed": "आपकी प्रतिक्रिया सहेजी नहीं जा सकी",
+  "group_chat_reactions_count": "{count, plural,\n=1 {{count} प्रतिक्रिया}\nother {{count} प्रतिक्रियाएँ}\n}",
+  "@group_chat_reactions_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_you": "आप",
+  "group_chat_tap_to_remove": "हटाने के लिए टैप करें",
+  "group_chat_reply_parent_gone": "वह संदेश अब उपलब्ध नहीं है, इसलिए उद्धरण हटा दिया गया। अपना संदेश पोस्ट करने के लिए फिर से भेजें",
+  "group_tab_posts": "पोस्ट",
+  "group_tab_events": "कार्यक्रम",
+  "group_posts_empty_title": "अभी कोई पोस्ट नहीं",
+  "group_posts_empty_message": "अपने स्पेस का पहला अपडेट साझा करें",
+  "group_posts_load_error": "पोस्ट लोड करने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_post_button": "पोस्ट करें",
+  "group_post_new_title": "नई पोस्ट",
+  "group_post_posting_to": "यहाँ पोस्ट कर रहे हैं:",
+  "group_post_caption_hint": "नया क्या है?",
+  "group_post_photos": "फ़ोटो",
+  "group_post_link": "लिंक",
+  "group_post_discard_title": "पोस्ट रद्द करें?",
+  "group_post_discard_message": "आपने जो लिखा है वह खो जाएगा",
+  "group_post_keep_editing": "एडिट जारी रखें",
+  "group_post_discard": "रद्द करें",
+  "group_post_add_link_title": "लिंक जोड़ें",
+  "group_post_add_link_hint": "लिंक पेस्ट करें और हम उसका प्रीव्यू दिखाएँगे",
+  "group_post_link_field_hint": "लिंक",
+  "group_post_attach": "जोड़ें",
+  "group_post_attach_as_link": "लिंक के रूप में जोड़ें",
+  "group_post_preview_failed_title": "प्रीव्यू लोड नहीं हो सका",
+  "group_post_preview_failed_message": "आप फिर भी इसे लिंक के रूप में जोड़ सकते हैं",
+  "group_post_invalid_link": "एक मान्य लिंक दर्ज करें, उदाहरण: https://example.com",
+  "group_post_photo_limit": "आप अधिकतम {count} फ़ोटो जोड़ सकते हैं",
+  "group_post_upload_error": "फ़ोटो अपलोड करने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_post_publish_error": "आपकी पोस्ट प्रकाशित करने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_post_published": "आपकी पोस्ट प्रकाशित हो गई है।",
+  "group_post_delete_title": "पोस्ट हटाएँ?",
+  "group_post_delete_message": "यह पोस्ट स्थायी रूप से हटा दी जाएगी",
+  "group_post_delete_failed": "पोस्ट हटाने में असमर्थ। कृपया पुनः प्रयास करें",
+  "edit": "एडिट करें",
+  "group_post_edit_title": "पोस्ट एडिट करें",
+  "group_post_update_error": "आपके बदलाव सहेजने में असमर्थ। कृपया पुनः प्रयास करें",
+  "group_post_updated": "आपके बदलाव सहेज लिए गए",
+  "event_prayer_requests": "प्रार्थना अनुरोध",
+  "event_prayer_empty_title": "अभी तक कोई प्रार्थना अनुरोध नहीं",
+  "event_prayer_empty_body": "आपका अनुरोध और आपके स्पेस के अनुरोध यहाँ दिखाई देंगे",
+  "event_prayer_add": "प्रार्थना अनुरोध जोड़ें",
+  "event_prayer_hint": "प्रार्थना अनुरोध साझा करें",
+  "event_prayer_load_failed": "प्रार्थना अनुरोध लोड नहीं किए जा सके",
+  "event_prayer_closed": "इस कार्यक्रम के लिए प्रार्थना अनुरोध बंद हैं",
+  "event_prayer_pray": "प्रार्थना करें",
+  "connect_event_organizer": "आयोजक",
+  "event_prayer_request_count": "{count, plural,\nother {{count} अनुरोध}\n=1 {{count} अनुरोध}\none {{count} अनुरोध}\n}",
+  "@event_prayer_request_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_request_button": "प्रार्थना का अनुरोध करें",
+  "feedback_add_image": "चित्र जोड़ें",
+  "feedback_image_limit": "आप अधिकतम {count} चित्र जोड़ सकते हैं",
+  "feedback_send": "भेजें",
+  "feedback_error_offline": "आप ऑफ़लाइन हैं। कृपया बाद में पुनः प्रयास करें",
+  "feedback_error_rate_limited": "बहुत अधिक अनुरोध। थोड़ी देर रुककर पुनः प्रयास करें",
+  "feedback_error_too_large": "चित्र बहुत बड़े हैं। एक हटाकर पुनः प्रयास करें",
+  "feedback_error_failed": "फ़ीडबैक नहीं भेजा जा सका। कृपया पुनः प्रयास करें",
+  "feedback_error_unavailable": "फ़ीडबैक अभी उपलब्ध नहीं है",
+  "settings_help_contact_row": "सहायता और संपर्क",
+  "help_contact_title": "सहायता और संपर्क",
+  "help_contact_intro": "कोई समस्या बताएँ, कोई विचार साझा करें, या मदद या सहयोग की पेशकश करें। हम हर संदेश पढ़ते हैं।",
+  "help_contact_message": "संदेश",
+  "help_contact_photos": "फ़ोटो या स्क्रीनशॉट (वैकल्पिक)",
+  "help_contact_topic": "यह किस बारे में है? (वैकल्पिक)",
+  "help_contact_hint_default": "आप हमें क्या बताना चाहेंगे?",
+  "help_contact_hint_report_problem": "क्या हुआ, और उससे ठीक पहले आप क्या कर रहे थे? एक स्क्रीनशॉट मदद करता है।",
+  "help_contact_hint_idea_feedback": "WeBuddhist को आपके अभ्यास के लिए और उपयोगी क्या बना सकता है?",
+  "help_contact_hint_suggest_content": "आप यहाँ कौन-सी शिक्षा, ग्रंथ या शिक्षक देखना चाहेंगे? लिंक का स्वागत है।",
+  "help_contact_hint_help_collaborate": "आप कैसे मदद करना चाहेंगे? अपने कौशल, भाषाएँ, या जो समय दे सकते हैं, साझा करें।",
+  "help_topic_report_problem": "समस्या बताएँ",
+  "help_topic_idea_feedback": "विचार या फ़ीडबैक",
+  "help_topic_suggest_content": "सामग्री सुझाएँ",
+  "help_topic_help_collaborate": "मदद या सहयोग",
+  "help_contact_footer": "जवाब आपकी चैट में WeBuddhist टीम से आते हैं।",
+  "help_contact_sent_title": "संदेश भेज दिया गया",
+  "help_contact_sent_body": "धन्यवाद। हम आमतौर पर 1 दिन के भीतर जवाब देते हैं। जवाब आपको अपनी चैट में WeBuddhist टीम से मिलेगा।",
+  "help_contact_sent_body_named": "धन्यवाद, {name}। हम आमतौर पर 1 दिन के भीतर जवाब देते हैं। जवाब आपको अपनी चैट में WeBuddhist टीम से मिलेगा।",
+  "help_contact_your_request": "आपका अनुरोध",
+  "help_contact_open_chat": "चैट खोलें",
+  "help_context_sent_from": "सहायता और संपर्क से भेजा गया",
+  "help_context_photos": "{count, plural,\n=1 {{count} फ़ोटो}\nother {{count} फ़ोटो}\n}",
+  "chat_official_badge": "आधिकारिक",
+  "chat_team_reply_time": "आमतौर पर 1 दिन के भीतर जवाब देते हैं",
+  "connect_event_participation_prompt": "आप कैसे शामिल हो रहे हैं?",
+  "connect_event_practice_in_person": "व्यक्तिगत रूप से अभ्यास करें",
+  "connect_event_practice_online": "ऑनलाइन अभ्यास करें",
+  "connect_event_view_in_person": "व्यक्तिगत दृश्य",
+  "connect_event_view_online": "ऑनलाइन दृश्य",
+  "connect_event_join_to_practice": "अभ्यास के लिए कार्यक्रम में शामिल हों",
+  "connect_event_leave": "कार्यक्रम छोड़ें",
+  "connect_event_leave_confirm_title": "यह कार्यक्रम छोड़ें?",
+  "connect_event_leave_confirm_message": "अब आप {title} में शामिल नहीं रहेंगे। आप फिर भी कार्यक्रम देख सकते हैं और कभी भी दोबारा शामिल हो सकते हैं।",
+  "@connect_event_leave_confirm_message": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_event_when": "जब",
+  "connect_event_where": "कहाँ",
+  "connect_event_tab_accumulations": "संचय",
+  "connect_event_add_recitations": "पाठ जोड़ें",
+  "connect_event_add_recitations_message": "लाइवस्ट्रीम के साथ या इस ऐप के बाहर किए गए पाठ जोड़ें",
+  "connect_event_every_day": "हर दिन",
+  "connect_event_every_weekday": "हर {weekday}",
+  "@connect_event_every_weekday": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_event_every_month": "हर महीने",
+  "connect_event_every_date": "हर {date}",
+  "@connect_event_every_date": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "player_fullscreen": "पूर्ण स्क्रीन",
+  "player_exit_fullscreen": "पूर्ण स्क्रीन से बाहर निकलें",
+  "event_live_badge": "लाइव",
+  "event_live_video_mode": "वीडियो",
+  "event_live_audio_mode": "ऑडियो",
+  "event_live_go_live": "लाइव",
+  "event_replays": "रिप्ले",
+  "event_replay_session": "दिन {day} · सत्र {session}",
+  "event_replay_recording": "रिकॉर्डिंग",
+  "event_replay_back_to_live": "लाइव पर वापस",
+  "event_replays_empty": "अभी कोई रिकॉर्डिंग नहीं",
+  "event_puja_starts_in": "पूजा शुरू होने में",
+  "event_puja_not_started": "पूजा अभी शुरू नहीं हुई",
+  "event_prayer_new_request": "नया प्रार्थना अनुरोध",
+  "event_prayer_choose_intention": "प्रार्थना का उद्देश्य चुनें",
+  "event_prayer_intentions_failed": "प्रार्थना के उद्देश्य लोड नहीं किए जा सके",
+  "event_prayer_you": "आप",
+  "event_prayer_waiting_first": "पहली प्रार्थना की प्रतीक्षा...",
+  "event_prayer_more_praying": "+{count} और ने प्रार्थना की",
+  "@event_prayer_more_praying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_people_praying": "{count, plural,\n=1 {{count} व्यक्ति ने प्रार्थना की}\nother {{count} लोगों ने प्रार्थना की}\n}",
+  "@event_prayer_people_praying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_praying_for_you": "आपके लिए प्रार्थना की गई",
+  "event_prayer_your_request": "आपका अनुरोध",
+  "event_prayer_supporters_failed": "प्रार्थना करने वालों को लोड नहीं किया जा सका।",
+  "event_prayer_no_supporters": "अभी तक किसी ने प्रार्थना नहीं की है",
+  "recitation_live_sync": "सिंक",
+  "recitation_live_label": "लाइव",
+  "recitation_live_session_ended": "लाइव सत्र समाप्त हो गया है",
+  "bookmark_group_accumulation": "स्पेस संचय",
+  "routine_session_title_hint": "शीर्षक...",
+  "routine_expand_all": "सभी खोलें",
+  "routine_collapse_all": "सभी बंद करें",
+  "group_notifications_title": "नोटिफिकेशन",
+  "group_notifications_chat": "स्पेस चैट",
+  "group_notifications_content": "स्पेस सामग्री",
+  "group_notifications_master_off": "ऐप के लिए नोटिफिकेशन बंद हैं",
+  "group_notifications_open_settings": "चालू करें",
+  "group_notifications_update_failed": "नोटिफिकेशन सेटिंग्स अपडेट नहीं हो सकीं। पुनः प्रयास करें",
+  "group_notifications_load_failed": "नोटिफिकेशन सेटिंग्स लोड नहीं हो सकीं",
+  "group_leave_confirm_message": "आपको इस स्पेस से संदेश और अपडेट मिलने बंद हो जाएँगे",
+  "space_mala_name_label": "माला का नाम",
+  "space_mala_name_hint": "जैसे, भैषज्य गुरु",
+  "space_mala_mantra": "मंत्र",
+  "space_mala_script_label": "मूल लिपि",
+  "space_mala_script_hint": "जैसे, तिब्बती या संस्कृत",
+  "space_mala_pronunciation_hint": "इस भाषा में यह कैसे बोला जाता है",
+  "space_mala_back_to_space": "स्पेस पर लौटें",
+  "space_malas_heading": "मालाएँ",
+  "space_mala_request_title": "माला का अनुरोध करें",
+  "space_mala_request_row": "नई माला का अनुरोध करें",
+  "space_mala_request_banner_title": "आपका अनुरोध WeBuddhist टीम को जाता है",
+  "space_mala_request_banner_body": "हम हर अनुरोध की समीक्षा करके माला जोड़ते हैं। तैयार होने पर आपको सूचना मिलेगी।",
+  "space_mala_mantra_add_one": "मूल लिपि आवश्यक, उच्चारण वैकल्पिक",
+  "space_mala_pronunciation": "उच्चारण",
+  "space_mala_beads_per_round": "प्रति चक्र मनके",
+  "space_mala_reference_image": "संदर्भ चित्र (वैकल्पिक)",
+  "space_mala_notes_label": "हमारी टीम के लिए नोट्स (वैकल्पिक)",
+  "space_mala_notes_hint": "परंपरा, गुरु, स्रोत, या कुछ भी जो हमारी टीम को जानना चाहिए",
+  "space_mala_send_request": "अनुरोध भेजें",
+  "space_mala_send_helper": "भेजने के लिए नाम और मूल लिपि जोड़ें",
+  "space_mala_request_discard_title": "यह अनुरोध छोड़ें?",
+  "space_mala_request_failed": "अनुरोध नहीं भेजा जा सका। फिर से कोशिश करें।",
+  "space_mala_request_forbidden": "केवल स्पेस एडमिन माला का अनुरोध कर सकते हैं।",
+  "space_mala_request_sent_title": "अनुरोध भेजा गया",
+  "space_mala_request_sent_body": "धन्यवाद। हम आपके अनुरोध की समीक्षा करेंगे और माला को लाइब्रेरी में जोड़ देंगे। तैयार होने पर आपको सूचना मिलेगी।",
+  "space_mala_in_review": "समीक्षा में",
+  "space_mala_beads_sent_now": "{count} मनके · अभी भेजा गया",
+  "group_leave_space": "स्पेस छोड़ें",
+  "group_leave_space_confirm_title": "यह स्पेस छोड़ें?",
+  "group_leave_space_failed": "स्पेस छोड़ा नहीं जा सका। पुनः प्रयास करें",
+  "group_accumulator_join_before_practice": "इसे अपने अभ्यास में जोड़ने से पहले इस संचय में शामिल हों",
+  "group_recitation_collection_share_message": "WeBuddhist पर {group} की जप पुस्तक \"{collection}\" देखें। अभ्यास में हमारे साथ जुड़ें!",
+  "@group_recitation_collection_share_message": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_recitation_collection_share_message_no_group": "WeBuddhist पर जप पुस्तक \"{collection}\" देखें। अभ्यास में हमारे साथ जुड़ें!",
+  "@group_recitation_collection_share_message_no_group": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      }
+    }
+  },
+  "bookmarks_empty_group_accumulations_title": "अभी तक कोई स्पेस संचय बुकमार्क नहीं किया गया",
+  "bookmarks_empty_group_accumulations_subtitle": "इसे यहाँ सहेजने के लिए किसी संचय को बुकमार्क करें",
+  "chant_book_already_in_practices": "यह जप पुस्तक पहले से आपके अभ्यास में है",
+  "practice_group_accumulator_already_added": "यह संचय पहले से आपके अभ्यास में है",
+  "group_member_owner": "स्वामी",
+  "reader_display_title": "प्रदर्शन",
+  "text_size": "टेक्स्ट का आकार",
+  "reader_more_settings": "अधिक सेटिंग्स",
+  "reader_spacing": "अंतराल",
+  "reader_spacing_compact": "सघन",
+  "reader_spacing_normal": "सामान्य",
+  "reader_spacing_relaxed": "खुला",
+  "reader_background": "पृष्ठभूमि",
+  "reader_background_rice_paper": "चावल कागज़",
+  "reader_background_gold": "सुनहरा",
+  "reader_background_sky": "आसमानी",
+  "reader_background_white": "सफ़ेद",
+  "reader_background_plum": "जामुनी",
+  "reader_background_temple_red": "मंदिर लाल",
+  "reader_background_robe_saffron": "चीवर केसरिया",
+  "reader_in_the_text": "पाठ में",
+  "reader_ritual_instructions": "अनुष्ठान निर्देश",
+  "reader_verse_numbers": "श्लोक संख्या",
+  "reader_change_languages": "भाषाएँ बदलें",
+  "reader_live_paused": "रुका हुआ",
+  "reader_follow_live": "लाइव फ़ॉलो करें",
+  "reader_text_smaller": "छोटा टेक्स्ट",
+  "reader_text_larger": "बड़ा टेक्स्ट",
+  "reader_section_position": "खंड {current} / {total}",
+  "reader_round_position": "चक्र {current} / {total}",
+  "reader_round_number": "चक्र {current}",
+  "reader_count_position": "{current} / {total}",
+  "reader_show_script_in": "{language} इसमें दिखाएँ",
+  "reader_verse_label": "श्लोक {number}",
+  "reader_tab_commentary": "टीका",
+  "reader_tab_versions": "संस्करण",
+  "chants_filter_all": "सभी",
+  "chants_chant_books": "जप पुस्तकें",
+  "chants_filter_single_chants": "एकल जप",
+  "chants_my_chant_books_title": "मेरी जप पुस्तकें",
+  "chants_text_only": "केवल पाठ वाले जप",
+  "chants_from_your_spaces": "आपके स्पेस से",
+  "chants_explore_more": "और देखें",
+  "chants_create_chant_book": "जप पुस्तक",
+  "chants_open_chant": "जप खोलें",
+  "chants_your_spaces": "आपके स्पेस",
+  "chants_other_spaces": "अन्य स्पेस",
+  "chants_search_hint_chant_books": "जप और जप पुस्तकें खोजें",
+  "chants_cant_find": "जो पाठ आप ढूँढ रहे हैं वह नहीं मिला?",
+  "chants_request_text": "पाठ का अनुरोध करें",
+  "chants_request_done": "अनुरोध भेजा गया",
+  "chants_request_sent": "धन्यवाद। हमें आपका अनुरोध मिल गया है।",
+  "chants_request_limit": "आज आप कई अनुरोध भेज चुके हैं। कृपया बाद में फिर कोशिश करें।",
+  "chants_with_audio": "ऑडियो वाले जप",
+  "chants_audio_chants": "ऑडियो जप",
+  "reader_no_resources_title": "इस खंड के लिए कोई टीका या संस्करण उपलब्ध नहीं है",
+  "reader_no_resources_subtitle": "हम नियमित रूप से नए ग्रंथ जोड़ते हैं; जल्द ही फिर देखें",
+  "mala_section_practice": "अभ्यास",
+  "mala_section_appearance": "रूप-रंग",
+  "mala_section_save_share": "सहेजें और साझा करें",
+  "mala_mantra_animation": "मंत्र एनिमेशन",
+  "mala_play_animation": "एनिमेशन चलाएँ",
+  "mala_speed": "गति",
+  "mala_animation_off": "बंद",
+  "mala_bead_style": "मनके की शैली",
+  "mala_bead_default": "डिफ़ॉल्ट",
+  "mala_use_this_style": "यह शैली इस्तेमाल करें",
+  "mala_bead_style_updated": "मनके की शैली अपडेट हो गई",
+  "mala_change_image": "छवि बदलें",
+  "mala_use_image": "इस्तेमाल करें",
+  "mala_restore_default_image": "डिफ़ॉल्ट पर लौटाएँ",
+  "mala_image_updated": "छवि अपडेट हो गई",
+  "mala_images_empty": "कोई छवि उपलब्ध नहीं",
+  "mala_images_load_error": "छवियाँ लोड नहीं हो सकीं",
+  "mala_bookmarked": "बुकमार्क किया गया",
+  "mala_beads_load_error": "मनके की शैलियाँ लोड नहीं हो सकीं",
+  "mala_appearance_save_failed": "सहेजा नहीं जा सका। कृपया फिर से प्रयास करें",
+  "session_search_plans_hint": "योजनाएँ खोजें",
+  "session_search_chants_hint": "जप खोजें",
+  "session_search_malas_hint": "मालाएँ खोजें",
+  "session_search_timers_hint": "नाम या अवधि से टाइमर खोजें",
+  "search_min_query_length": "खोजने के लिए कम से कम {count} अक्षर लिखें",
+  "splash_tagline_1": "हम बौद्ध साथ मिलकर साधना करते हैं",
+  "splash_tagline_2": "हम बौद्ध प्रतिदिन साधना करते हैं",
+  "practice_next_session": "अगला सत्र",
+  "practice_more_in_session": "इस सत्र में +{count} और",
+  "@practice_more_in_session": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practice_from_your_spaces": "आपके स्पेस से",
+  "practice_discover_more": "और खोजें",
+  "practice_space_accumulations": "स्पेस संचय",
+  "practice_no_space_accumulations": "अभी अन्य स्पेस से कोई संचय नहीं है",
+  "practice_search_hint": "अभ्यास खोजें",
+  "practice_search_recent": "हाल ही में",
+  "practice_search_no_results": "\"{query}\" के लिए कोई परिणाम नहीं",
+  "@practice_search_no_results": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_popular_practices": "लोकप्रिय अभ्यास",
+  "practice_start_routine": "दिनचर्या शुरू करें",
+  "practice_start_routine_hint": "या किसी अभ्यास पर टैप करके \"मेरे अभ्यास में जोड़ें\" चुनें।",
+  "plan_day_locked": "यह दिन लॉक है",
+  "plan_day_opens_at": "{date} को खुलेगा",
+  "connect_create_a_space": "स्पेस बनाएं",
+  "space_create_title": "अभ्यास स्पेस बनाएं",
+  "space_create_logo": "लोगो",
+  "space_create_banner": "बैनर",
+  "space_create_optional": "(वैकल्पिक)",
+  "space_create_change_logo": "लोगो बदलें",
+  "space_create_change_banner": "बैनर बदलें",
+  "space_create_upload_photo": "अपनी तस्वीरों से अपलोड करें",
+  "space_create_choose_preset": "तैयार चित्रों में से चुनें",
+  "space_create_use": "उपयोग करें",
+  "space_create_title_and_about": "शीर्षक और परिचय",
+  "space_create_add_language": "भाषा जोड़ें",
+  "space_create_title_label": "{language} शीर्षक",
+  "@space_create_title_label": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_description_label": "{language} विवरण",
+  "@space_create_description_label": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_description_hint": "स्पेस के बारे में संक्षिप्त विवरण",
+  "space_create_title_required": "शीर्षक दर्ज करें",
+  "space_create_visibility": "इस स्पेस को बनाएं",
+  "space_create_private": "निजी",
+  "space_create_public": "सार्वजनिक",
+  "space_create_tradition": "परंपरा",
+  "space_create_tradition_required": "एक परंपरा चुनें",
+  "space_create_terms_agree": "मैंने {terms} पढ़ लिए हैं और उनसे सहमत हूं",
+  "@space_create_terms_agree": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_terms_link": "नियम और शर्तें",
+  "space_create_success": "आपका अभ्यास स्पेस तैयार है",
+  "space_create_failed": "स्पेस नहीं बन सका। कृपया फिर से प्रयास करें।",
+  "space_create_publish_failed": "आपका स्पेस सहेजा गया, पर प्रकाशित नहीं हो सका। कृपया फिर से प्रयास करें।",
+  "space_create_name_rejected": "स्पेस के नाम में अनुचित भाषा है। कृपया इसे बदलकर फिर से प्रयास करें।",
+  "space_edit_title": "स्पेस संपादित करें",
+  "space_edit_load_failed": "यह स्पेस लोड नहीं हो सका। कृपया फिर से प्रयास करें।",
+  "space_edit_save": "बदलाव सहेजें",
+  "space_edit_saved": "बदलाव सहेजे गए",
+  "space_edit_save_failed": "आपके बदलाव सहेजे नहीं जा सके। कृपया फिर से प्रयास करें।",
+  "space_edit_markdown_hint": "मार्कडाउन समर्थित है। पूर्वावलोकन के लिए आँख पर टैप करें।",
+  "space_edit_links": "लिंक",
+  "space_edit_links_subtitle": "वेबसाइट और सोशल",
+  "space_edit_add_link": "+ लिंक जोड़ें",
+  "space_edit_link_type": "प्रकार",
+  "space_edit_link_url": "URL",
+  "space_edit_link_invalid": "इस प्रकार के लिए मान्य लिंक दर्ज करें",
+  "space_edit_remove_link": "लिंक हटाएँ",
+  "about_social_email": "ईमेल",
+  "space_settings_title": "ग्रुप सेटिंग्स",
+  "space_settings_profile": "प्रोफ़ाइल",
+  "space_settings_edit_details": "विवरण संपादित करें",
+  "space_settings_edit_details_subtitle": "नाम, विवरण, कवर, परंपरा",
+  "space_settings_notifications": "नोटिफिकेशन",
+  "space_settings_delete": "ग्रुप हटाएँ",
+  "space_settings_delete_confirm_title": "यह ग्रुप हटाएँ?",
+  "space_settings_delete_confirm_message": "ग्रुप और उसमें मौजूद सब कुछ सभी सदस्यों के लिए हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+  "space_settings_delete_failed": "ग्रुप हटाया नहीं जा सका। कृपया फिर से प्रयास करें।",
+  "space_settings_deleted": "ग्रुप हटा दिया गया",
+  "space_accumulator_create_title": "संचय बनाएँ",
+  "space_accumulator_edit_title": "संचय संपादित करें",
+  "space_accumulator_cover": "कवर छवि",
+  "space_accumulator_change_image": "छवि बदलें",
+  "space_accumulator_cover_required": "एक कवर छवि जोड़ें",
+  "space_accumulator_description_required": "विवरण दर्ज करें",
+  "space_accumulator_target": "लक्ष्य संख्या",
+  "space_accumulator_target_hint": "जैसे 10000",
+  "space_accumulator_target_invalid": "1 या उससे अधिक की पूर्ण संख्या दर्ज करें",
+  "space_accumulator_start_date": "आरंभ तिथि",
+  "space_accumulator_end_date": "समाप्ति तिथि",
+  "space_accumulator_choose_date": "तिथि चुनें",
+  "space_accumulator_end_before_start": "समाप्ति तिथि आरंभ तिथि से पहले नहीं हो सकती",
+  "space_accumulator_preset": "जुड़ा हुआ प्रीसेट",
+  "space_accumulator_preset_none": "कोई नहीं (वैकल्पिक)",
+  "space_accumulator_preset_help": "किसी सार्वजनिक प्रीसेट (मंत्र और/या पाठ) से वैकल्पिक लिंक, जिसके साथ उपयोगकर्ता गिनती करते हैं।",
+  "space_accumulator_mantra": "मंत्र",
+  "space_accumulator_mantra_search": "मंत्र खोजें",
+  "space_accumulator_mantra_help": "वैकल्पिक। प्रीसेट के मंत्र के बजाय उपयोग होता है। साझा लाइब्रेरी और इस समूह के अपने मंत्र दिखाता है।",
+  "space_accumulator_mantra_preset_conflict": "इस समूह के अपने मंत्र जुड़े हुए प्रीसेट के साथ उपयोग नहीं किए जा सकते। लाइब्रेरी का मंत्र चुनें या प्रीसेट हटाएँ।",
+  "space_accumulator_mantra_empty": "कोई मंत्र नहीं मिला",
+  "space_accumulator_mantras_load_failed": "मंत्र लोड नहीं हो सके।",
+  "space_accumulator_bead": "माला का मनका",
+  "space_accumulator_links_subtitle": "वीडियो और अन्य लिंक",
+  "space_accumulator_link_invalid": "https:// से शुरू होने वाला वेब पता दर्ज करें",
+  "space_accumulator_created": "संचय बनाया गया",
+  "space_accumulator_save_failed": "संचय सहेजा नहीं जा सका। कृपया फिर से प्रयास करें।",
+  "space_accumulator_load_failed": "संचय लोड नहीं हो सका।",
+  "space_accumulator_delete_message": "यह सभी सदस्यों के लिए हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+  "space_practices_title": "अभ्यास",
+  "space_practices_add_accumulator": "संचय जोड़ें",
+  "space_practices_new_chant_book": "नई जप पुस्तक",
+  "space_practices_empty_title": "अभी तक कोई अभ्यास नहीं",
+  "space_practices_empty_message": "सदस्यों के साथ मिलकर अभ्यास करने के लिए एक संचय या जप पुस्तक जोड़ें।",
+  "space_practices_add": "अभ्यास जोड़ें",
+  "space_practices_drafts": "ड्राफ़्ट",
+  "space_practice_deleted": "अभ्यास हटाया गया",
+  "space_practice_delete_failed": "हटाया नहीं जा सका। कृपया फिर से प्रयास करें।",
+  "space_practices_drafts_load_failed": "ड्राफ़्ट जप पुस्तकें लोड नहीं हो सकीं।",
+  "guest_name_title": "हम आपको क्या कहें?",
+  "guest_name_subtitle": "अतिथि के रूप में जारी रखने के लिए अपना नाम दर्ज करें। जो आपने किया है उसे सहेजने के लिए कभी भी साइन इन करें।",
+  "guest_name_hint": "आपका नाम",
+  "guest_name_required": "जारी रखने के लिए अपना नाम दर्ज करें।",
+  "login_error_guest_too_many": "इस नेटवर्क से बहुत सारे अतिथि जुड़ चुके हैं। कृपया बाद में फिर से प्रयास करें।",
+  "guest_activity_added_to_account": "अतिथि के रूप में आपने जो किया, वह आपके अकाउंट में जोड़ दिया गया है।",
+  "space_entry_event_missing": "यह कार्यक्रम नहीं मिला।",
+  "event_prayer_sign_in_hint": "प्रार्थना अनुरोध जोड़ने और दूसरों के लिए प्रार्थना करने के लिए साइन इन करें।",
+  "event_live_tab_text": "पाठ",
+  "home_live_events": "लाइव कार्यक्रम",
+  "event_prayer_voice_hint": "या अपना अनुरोध बोलें",
+  "event_prayer_voice_add_more": "आवाज़ से और जोड़ें",
+  "event_prayer_voice_start": "अपना प्रार्थना अनुरोध बोलें",
+  "event_prayer_voice_listening": "सुन रहे हैं…",
+  "event_prayer_voice_cancel": "रिकॉर्डिंग हटाएँ",
+  "event_prayer_voice_done": "बोलना पूरा हुआ",
+  "event_prayer_voice_transcribing": "आपके शब्द लिखे जा रहे हैं…",
+  "event_prayer_voice_seconds_left": "{seconds} सेकंड बाकी",
+  "@event_prayer_voice_seconds_left": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_voice_nothing_heard": "कुछ सुनाई नहीं दिया। कृपया फिर से कोशिश करें।",
+  "event_prayer_voice_failed": "आपकी आवाज़ को टेक्स्ट में नहीं बदला जा सका। कृपया फिर से कोशिश करें या अपना अनुरोध टाइप करें।",
+  "event_prayer_voice_mic_off": "माइक्रोफ़ोन बंद है — इसे सेटिंग्स में चालू करें",
+  "event_prayer_too_long": "बहुत लंबा है — कृपया अपना अनुरोध छोटा करें",
+  "mala_rounds_unit": "{count, plural,\n=1 {राउंड}\nother {राउंड}\n}",
+  "@mala_rounds_unit": {
+    "description": "Unit shown beside the number picked in the add mala rounds wheel",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mala_hand_layout_tooltip": "हाथ का लेआउट बदलें",
+  "mala_settings_section": "माला सेटिंग्स",
+  "mala_speed_normal": "सामान्य",
+  "mala_show_full_mantra": "पूरा मंत्र दिखाएँ",
+  "onboarding_live_events_title": "चल रहे इवेंट:",
+  "onboarding_live_events_subtitle": "शामिल होने के लिए किसी इवेंट पर टैप करें।",
+  "onboarding_live_events_live_now": "अभी लाइव",
+  "onboarding_live_events_maybe_later": "शायद बाद में",
+  "onboarding_live_events_empty": "अभी कोई इवेंट लाइव नहीं है। आप बाद में कनेक्ट में इवेंट देख सकते हैं।",
+  "onboarding_live_events_join_failed": "इस इवेंट में शामिल नहीं हो सके। कृपया फिर से प्रयास करें।",
+  "see_more": "और देखें",
+  "connect_landing_title": "अपने बौद्ध समुदाय से जुड़ें",
+  "connect_ended": "समाप्त",
+  "connect_ended_on": "{date} को समाप्त हुआ",
+  "@connect_ended_on": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "home_community_feed": "समुदाय की ओर से",
+  "connect_event_accumulation_online": "ऑनलाइन",
+  "connect_event_accumulation_in_person": "प्रत्यक्ष",
+  "connect_event_has_ended": "यह इवेंट समाप्त हो गया है",
+  "connect_event_participants_attended": "{count} शामिल हुए",
+  "@connect_event_participants_attended": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playback_speed": "प्लेबैक गति",
+  "settings_signed_in_with_google": "Google से साइन इन किया गया",
+  "settings_signed_in_with_apple": "Apple से साइन इन किया गया",
+  "settings_signed_in_with_phone": "फ़ोन नंबर से साइन इन किया गया",
+  "settings_signed_in_as": "इस रूप में साइन इन हैं",
+  "settings_calendar_row": "कैलेंडर",
+  "group_accumulator_practice_unavailable": "यह अभ्यास अभी खोला नहीं जा सकता।",
+  "group_accumulator_view_practice": "अभ्यास देखें",
+  "group_accumulator_completed_recitations": "आपने पाठ पूरे किए",
+  "@group_accumulator_completed_recitations": {
+    "description": "Label above the big number of recitations at the end of a group chant"
+  },
+  "group_accumulator_recite_again": "फिर से पाठ करें",
+  "@group_accumulator_recite_again": {
+    "description": "Counts the recitation just finished and jumps back to the start of the chant"
+  },
+  "group_accumulator_finish_and_count": "समाप्त करें और गिनें",
+  "@group_accumulator_finish_and_count": {
+    "description": "Counts the recitation just finished and ends the chant session"
+  },
+  "group_accumulator_finish_without_counting": "बिना गिने समाप्त करें",
+  "@group_accumulator_finish_without_counting": {
+    "description": "Ends the chant session without counting the recitation just finished"
+  },
+  "group_accumulator_recitations_counted": "{count, plural,\n=1 {{count} पाठ गिना गया}\nother {{count} पाठ गिने गए}\n}",
+  "@group_accumulator_recitations_counted": {
+    "description": "Toast after Recite again; count is the recitations counted so far in this visit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_accumulator_recitation_count_badge": "×{count}",
+  "@group_accumulator_recitation_count_badge": {
+    "description": "Running recitation count on the reader's section chip",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "undo": "पूर्ववत करें",
+  "group_recitation_collection_completed_title": "{collection} पूरा हुआ",
+  "@group_recitation_collection_completed_title": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      }
+    }
+  },
+  "group_recitation_collection_dedication": "इस पुण्य से, सभी प्राणी\nदुख से मुक्त हों",
+  "verse_comments_title": "टिप्पणियाँ · {count}",
+  "@verse_comments_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verse_likes_title": "पसंद · {count}",
+  "@verse_likes_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "likes_title": "पसंद",
+  "likes_empty": "अभी तक कोई पसंद नहीं",
+  "verse_like_failed": "पसंद अपडेट नहीं हो सकी। कृपया फिर से प्रयास करें",
+  "verse_comment_failed": "टिप्पणी पोस्ट नहीं हो सकी। कृपया फिर से प्रयास करें",
+  "verse_comment_replying_to": "{name} को जवाब दे रहे हैं",
+  "@verse_comment_replying_to": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_room_closed": "यह चैट बंद कर दी गई है।",
+  "group_chat_message_too_far_back": "यह संदेश चैट में काफ़ी पीछे है",
+  "group_chat_keep_looking": "खोजते रहें",
+  "group_chat_preview_photo": "फ़ोटो",
+  "group_chat_preview_photos": "{count, plural,\n=1 {{count} फ़ोटो}\nother {{count} फ़ोटो}\n}",
+  "@group_chat_preview_photos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_preview_video": "वीडियो",
+  "group_chat_preview_videos": "{count, plural,\n=1 {{count} वीडियो}\nother {{count} वीडियो}\n}",
+  "@group_chat_preview_videos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_preview_media": "मीडिया",
+  "group_chat_media_upload_failed": "मीडिया अपलोड नहीं हो सका। फिर से प्रयास करें",
+  "group_chat_media_sending": "{total} में से {current} भेजा जा रहा है",
+  "@group_chat_media_sending": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_failed": "विफल",
+  "group_chat_media_share_title": "चैट में शेयर करें",
+  "group_chat_media_gallery": "गैलरी",
+  "group_chat_media_camera": "कैमरा",
+  "group_chat_media_photo": "फ़ोटो",
+  "group_chat_media_video": "वीडियो",
+  "group_chat_media_caption_hint": "संदेश…",
+  "group_chat_media_camera_caption_hint": "कैप्शन जोड़ें…",
+  "group_chat_media_send": "भेजें",
+  "group_chat_media_limited_access": "केवल आपके द्वारा अनुमति दी गई फ़ोटो दिख रही हैं।",
+  "group_chat_media_select_more": "और चुनें",
+  "group_chat_media_permission_title": "फ़ोटो एक्सेस की अनुमति दें",
+  "group_chat_media_permission_body": "फ़ोटो और वीडियो शेयर करने के लिए सेटिंग्स में अपनी फ़ोटो के एक्सेस की अनुमति दें।",
+  "group_chat_media_open_settings": "सेटिंग्स खोलें",
+  "group_chat_media_empty": "इस डिवाइस पर कोई फ़ोटो या वीडियो नहीं मिला।",
+  "group_chat_media_empty_limited": "अनुमति दी गई कोई भी फ़ोटो अभी यहाँ नहीं है।",
+  "group_chat_media_unreadable": "कुछ आइटम लोड नहीं हो सके और उन्हें चयन से हटा दिया गया। उन्हें फिर से चुनें या बाकी भेजें।",
+  "group_chat_media_photo_limit": "आप अधिकतम {count} फ़ोटो चुन सकते हैं।",
+  "@group_chat_media_photo_limit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_mixed_selection": "अधिकतम {count} फ़ोटो भेजें, या अकेले एक वीडियो भेजें।",
+  "@group_chat_media_mixed_selection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_video_unreadable": "यह वीडियो खोला नहीं जा सकता। कोई दूसरा वीडियो चुनें।",
+  "group_chat_media_error_photo_too_large": "कंप्रेस करने के बाद भी यह फ़ोटो भेजने के लिए बहुत बड़ी है।",
+  "group_chat_media_error_too_large": "यह फ़ाइल भेजने के लिए बहुत बड़ी है।",
+  "group_chat_media_error_too_long": "वीडियो अधिकतम {max} तक के हो सकते हैं।",
+  "@group_chat_media_error_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_error_unsupported": "इस प्रकार की फ़ाइल नहीं भेजी जा सकती।",
+  "group_chat_media_error_rate_limited": "आपने बहुत सारी फ़ोटो और वीडियो शेयर किए हैं। थोड़ी देर बाद फिर प्रयास करें।",
+  "group_chat_media_error_disabled": "इस चैट में फ़ोटो और वीडियो बंद हैं।",
+  "group_chat_media_video_busy": "एक और वीडियो अभी तैयार हो रहा है। कुछ पल बाद फिर प्रयास करें।",
+  "group_chat_media_video_too_large": "यह वीडियो {size} MB का है। वीडियो अधिकतम {max} MB तक के हो सकते हैं, इसलिए इसे जोड़ा नहीं जा सकता।",
+  "@group_chat_media_video_too_large": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_video_too_long": "यह वीडियो {duration} का है। वीडियो अधिकतम {max} तक के हो सकते हैं, इसलिए इसे जोड़ा नहीं जा सकता।",
+  "@group_chat_media_video_too_long": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_camera_too_large": "यह वीडियो {size} MB का है। वीडियो अधिकतम {max} MB तक के हो सकते हैं। कोई छोटा क्लिप रिकॉर्ड करें।",
+  "@group_chat_media_camera_too_large": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_camera_too_long": "यह वीडियो {duration} का है। वीडियो अधिकतम {max} तक के हो सकते हैं। कोई छोटा क्लिप रिकॉर्ड करें।",
+  "@group_chat_media_camera_too_long": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_position": "{total} में से {index}",
+  "@group_chat_media_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_download": "डाउनलोड करें",
+  "group_chat_media_saved": "आपकी फ़ोटो में सेव हो गया",
+  "group_chat_media_save_failed": "सेव नहीं हो सका। फिर से प्रयास करें",
+  "group_chat_media_save_denied": "सेव करने के लिए सेटिंग्स में फ़ोटो एक्सेस की अनुमति दें",
+  "group_chat_media_mute": "म्यूट करें",
+  "group_chat_media_unmute": "अनम्यूट करें",
+  "group_chat_browser_open_external": "ब्राउज़र में खोलें",
+  "group_chat_browser_copy_link": "लिंक कॉपी करें",
+  "group_chat_browser_link_copied": "लिंक कॉपी हो गया",
+  "group_chat_browser_back": "वापस",
+  "group_chat_browser_forward": "आगे",
+  "group_chat_browser_load_failed": "यह पेज लोड नहीं हो सका",
+  "group_post_in_app_content": "इन-ऐप सामग्री",
+  "group_post_add_in_app_content_title": "इन-ऐप सामग्री जोड़ें",
+  "group_post_in_app_content_empty": "अभी जोड़ने के लिए कुछ नहीं है",
+  "event_prayer_hint_intention": "इसके लिए प्रार्थना का अनुरोध करें: {topics}",
+  "@event_prayer_hint_intention": {
+    "placeholders": {
+      "topics": {
+        "type": "String"
+      }
+    }
+  },
+  "group_prayer_closed": "इस स्पेस के लिए प्रार्थना अनुरोध बंद हैं",
+  "group_prayer_delete_body": "इसे इस स्पेस में सभी के लिए हटा दिया जाएगा।",
+  "event_prayer_my_count": "+{count}",
+  "@event_prayer_my_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_edit_request": "प्रार्थना अनुरोध एडिट करें",
+  "event_prayer_delete_title": "प्रार्थना अनुरोध हटाएँ?",
+  "event_prayer_delete_body": "इसे इस इवेंट में सभी के लिए हटा दिया जाएगा।",
+  "event_prayer_delete_failed": "प्रार्थना अनुरोध हटाया नहीं जा सका",
+  "event_prayer_sort_by": "इनके लिए प्रार्थना करें",
+  "event_prayer_sort_needs_prayers": "प्रार्थना की ज़रूरत",
+  "event_prayer_sort_most_prayed": "सबसे अधिक प्रार्थना की गई",
+  "event_prayer_sort_newest": "सबसे नए",
+  "event_prayer_sort_oldest": "सबसे पुराने",
+  "event_prayer_sort_by_intention": "संकल्प के अनुसार",
+  "event_prayer_clear_intention": "संकल्प हटाएँ",
+  "event_prayer_filter_empty_title": "कोई अनुरोध मेल नहीं खाता",
+  "event_prayer_filter_empty_body": "कोई दूसरा क्रम या संकल्प आज़माएँ",
+  "event_prayer_see_translation": "अनुवाद देखें",
+  "event_prayer_see_original": "मूल पाठ देखें",
+  "event_prayer_translated_from": "{language} से अनूदित",
+  "@event_prayer_translated_from": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "event_prayer_translated": "अनूदित",
+  "event_prayer_sort_mine": "मेरी प्रार्थनाएँ",
+  "event_prayer_section_active": "सक्रिय",
+  "event_prayer_section_accomplished": "पूर्ण",
+  "event_prayer_mark_accomplished": "पूर्ण",
+  "event_prayer_mark_active": "सक्रिय के रूप में चिह्नित करें",
+  "event_prayer_mine_empty_title": "अभी तक आपकी ओर से कोई प्रार्थना अनुरोध नहीं है",
+  "event_prayer_mine_empty_body": "यहाँ पोस्ट किए गए आपके अनुरोध इस सूची में दिखेंगे",
+  "event_prayer_update_failed": "प्रार्थना अनुरोध अपडेट नहीं हो सका",
+  "event_prayer_find": "अपने लिए एक प्रार्थना खोजें",
+  "event_prayer_random": "कोई भी चुनें",
+  "event_prayer_finding": "प्रार्थना अनुरोध खोजा जा रहा है...",
+  "event_prayer_found": "इस व्यक्ति को आपकी प्रार्थना की आवश्यकता है",
+  "event_prayer_skip": "छोड़ें",
+  "event_prayer_next": "अगला प्रार्थना अनुरोध",
+  "event_prayer_be_first": "प्रार्थना करने वाले पहले व्यक्ति बनें",
+  "event_prayer_random_empty_title": "अभी खोजने के लिए कोई प्रार्थना नहीं है",
+  "event_prayer_random_empty_body": "अभी तक किसी और ने यहाँ कोई अनुरोध पोस्ट नहीं किया है",
+  "event_prayer_random_failed": "कोई प्रार्थना नहीं मिल सकी",
+  "event_prayer_people_count": "{count, plural,\n=1 {{count} व्यक्ति}\nother {{count} लोग}\n}",
+  "@event_prayer_people_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_prayers_count": "{count, plural,\n=1 {{count} प्रार्थना}\nother {{count} प्रार्थनाएँ}\n}",
+  "@event_prayer_prayers_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "me_prayer_requests": "मेरे प्रार्थना अनुरोध",
+  "me_prayer_requests_empty_title": "अभी तक कोई प्रार्थना अनुरोध नहीं",
+  "me_prayer_requests_empty_body": "स्पेस और इवेंट में पोस्ट किए गए आपके अनुरोध यहाँ दिखेंगे",
+  "me_prayer_delete_body": "इसे उस स्पेस या इवेंट में सभी के लिए हटा दिया जाएगा।",
+  "connect_failed_load_discover_groups_error": "स्पेस लोड नहीं हो सके",
+  "connect_failed_like_post_error": "पोस्ट पसंद नहीं की जा सकी",
+  "connect_failed_unlike_post_error": "पोस्ट से पसंद नहीं हटाई जा सकी",
+  "group_events_load_error": "इवेंट लोड नहीं हो सके। कृपया फिर से प्रयास करें।",
+  "group_events_empty": "अभी तक कोई इवेंट नहीं",
+  "group_events_empty_message": "अपना पहला आयोजन बनाएँ — सदस्यों को सूचित किया जाएगा।",
+  "group_event_create_button": "इवेंट बनाएँ",
+  "group_event_new_title": "नया इवेंट",
+  "group_event_step_of": "चरण {current} / {total}",
+  "@group_event_step_of": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_step_about": "परिचय",
+  "group_event_cover_image": "कवर चित्र",
+  "group_event_add_cover_photo": "कवर फ़ोटो जोड़ें",
+  "group_event_change_cover": "बदलें",
+  "group_event_name_and_description": "नाम और विवरण",
+  "group_event_name_label": "इवेंट का नाम",
+  "group_event_name_hint": "जैसे बुधवार सामूहिक अभ्यास",
+  "group_event_description_label": "विवरण (वैकल्पिक)",
+  "group_event_description_hint": "आप साथ मिलकर क्या अभ्यास करेंगे? क्या कुछ साथ लाना है?",
+  "group_event_write": "लिखें",
+  "group_event_preview": "पूर्वावलोकन",
+  "group_event_preview_empty": "पूर्वावलोकन के लिए अभी कुछ नहीं है",
+  "group_event_continue": "जारी रखें",
+  "group_event_name_required_hint": "जारी रखने के लिए इवेंट का नाम जोड़ें",
+  "group_event_languages_title": "इवेंट की भाषाएँ",
+  "group_event_languages_add": "भाषा जोड़ें",
+  "group_event_languages_hint": "आपके स्पेस की भाषाओं से पहले से चुनी गई। उपलब्ध होने पर पाठकों को इवेंट उनकी भाषा में दिखता है।",
+  "group_event_discard_title": "इवेंट छोड़ें?",
+  "group_event_discard_message": "आपने जो दर्ज किया है वह हट जाएगा",
+  "group_event_format_bold": "बोल्ड",
+  "group_event_format_italic": "इटैलिक",
+  "group_event_format_heading": "शीर्षक",
+  "group_event_format_bullet_list": "बुलेट सूची",
+  "group_event_format_numbered_list": "क्रमांकित सूची",
+  "group_event_format_link": "लिंक",
+  "group_event_link_title": "लिंक जोड़ें",
+  "group_event_link_text_hint": "टेक्स्ट",
+  "group_event_link_url_hint": "https://",
+  "group_event_link_insert": "जोड़ें",
+  "group_event_step_when_where": "कब और कहाँ",
+  "group_event_when": "कब",
+  "group_event_where": "कहाँ",
+  "group_event_one_time": "एक बार",
+  "group_event_recurring": "नियमित",
+  "group_event_date": "तारीख",
+  "group_event_start_date": "शुरू होने की तारीख",
+  "group_event_end_date": "समाप्त होने की तारीख",
+  "group_event_first_date": "पहली तारीख",
+  "group_event_choose_date": "तारीख चुनें",
+  "group_event_multi_day": "कई दिनों का इवेंट",
+  "group_event_all_day": "पूरे दिन",
+  "group_event_all_day_hint": "इवेंट पेज पर पूरे दिन के रूप में दिखाया जाएगा।",
+  "group_event_start_time": "शुरू होने का समय",
+  "group_event_end_time": "समाप्त होने का समय",
+  "group_event_add_start_time": "शुरू होने का समय जोड़ें",
+  "group_event_add_end_time": "समाप्त होने का समय जोड़ें",
+  "group_event_time_starts": "{time} पर शुरू",
+  "@group_event_time_starts": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_time_ends": "{time} पर समाप्त",
+  "@group_event_time_ends": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_timezone": "टाइमज़ोन",
+  "group_event_repeats": "दोहराव",
+  "group_event_choose_repeats": "चुनें कि यह कैसे दोहराया जाएगा",
+  "group_event_duration": "अवधि",
+  "group_event_duration_decrease": "अवधि घटाएँ",
+  "group_event_duration_increase": "अवधि बढ़ाएँ",
+  "group_event_duration_days": "{count, plural,\n=1 {{count} दिन}\nother {{count} दिन}\n}",
+  "@group_event_duration_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_repeats_weekly": "हर सप्ताह {weekday} को",
+  "@group_event_repeats_weekly": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_monthly": "हर महीने {day} तारीख को",
+  "@group_event_repeats_monthly": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_monthly_lunar": "हर महीने {day} चंद्र तिथि को",
+  "@group_event_repeats_monthly_lunar": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_yearly": "हर साल {date} को",
+  "@group_event_repeats_yearly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_yearly_lunar": "हर साल इस चंद्र तिथि को",
+  "group_event_full_moon": "पूर्णिमा",
+  "group_event_new_moon": "अमावस्या",
+  "group_event_gregorian": "ग्रेगोरियन",
+  "group_event_tibetan_lunar": "तिब्बती चंद्र",
+  "group_event_next_dates": "अगली तारीखें",
+  "group_event_repeats_hint": "विकल्प पहली तारीख पर आधारित हैं।",
+  "group_event_in_person": "प्रत्यक्ष",
+  "group_event_live": "लाइव",
+  "group_event_both": "दोनों",
+  "group_event_venue": "स्थान",
+  "group_event_add_venue": "स्थान का पता जोड़ें",
+  "group_event_venue_search_hint": "इलाका, सड़क या लैंडमार्क खोजें",
+  "group_event_venue_no_results": "कोई स्थान नहीं मिला",
+  "group_event_venue_search_error": "खोज अभी उपलब्ध नहीं है",
+  "group_event_drop_pin": "पिन लगाएँ",
+  "group_event_drop_pin_hint": "नक्शे पर जगह चुनें",
+  "group_event_pin_marker": "इवेंट का स्थान",
+  "group_event_selected_location": "चुना गया स्थान",
+  "group_event_pin_unnamed": "पिन किया गया स्थान",
+  "group_event_confirm_location": "स्थान की पुष्टि करें",
+  "group_event_name_location": "स्थान को नाम दें",
+  "group_event_venue_name": "स्थान का नाम",
+  "group_event_venue_name_hint": "जैसे वज्रसत्व धर्म केंद्र",
+  "group_event_save_venue": "स्थान सेव करें",
+  "group_event_live_link": "लाइव लिंक",
+  "group_event_live_link_hint": "youtube.com/… या मीटिंग लिंक",
+  "group_event_use_channel_link": "चैनल लिंक का उपयोग करें",
+  "group_event_live_link_youtube_help": "आपके स्पेस का YouTube लाइव। यह WeBuddhist के अंदर चलता है। बदलने के लिए कोई दूसरा लिंक पेस्ट करें।",
+  "group_event_live_link_custom_help": "कस्टम लिंक। दर्शक इसे WeBuddhist के बाहर खोलते हैं।",
+  "group_event_live_link_invalid": "यह अभी किसी लिंक जैसा नहीं लग रहा है",
+  "group_event_pick_date_hint": "जारी रखने के लिए तारीख चुनें",
+  "group_event_pick_repeats_hint": "जारी रखने के लिए दोहराव का तरीका चुनें",
+  "group_event_end_date_hint": "समाप्त होने की तारीख शुरू होने की तारीख के बाद की होनी चाहिए",
+  "group_event_end_time_hint": "समाप्ति समय शुरू होने के समय के बाद का होना चाहिए",
+  "group_event_venue_hint": "जारी रखने के लिए कोई स्थान चुनें",
+  "group_event_link_required_hint": "जारी रखने के लिए मीटिंग लिंक जोड़ें",
+  "group_event_map_attribution": "© OpenStreetMap योगदानकर्ता",
+  "group_event_step_practices": "अभ्यास और वीडियो",
+  "group_event_optional_note": "यहाँ सब कुछ वैकल्पिक है। आप ये विवरण बाद में भी जोड़ सकते हैं।",
+  "group_event_practices_section": "इवेंट के अभ्यास",
+  "group_event_add_practice": "अभ्यास जोड़ें",
+  "group_event_practice_search_hint": "अपने स्पेस के अभ्यास खोजें",
+  "group_event_practice_filter_all": "सभी",
+  "group_event_practice_filter_content": "योजनाएँ और शृंखलाएँ",
+  "group_event_practice_filter_collections": "पाठ पुस्तिकाएँ",
+  "group_event_practice_filter_accumulators": "संचय",
+  "group_event_practice_rule": "प्रति इवेंट एक योजना या शृंखला और एक जप संग्रह जोड़ा जा सकता है। आप जितने चाहें उतने संचय जोड़ सकते हैं।",
+  "group_event_practice_replaced": "{chosen} चुनने से {previous} बदल दिया गया।",
+  "@group_event_practice_replaced": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_practices_empty": "इस स्पेस में अभी कोई अभ्यास नहीं है",
+  "group_event_practices_load_error": "अभ्यास लोड नहीं हो सके। कृपया फिर से प्रयास करें।",
+  "group_event_practices_none_match": "कोई अभ्यास मेल नहीं खाता",
+  "group_event_add_practices_count": "{count, plural,\n=0 {अभ्यास जोड़ें}\n=1 {1 अभ्यास जोड़ें}\nother {{count} अभ्यास जोड़ें}\n}",
+  "@group_event_add_practices_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_counted_by": "गिनती जोड़ने वाले",
+  "group_event_count_mode_title": "गिनती कौन जोड़ेगा?",
+  "group_event_count_mode_attendees": "प्रतिभागी ऐप में जोड़ेंगे",
+  "group_event_count_mode_attendees_hint": "प्रत्येक व्यक्ति इवेंट के दौरान या बाद में अपने पाठ स्वयं जोड़ता है",
+  "group_event_count_mode_admin": "प्रत्यक्ष प्रतिभागियों के लिए एडमिन जोड़ेगा",
+  "group_event_count_mode_admin_hint": "आप समूह की कुल गिनती दर्ज करते हैं, यानी लोग × माला/राउंड",
+  "group_event_count_mode_admin_short": "एडमिन जोड़ेगा",
+  "group_event_count_mode_attendees_taken": "यह पहले से किसी दूसरे संचय के लिए चुना गया है। प्रतिभागी प्रति इवेंट केवल एक संचय में गिनती जोड़ सकते हैं।",
+  "group_event_remove_practice": "{title} हटाएँ",
+  "@group_event_remove_practice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_videos_section": "परिचय वीडियो",
+  "group_event_videos_hint": "इवेंट के 'परिचय' पेज पर दिखाए जाते हैं। इवेंट का परिचय देने या क्या उम्मीद रखें यह समझाने के लिए इनका उपयोग करें।",
+  "group_event_add_video": "वीडियो जोड़ें",
+  "group_event_video_link": "YouTube लिंक",
+  "group_event_video_link_hint": "https://youtu.be/…",
+  "group_event_paste": "पेस्ट करें",
+  "group_event_video_loading": "वीडियो का विवरण लाया जा रहा है…",
+  "group_event_video_invalid": "यह YouTube लिंक नहीं लग रहा है। कृपया YouTube से लिंक पेस्ट करें।",
+  "group_event_video_source": "YouTube",
+  "group_event_video_untitled": "YouTube वीडियो",
+  "group_event_remove_video": "वीडियो हटाएँ",
+  "group_event_skip": "छोड़ें",
+  "group_event_step_review": "समीक्षा और प्रकाशित करें",
+  "group_event_review_event": "इवेंट",
+  "group_event_review_settings": "सेटिंग्स",
+  "group_event_review_name": "नाम",
+  "group_event_review_languages": "भाषाएँ",
+  "group_event_review_when": "कब",
+  "group_event_review_where": "कहाँ",
+  "group_event_review_live_link": "लाइव लिंक",
+  "group_event_review_practices": "अभ्यास",
+  "group_event_review_videos": "परिचय वीडियो",
+  "group_event_review_event_settings": "इवेंट सेटिंग्स",
+  "group_event_review_none": "कोई नहीं",
+  "group_event_review_tap_hint": "बदलने के लिए किसी भी पंक्ति पर टैप करें।",
+  "group_event_review_notify_hint": "प्रकाशित करने पर सदस्यों को सूचित किया जाता है।",
+  "group_event_review_more": "{first} + {count} और",
+  "@group_event_review_more": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_review_recurring_from": "{rule} · {times} · {date} से",
+  "@group_event_review_recurring_from": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_review_youtube_live": "YouTube लाइव",
+  "group_event_review_online": "ऑनलाइन",
+  "group_event_chat_on": "चैट चालू",
+  "group_event_chat_off": "चैट बंद",
+  "group_event_notifications_on": "नोटिफिकेशन चालू",
+  "group_event_notifications_off": "नोटिफिकेशन बंद",
+  "group_event_all_intentions": "सभी संकल्प",
+  "group_event_intentions_count": "{count, plural,\n=1 {{count} संकल्प}\nother {{count} संकल्प}\n}",
+  "@group_event_intentions_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_publish": "प्रकाशित करें",
+  "group_event_publish_error": "इवेंट प्रकाशित नहीं हो सका। कृपया फिर से प्रयास करें",
+  "group_event_settings_title": "इवेंट सेटिंग्स",
+  "group_event_settings_chat": "इवेंट चैट",
+  "group_event_settings_chat_hint": "इससे इवेंट को अपनी अलग चैट मिलती है, जहाँ सदस्य बातचीत कर सकते हैं और प्रार्थना अनुरोध भेज सकते हैं।",
+  "group_event_settings_notifications": "नोटिफिकेशन",
+  "group_event_settings_notifications_hint": "प्रकाशित करने पर सूचना, शुरू होने से पहले रिमाइंडर, और आपके द्वारा स्वयं भेजी गई कोई भी सूचना।",
+  "group_event_settings_intentions": "प्रार्थना संकल्प",
+  "group_event_settings_intentions_hint": "हर तरह के संकल्प की अनुमति देने के लिए सभी को अनचेक रहने दें।",
+  "group_event_settings_intentions_error": "इस समय संकल्प लोड नहीं हो सके।",
+  "group_event_published_title": "प्रकाशित",
+  "group_event_published_headline": "{name} लाइव है",
+  "@group_event_published_headline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_published_message": "{group} के सदस्यों को सूचित कर दिया गया है। आप इसे इवेंट पेज से कभी भी एडिट कर सकते हैं।",
+  "@group_event_published_message": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_published_message_silent": "आप इसे इवेंट पेज से कभी भी एडिट कर सकते हैं।",
+  "group_event_view_event": "इवेंट देखें",
+  "group_event_drafts_section": "ड्राफ़्ट",
+  "group_event_draft_label": "ड्राफ़्ट",
+  "group_event_draft_untitled": "बिना शीर्षक वाला इवेंट",
+  "group_event_draft_menu_continue": "एडिट करना जारी रखें",
+  "group_event_draft_menu_delete": "ड्राफ़्ट हटाएँ",
+  "group_event_draft_menu_delete_hint": "इसे पूर्ववत नहीं किया जा सकता",
+  "group_event_draft_saved": "ड्राफ़्ट के रूप में सेव किया गया",
+  "group_event_draft_save_error": "ड्राफ़्ट सेव नहीं हो सका। कृपया फिर से प्रयास करें",
+  "group_event_draft_deleted": "ड्राफ़्ट हटा दिया गया",
+  "group_event_draft_delete_error": "ड्राफ़्ट हटाया नहीं जा सका। कृपया फिर से प्रयास करें",
+  "group_event_draft_delete_title": "ड्राफ़्ट हटाएँ?",
+  "group_event_draft_delete_message": "यह ड्राफ़्ट हमेशा के लिए हटा दिया जाएगा",
+  "group_event_edit_draft_title": "ड्राफ़्ट एडिट करें",
+  "group_event_edit_title": "इवेंट एडिट करें",
+  "group_event_save_changes": "बदलाव सेव करें",
+  "group_event_changes_saved": "बदलाव सेव हो गए",
+  "group_event_manage": "इवेंट प्रबंधित करें",
+  "group_event_manage_details": "विवरण",
+  "group_event_manage_counts": "गिनती",
+  "group_event_manage_accumulations": "संचय",
+  "group_event_manage_admin_adds_pending": "एडमिन जोड़ेगा",
+  "group_event_manage_admin_adds": "एडमिन जोड़ता है · अब तक {count}",
+  "@group_event_manage_admin_adds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_manage_attendees_add_pending": "प्रतिभागी ऐप में जोड़ेंगे",
+  "group_event_manage_attendees_add": "{people, plural,\n=1 {प्रतिभागी ऐप में जोड़ते हैं · {people} व्यक्ति से {count}}\nother {प्रतिभागी ऐप में जोड़ते हैं · {people} लोगों से {count}}\n}",
+  "@group_event_manage_attendees_add": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_manage_add_count": "गिनती जोड़ें",
+  "group_event_manage_no_accumulations": "इस इवेंट में कोई संचय नहीं है।",
+  "group_event_manage_recurring_note": "नियमित इवेंट के लिए प्रतिभागियों की सूची नहीं रखी जाती। सभी सत्रों की गिनती एक साथ जुड़ती है।",
+  "group_event_in_person_of_target": "{target} में से {count}",
+  "@group_event_in_person_of_target": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_in_total": "कुल {count}",
+  "@group_event_in_person_in_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_legend_app": "ऐप",
+  "group_event_in_person_legend_in_person": "प्रत्यक्ष",
+  "group_event_in_person_add_day": "दिन जोड़ें",
+  "group_event_in_person_day": "दिन",
+  "group_event_in_person_count": "गिनती",
+  "group_event_in_person_empty": "अभी कोई प्रत्यक्ष गिनती नहीं है।",
+  "group_event_in_person_invalid_count": "कम से कम 1 या उससे बड़ी पूर्ण संख्या दर्ज करें",
+  "group_event_in_person_added": "प्रत्यक्ष गिनती जोड़ी गई",
+  "group_event_in_person_updated": "प्रत्यक्ष गिनती अपडेट की गई",
+  "group_event_in_person_deleted": "प्रत्यक्ष गिनती हटाई गई",
+  "group_event_in_person_delete_title": "प्रत्यक्ष गिनती हटाएँ?",
+  "group_event_in_person_delete_message": "{day} की {count} गिनती संचय के कुल योग में से घटा दी जाएगी।",
+  "@group_event_in_person_delete_message": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_exists": "उस दिन की गिनती पहले से दर्ज है। इसके बजाय उसे एडिट करें।",
+  "group_event_in_person_no_accumulation": "प्रत्यक्ष गिनती दर्ज करने के लिए इस इवेंट से कोई समूह संचय जोड़ें।",
+  "group_event_in_person_save_error": "गिनती सेव नहीं हो सकी।",
+  "group_event_in_person_load_more": "और लोड करें",
+  "mala_failed_load_catalogue_error": "सूची लोड नहीं हो सकी",
+  "chant_collection_reload_error": "क्रम बदलने के लिए पाठ पुस्तिका फिर से लोड नहीं हो सकी",
+  "chant_collection_reorder_error": "जप का क्रम बदला नहीं जा सका",
+  "timer_duration_label": "अवधि",
+  "timer_ambient_sound_label": "परिवेश ध्वनि",
+  "timer_begin_session": "सत्र शुरू करें",
+  "timer_save_changes": "बदलाव सेव करें",
+  "timer_new_title": "नया टाइमर",
+  "timer_title_hint": "शीर्षक...",
+  "timer_edit_title": "टाइमर एडिट करें",
+  "timer_your_timers": "आपके टाइमर",
+  "timer_ambient_sounds_title": "परिवेश ध्वनियाँ",
+  "timer_ambient_sound_none": "डिफ़ॉल्ट (बिना ध्वनि)",
+  "timer_ambient_sounds_load_error": "परिवेश ध्वनियाँ लोड नहीं हो सकीं",
+  "timer_volume_label": "आवाज़",
+  "timer_duration_title": "अवधि",
+  "timer_edit": "टाइमर एडिट करें",
+  "timer_delete": "टाइमर हटाएँ",
+  "timer_delete_title": "टाइमर हटाएँ?",
+  "timer_delete_message": "यह टाइमर आपके टाइमरों से हटा दिया जाएगा।",
+  "timer_duration_must_be_greater_than_error": "अवधि 0 से अधिक होनी चाहिए",
+  "timer_duplicate_setup": "इस अवधि, ध्वनि और शीर्षक वाला एक टाइमर पहले से मौजूद है।",
+  "timer_create_custom": "कस्टम टाइमर बनाएँ",
+  "timer_starting": "शुरू हो रहा है...",
+  "timer_duration_hours": "घंटे",
+  "timer_duration_hr": "घं.",
+  "timer_duration_sec": "सेकंड",
+  "timer_resume": "जारी रखें",
+  "timer_paused_caption": "रुका हुआ · जारी रखने के लिए टैप करें",
+  "timer_discard_title": "यह सत्र छोड़ें?",
+  "timer_discard_message": "आपका {elapsed} का अभ्यास सेव नहीं होगा",
+  "@timer_discard_message": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_save_session": "सत्र सेव करें",
+  "timer_session_saved": "सत्र सेव हो गया",
+  "timer_session_complete": "सत्र पूरा हुआ",
+  "timer_saved_to_practice": "{elapsed} · आपके अभ्यास में सेव किया गया",
+  "@timer_saved_to_practice": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_settings_title": "कैलेंडर सेटिंग्स",
+  "calendar_menu_calendars": "कैलेंडर",
+  "calendar_menu_birthday": "जन्मदिन",
+  "calendar_choose_calendars": "कैलेंडर चुनें",
+  "calendar_default_label": "{name} (डिफ़ॉल्ट)",
+  "@calendar_default_label": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_from_your_groups": "आपके समूहों से",
+  "calendar_intro_calendars": "{count, plural,\n=1 {{names} कैलेंडर}\nother {{names} कैलेंडर}\n}",
+  "@calendar_intro_calendars": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendar_list_and": "{first} और {last}",
+  "@calendar_list_and": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_change": "बदलें",
+  "calendar_more_options": "अधिक विकल्प",
+  "calendar_todays_astrology": "आज का ज्योतिष",
+  "calendar_astrology": "ज्योतिष",
+  "calendar_day_repeated": "तिथि {day} (दोहराई गई)",
+  "@calendar_day_repeated": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_day_number": "तिथि {day}",
+  "@calendar_day_number": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_tibetan_year": "तिब्बती वर्ष {year}",
+  "@calendar_tibetan_year": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_show_more_count": "{count} और दिखाएँ",
+  "@calendar_show_more_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendar_observance_medicine_buddha": "भैषज्यगुरु बुद्ध दिवस",
+  "calendar_observance_guru_rinpoche": "गुरु रिनपोछे दिवस",
+  "calendar_observance_dakini": "डाकिनी दिवस",
+  "calendar_observance_losar": "लोसर · तिब्बती नववर्ष",
+  "calendar_astrology_yours": "आपका ज्योतिष",
+  "calendar_astrology_general": "सामान्य ज्योतिष",
+  "calendar_astrology_month": "माह: {designation}",
+  "@calendar_astrology_month": {
+    "placeholders": {
+      "designation": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_birth_sign": "जन्म राशि",
+  "calendar_tibetan_age": "तिब्बती आयु",
+  "calendar_birth_mewa": "जन्म मेवा",
+  "calendar_la_rests_at": "ला का स्थान",
+  "calendar_gu_mig_title": "गु-मिग वर्ष",
+  "calendar_gu_mig_body": " — परंपरागत रूप से अतिरिक्त सावधानी और रक्षा-अभ्यास के साथ बिताया जाने वाला वर्ष।",
+  "calendar_five_energies": "आपकी पाँच ऊर्जाएँ",
+  "calendar_energy": "ऊर्जा",
+  "calendar_this_year": "इस वर्ष",
+  "calendar_energy_life_force": "प्राण-शक्ति (सोग)",
+  "calendar_energy_body": "शरीर (लू)",
+  "calendar_energy_power": "सामर्थ्य (वांगथांग)",
+  "calendar_energy_wind_horse": "वायु-अश्व (लुंगता)",
+  "calendar_energy_soul": "आत्म-ऊर्जा (ला)",
+  "calendar_rating_very_good": "बहुत शुभ",
+  "calendar_rating_good": "शुभ",
+  "calendar_rating_neutral": "सामान्य",
+  "calendar_rating_bad": "अशुभ",
+  "calendar_rating_very_bad": "बहुत अशुभ",
+  "calendar_days_of_week": "सप्ताह के आपके दिन",
+  "calendar_soul_day": "आत्म-ऊर्जा दिवस",
+  "calendar_life_force_day": "प्राण-शक्ति दिवस",
+  "calendar_obstacle_day": "बाधा दिवस",
+  "calendar_add_birthday_prompt": "अपनी जन्म राशि, पाँच ऊर्जाएँ और सप्ताह के दिन देखने के लिए अपना जन्मदिन जोड़ें।",
+  "calendar_add_birthday": "जन्मदिन जोड़ें",
+  "calendar_daily_guidance": "दैनिक मार्गदर्शन",
+  "calendar_lunar_mansion": "नक्षत्र",
+  "calendar_solar_term": "सौर पर्व",
+  "calendar_auspicious_times": "शुभ मुहूर्त",
+  "calendar_torma_offering": "तोरमा अर्पण",
+  "calendar_empty_vase": "रिक्त कलश",
+  "calendar_avoid": "वर्जित",
+  "calendar_guidance_naga_day": "नाग दिवस",
+  "calendar_guidance_flag_day": "प्रार्थना ध्वज",
+  "calendar_guidance_fire_ritual": "अग्नि अनुष्ठान",
+  "calendar_guidance_hair_cutting": "केश काटना",
+  "calendar_guidance_inauspicious_day": "अशुभ दिन",
+  "calendar_status_very_auspicious": "अति शुभ",
+  "calendar_status_auspicious": "शुभ",
+  "calendar_status_neutral": "सामान्य",
+  "calendar_status_avoid": "वर्जित",
+  "calendar_status_caution": "सावधानी रखें",
+  "calendar_status_not_recommended": "उचित नहीं",
+  "calendar_guidance_tag": "{type}: {status}",
+  "@calendar_guidance_tag": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_astrology_unavailable": "इस दिन के लिए ज्योतिष अभी उपलब्ध नहीं है।",
+  "calendar_birthday_title": "जन्मदिन",
+  "calendar_birthday_privacy": "केवल आप अपना जन्मदिन देख सकते हैं। इसका उपयोग आपके ज्योतिष के लिए किया जाता है।",
+  "calendar_remove_birthday": "जन्मदिन हटाएँ",
+  "calendar_birthday_removed": "जन्मदिन हटा दिया गया",
+  "calendar_offline_toast": "आप ऑफ़लाइन हैं। सेव की गई तारीख़ें दिखाई जा रही हैं।",
+  "calendar_load_failed_toast": "कैलेंडर लोड नहीं हो सका।",
+  "calendar_try_again": "फिर से प्रयास करें",
+  "learn_tab_for_you": "आपके लिए",
+  "@learn_tab_for_you": {
+    "description": "Learn feed tab: ranked reels from all spaces"
+  },
+  "learn_tab_following": "फ़ॉलो किए गए",
+  "@learn_tab_following": {
+    "description": "Learn feed tab: reels from spaces the user joined"
+  },
+  "learn_like": "पसंद करें",
+  "@learn_like": {
+    "description": "Learn reel rail: like button label for screen readers"
+  },
+  "learn_comments": "टिप्पणियाँ",
+  "@learn_comments": {
+    "description": "Learn reel rail and comments sheet title"
+  },
+  "learn_save": "सेव करें",
+  "@learn_save": {
+    "description": "Learn reel rail: save button label"
+  },
+  "learn_saved": "सेव किया गया",
+  "@learn_saved": {
+    "description": "Learn reel rail: save button label once saved"
+  },
+  "learn_share": "शेयर करें",
+  "@learn_share": {
+    "description": "Learn reel rail: share button label"
+  },
+  "learn_more_options": "अधिक विकल्प",
+  "@learn_more_options": {
+    "description": "Learn reel rail: the ••• button, for screen readers"
+  },
+  "learn_caption_more": "और",
+  "@learn_caption_more": {
+    "description": "Learn reel caption: expands a clipped caption, after an ellipsis"
+  },
+  "learn_join": "शामिल हों",
+  "@learn_join": {
+    "description": "Learn reel: join the space that posted the reel"
+  },
+  "learn_open_space": "{space} खोलें",
+  "@learn_open_space": {
+    "description": "Learn reel: screen-reader label for the space avatar and name",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
+  "learn_following_empty_title": "अभ्यास समूहों में शामिल हों",
+  "@learn_following_empty_title": {
+    "description": "Learn Following tab: empty state title"
+  },
+  "learn_following_empty_body": "जिन स्पेस में आप शामिल होते हैं उनकी पोस्ट यहाँ दिखती हैं, सबसे नई पहले।",
+  "@learn_following_empty_body": {
+    "description": "Learn Following tab: empty state text"
+  },
+  "learn_discover_spaces": "समूह खोजें",
+  "@learn_discover_spaces": {
+    "description": "Learn Following tab: button to the space list"
+  },
+  "learn_following_guest_title": "स्पेस फ़ॉलो करने के लिए साइन इन करें",
+  "@learn_following_guest_title": {
+    "description": "Learn Following tab for guests: title"
+  },
+  "learn_following_guest_body": "आप जिन स्पेस में शामिल होते हैं, उनके रील्स यहाँ दिखेंगे।",
+  "@learn_following_guest_body": {
+    "description": "Learn Following tab for guests: text"
+  },
+  "learn_sign_in": "साइन इन",
+  "@learn_sign_in": {
+    "description": "Learn Following tab for guests: button"
+  },
+  "learn_feed_empty_title": "अभी देखने के लिए कुछ नहीं है",
+  "@learn_feed_empty_title": {
+    "description": "Learn For you tab: no reels at all"
+  },
+  "learn_feed_empty_body": "अभ्यास स्पेस से छोटी शिक्षाएँ यहाँ दिखेंगी।",
+  "@learn_feed_empty_body": {
+    "description": "Learn For you tab: no reels at all, text"
+  },
+  "learn_feed_error": "शिक्षाएँ लोड नहीं हो सकीं",
+  "@learn_feed_error": {
+    "description": "Learn feed: the first page failed"
+  },
+  "learn_retry": "फिर से प्रयास करें",
+  "@learn_retry": {
+    "description": "Learn feed: retry button"
+  },
+  "learn_comments_empty": "अभी कोई टिप्पणी नहीं है। बातचीत शुरू करें।",
+  "@learn_comments_empty": {
+    "description": "Learn comments sheet: no comments"
+  },
+  "learn_comments_error": "टिप्पणियाँ लोड नहीं हो सकीं",
+  "@learn_comments_error": {
+    "description": "Learn comments sheet: load failed"
+  },
+  "learn_comment_delete": "टिप्पणी हटाएँ",
+  "@learn_comment_delete": {
+    "description": "Learn comments sheet: delete your own comment"
+  },
+  "learn_not_interested": "दिलचस्पी नहीं है",
+  "@learn_not_interested": {
+    "description": "Learn more sheet: hide this reel and show fewer like it"
+  },
+  "learn_not_interested_done": "अब आपको ऐसी पोस्ट कम दिखेंगी",
+  "@learn_not_interested_done": {
+    "description": "Learn: snackbar after Not interested"
+  },
+  "learn_undo": "वापस लें",
+  "@learn_undo": {
+    "description": "Learn: undo button in a snackbar"
+  },
+  "learn_report": "रिपोर्ट करें",
+  "@learn_report": {
+    "description": "Learn more sheet: report the reel"
+  },
+  "learn_report_sent": "धन्यवाद। स्पेस के मॉडरेटर इसकी समीक्षा करेंगे।",
+  "@learn_report_sent": {
+    "description": "Learn: snackbar after a report is sent"
+  },
+  "learn_auto_advance": "अपने-आप आगे बढ़ें",
+  "@learn_auto_advance": {
+    "description": "Learn more sheet: setting title"
+  },
+  "learn_auto_advance_body": "एक पोस्ट खत्म होने पर अगली पोस्ट पर जाएँ",
+  "@learn_auto_advance_body": {
+    "description": "Learn more sheet: setting subtitle"
+  },
+  "learn_action_failed": "कुछ गड़बड़ हो गई। कृपया फिर से प्रयास करें।",
+  "@learn_action_failed": {
+    "description": "Learn: an action (like, save, join, comment) failed"
+  },
+  "learn_image_label": "{total} में से छवि {index}",
+  "@learn_image_label": {
+    "description": "Learn carousel: screen-reader label for an image with no alt text",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learn_play": "चलाएँ",
+  "@learn_play": {
+    "description": "Learn video: screen-reader label of the play button"
+  },
+  "learn_scrub_hint": "आगे-पीछे करने के लिए ड्रैग करें · 2x के लिए दायाँ किनारा दबाए रखें",
+  "@learn_scrub_hint": {
+    "description": "Learn video, paused: how to seek and speed up"
+  },
+  "learn_speed_2x": "2x",
+  "@learn_speed_2x": {
+    "description": "Learn video: badge while the right edge is held for double speed"
+  },
+  "plan_audio_seek_label": "प्लेबैक स्थिति",
+  "plan_audio_seek_value": "{duration} में से {position}"
+}

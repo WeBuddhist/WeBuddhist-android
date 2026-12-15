@@ -1,0 +1,2667 @@
+{
+  "@@locale": "zh",
+  "appTitle": "WeBuddhist",
+  "sign_in": "登錄",
+  "logout": "登出",
+  "onboarding_welcome": "歡迎來到",
+  "onboarding_tagline": "學習、修持、連結。每日。",
+  "onboarding_find_peace": "立即開始",
+  "onboarding_continue": "下一步",
+  "onboarding_first_question": "選擇您的語言",
+  "onboarding_language_subtitle": "這會設定應用程式的語言",
+  "onboarding_all_set": "一切就緒",
+  "onboarding_all_set_description": "以下是為您準備的內容：",
+  "onboarding_all_set_practice_title": "修持",
+  "onboarding_all_set_practice_body": "修持計畫、持誦、念珠與禪修",
+  "onboarding_all_set_connect_title": "連結",
+  "onboarding_all_set_connect_body": "社群、活動、動態與聊天",
+  "home_today": "今天",
+  "home_overall_stats": "整體統計",
+  "home_plans_count": "{count} 計劃",
+  "@home_plans_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_recitation_count": "{count} 持誦",
+  "@home_recitation_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_practices_sessions": "{count, plural,\nother {{count} 次}\n}",
+  "@home_practices_sessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_shortcut_plans": "計劃",
+  "home_chants": "持誦",
+  "home_mala": "念珠",
+  "session_mala": "念珠",
+  "bookmark_mala": "念珠",
+  "bookmark_timers": "計時器",
+  "bookmark_texts": "經文",
+  "mala_add_to_practice": "加入我的修持",
+  "mala_add_mala_round": "新增念珠遍數",
+  "mala_add_rounds_title": "新增念珠遍數：",
+  "mala_add_rounds_message": "新增您在此應用程式之外完成的念珠遍數",
+  "mala_add_to_bookmark": "書籤",
+  "mala_sound": "聲音",
+  "mala_vibration": "震動",
+  "mala_reset_count": "重設計數",
+  "mala_reset_title": "重設此念珠？",
+  "mala_reset_count_confirm": "目前的計數將歸零，但您累積的次數仍會保留在終身總數中",
+  "mala_reset_confirm": "重設",
+  "mala_action_coming_soon": "即將推出",
+  "mala_rounds_count": "{count, plural,\n=0 {0 遍}\n=1 {1 遍}\nother {{count} 遍}\n}",
+  "@mala_rounds_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mala_counter_semantics": "計數 {bead}/{total}，{rounds}",
+  "@mala_counter_semantics": {
+    "placeholders": {
+      "bead": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "mala_group_accumulations": "加入持誦計數",
+  "mala_groups_section": "社群",
+  "mala_group_untitled": "未命名社群",
+  "mala_all_time_accumulation": "我的累計總數",
+  "mala_personal_practice": "個人修持",
+  "mala_events_section": "活動",
+  "mala_my_total": "我的總數：{count}",
+  "@mala_my_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mala_group_total": "群組總數：{count}",
+  "@mala_group_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "home_timer": "計時",
+  "preset_timers": "預設計時",
+  "meditation_timer": "禪修計時",
+  "timer_min": "分鐘",
+  "timer_finish": "完成",
+  "timer_discard_session": "放棄此次修持",
+  "home_hello_prefix": "你好，",
+  "home_share_prompt": "喜歡 {appName} 嗎？",
+  "@home_share_prompt": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "home_share_support": "您的支持能幫助我們的社群成長。",
+  "no_feature_content": "尚無精選內容",
+  "nav_home": "首頁",
+  "nav_explore": "探索",
+  "nav_learn": "學習",
+  "nav_practice": "修持計畫",
+  "nav_settings": "設定",
+  "nav_connect": "社群",
+  "nav_me": "個人",
+  "tab_practices": "修持計畫",
+  "text_search": "搜尋",
+  "text_commentary": "注釋",
+  "resources": "資源",
+  "no_translation": "尚無相關翻譯",
+  "show_more": "顯示更多",
+  "show_less": "顯示較少",
+  "more": "更多",
+  "less": "較少",
+  "no_content": "尚無相關內容",
+  "commentary_not_available_for_language": "暫無 {language} 註釋",
+  "@commentary_not_available_for_language": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "loading": "加載中...",
+  "save": "儲存",
+  "done": "完成",
+  "my_plans": "我的計畫",
+  "browse_plans": "瀏覽修持計畫",
+  "plan_info": "修持計畫內容",
+  "start_reading": "立即修持",
+  "tibetan": "藏文",
+  "sanskrit": "梵文",
+  "english": "英文",
+  "chinese": "繁體中文",
+  "classicalChinese": "佛經文體",
+  "pali": "巴利文",
+  "language": "語言",
+  "plan_unenroll": "退出計畫",
+  "unenroll_confirmation": "確定要退出嗎",
+  "unenroll_message": "您的進度將被永久刪除，且無法復原",
+  "practice_plan": "建立每日修持。探索適合您的內容",
+  "search_plans": "搜尋計畫...",
+  "search_for_plans": "搜尋計畫",
+  "no_plans_found": "找不到相關計畫",
+  "no_days_available": "找不到相關天數",
+  "recitations_search": "搜索",
+  "recitations_search_for": "尋找持誦內容",
+  "recitations_no_found": "尚無相關持誦內容",
+  "recitations_no_content": "沒有可用的持誦",
+  "chant_book_new_title": "新持誦集",
+  "my_recitation_collection_next": "下一步",
+  "my_recitation_collection_create": "建立",
+  "my_recitation_collection_change_title": "變更標題",
+  "my_recitation_collection_change": "變更",
+  "my_recitation_collection_add_chants": "新增持誦",
+  "my_recitation_collection_search_chants": "搜尋持誦",
+  "chant_book_add_to": "加入持誦集",
+  "chant_book_edit": "編輯持誦集",
+  "chant_book_delete": "刪除持誦集",
+  "chant_book_delete_title": "要刪除持誦集嗎？",
+  "chant_book_delete_message": "此持誦集將被永久刪除",
+  "chant_book_fallback_title": "持誦集",
+  "chant_book_your_books": "你的持誦集",
+  "chant_book_name_hint": "持誦集名稱",
+  "chant_book_added_to": "已加入{book}",
+  "chant_book_view": "查看",
+  "chant_book_only_you": "僅限你",
+  "chant_book_private_note": "你的持誦集為私人",
+  "chant_book_status_draft": "草稿",
+  "chant_book_status_draft_note": "僅管理員可見",
+  "chant_book_status_members": "僅限成員",
+  "chant_book_status_members_note": "{spaceName} 的成員",
+  "chant_book_status_members_note_no_space": "此社群的成員",
+  "chant_book_status_everyone": "所有人",
+  "chant_book_status_everyone_note": "WeBuddhist 上的任何人都能找到",
+  "chant_book_add_chants_count": "{count, plural,\n=0 {加入持誦}\nother {加入 {count} 段持誦}\n}",
+  "chant_book_add_to_label": "加入到",
+  "chant_book_just_me": "只有我",
+  "chant_book_suggested_name": "{chant}持誦集",
+  "chant_book_remove_chant_short": "移除持誦",
+  "chant_book_removed_chant": "已移除 {chant}",
+  "chant_book_empty_title": "{name} 將變為空的",
+  "chant_book_empty_message": "刪除此持誦集，或保留以便日後加入持誦。刪除後無法復原。",
+  "chant_book_keep_it": "保留",
+  "chant_book_save_failed": "無法儲存，請檢查網路連線。",
+  "chant_book_no_chants_yet": "尚無持誦",
+  "chant_book_change": "更改",
+  "chant_book_who_can_see": "誰可以看到",
+  "chant_book_visible_members_toast": "{spaceName} 的成員現在可以看到",
+  "chant_book_visible_members_toast_no_space": "成員現在可以看到",
+  "chant_book_visible_everyone_toast": "WeBuddhist 上的任何人現在都能找到",
+  "chant_book_visible_draft_toast": "現在僅管理員可見",
+  "chant_book_delete_named_title": "要刪除 {name} 嗎？",
+  "chant_book_delete_space_message": "其中的持誦與音訊仍保留在資料庫中。此操作無法復原。",
+  "chant_book_audio": "音訊",
+  "chant_book_add_audio": "加入音訊",
+  "chant_book_update_audio": "更新音訊",
+  "chant_book_default_voice": "預設聲音",
+  "chant_book_choose_default": "選擇預設",
+  "chant_book_default_badge": "預設",
+  "chant_book_now_default": "{name} 現在是預設",
+  "chant_book_audio_limit": "每段持誦最多可提供 {count} 個錄音",
+  "chant_book_no_recordings": "此社群尚無錄音",
+  "chant_book_upload_audio": "上傳音訊",
+  "chant_book_uploading": "正在上傳… {percent}%",
+  "chant_book_upload_failed": "無法上傳 · 點一下重試",
+  "chant_book_upload_too_large": "請選擇小於 {max} MB 的檔案",
+  "chant_book_upload_wrong_type": "請選擇 MP3、M4A、WAV、AAC 或 OGG 檔案",
+  "chant_book_audio_added_to_space": "已加入 {spaceName} 的音訊",
+  "chant_book_recording_name_hint": "錄音名稱",
+  "chant_book_remove_file": "移除檔案",
+  "chant_book_yours": "你的持誦集",
+  "chant_book_start": "開始",
+  "chant_book_read_along": "跟讀",
+  "chant_book_remove_chant": "從持誦集移除",
+  "chant_book_remove_chant_title": "移除持誦？",
+  "chant_book_remove_chant_message": "「{chant}」將從此持誦集移除",
+  "chant_book_remove": "移除",
+  "chant_book_change_cover": "更換封面",
+  "chant_book_cover_image": "封面圖片",
+  "chant_book_rename": "重新命名持誦集",
+  "chant_book_reorder_chant": "拖曳以重新排序",
+  "chant_book_chant_options": "持誦選項",
+  "chant_book_share_message": "我在 WeBuddhist 上的持誦集「{name}」：",
+  "my_recitation_collection_unavailable": "已無法使用",
+  "my_recitation_collection_chant_count": "{count, plural,\n=0 {0 段持誦}\n=1 {1 段持誦}\nother {{count} 段持誦}\n}",
+  "@my_recitation_collection_chant_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "my_recitation_collection_chant_count_owner": "{count, plural,\n=0 {0 段持誦 • 我}\n=1 {1 段持誦 • 我}\nother {{count} 段持誦 • 我}\n}",
+  "@my_recitation_collection_chant_count_owner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chant_book_bookmarks_empty_title": "尚無加入書籤的持誦集",
+  "chant_book_bookmarks_empty_subtitle": "將持誦集加入書籤，即可收藏於此",
+  "notification_allow_title": "允許通知",
+  "notification_allow_subtitle_disabled": "需要權限。請點此前往「設定」授權",
+  "notification_snack_permission_denied": "通知已被封鎖。請在「設定」中開啟",
+  "notification_snack_disable_alarms_in_settings": "在「設定」中關閉鬧鐘與提醒",
+  "notification_allow_subtitle_on": "來自 WeBuddhist 的提醒與更新",
+  "notification_allow_subtitle_off": "已關閉。開啟後即可收到提醒與更新。",
+  "notification_section_practice": "修持",
+  "notification_section_connect": "社群",
+  "notification_row_plans": "修持計畫",
+  "notification_row_chants": "持誦",
+  "notification_row_mala": "念珠與總計數",
+  "notification_row_timer": "計時器",
+  "notification_row_group_posts": "社群貼文",
+  "notification_row_group_chats": "社群聊天室",
+  "notification_row_my_prayer_requests": "我的迴向與祈願",
+  "notification_row_others_prayer_requests": "他人的迴向與祈願",
+  "profile_default_bio": "歡迎來到 WeBuddhist",
+  "profile_guest_title": "訪客",
+  "profile_guest_subtitle": "您正以訪客身分瀏覽",
+  "profile_guest_benefits_header": "登入以解鎖：",
+  "profile_guest_benefit_save_progress": "儲存您的進度",
+  "profile_guest_benefit_personalized": "個人化內容",
+  "profile_guest_benefit_notifications": "自訂通知",
+  "auth_drawer_title": "請登入帳號後再繼續",
+  "auth_drawer_subtitle": "隨時隨地，在任何裝置上繼續您的修持",
+  "routine_delete_block_message": "這將刪除該時段及其中所有內容",
+  "something_went_wrong": "出了點問題。請再試一次",
+  "onboarding_tradition_title": "您如何依循佛陀的教法？",
+  "onboarding_tradition_subtitle": "為您的內容選擇一個或多個傳承。您隨時可以在「設定」中變更。",
+  "onboarding_tradition_show_all_title": "顯示所有內容",
+  "home_no_series_found": "未找到系列",
+  "plan_go_to_practice": "前往修持計畫",
+  "plan_starts_soon_title": "計畫即將開始",
+  "plan_joining_late_title": "在開始日期後加入",
+  "got_it": "明白了",
+  "plan_no_tasks_error": "無法載入任務",
+  "plan_day_tasks_load_error": "無法載入當日任務",
+  "plans_empty_title": "更多內容即將推出",
+  "plans_empty_subtitle": "我們將持續添增修持課程，歡迎隨時回來瀏覽。",
+  "find_plans_load_error": "無法載入計畫，\n請檢查你的網路連線後再試。",
+  "explore_coming_soon_subtitle": "探索修持、教法與社群活動的精選空間。",
+  "learn_coming_soon_subtitle": "專為您日常生活設計的個人學習計畫",
+  "creator_featured_plan": "精選計畫",
+  "home_no_tags_found": "找不到該標籤",
+  "home_celebrated_by": "慶祝者：",
+  "reader_font_size_tooltip": "字體大小",
+  "reader_versions_load_error": "無法載入版本",
+  "reader_languages_load_error": "無法載入語言",
+  "reader_no_versions_in_language": "{language} 尚無可用的版本。",
+  "@reader_no_versions_in_language": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reader_no_languages": "此文本尚無可用的語言。",
+  "reader_license": "授權",
+  "text_search_hint": "輸入以搜尋",
+  "text_search_press_button": "按下搜尋按鈕以搜尋",
+  "text_search_error": "無法執行搜尋，請再試一次",
+  "create_image_share_error": "無法分享，請再試一次",
+  "my_plans_sign_in_prompt": "登入以查看您的計畫",
+  "plan_starts_soon_message": "此計畫將於 {date} 開始。您可以先瀏覽內容。",
+  "@plan_starts_soon_message": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_joining_late_message": "此計畫已於 {date} 開始。您可以完成過去幾天的任務。",
+  "@plan_joining_late_message": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "select_language": "語言設定",
+  "logout_confirmation": "您確定要登出嗎？",
+  "cancel": "取消",
+  "copy": "複製",
+  "copied": "已複製",
+  "share": "分享",
+  "bookmark": "書籤",
+  "collection_audio_versions": "音訊版本",
+  "author": "作者",
+  "plans_created": "建立的修持計畫",
+  "ai_confirm": "確認",
+  "search_no_results": "找不到「{query}」的結果",
+  "search_all": "全部",
+  "common_ok": "確定",
+  "comingSoonHeadline": "即將推出",
+  "routine_title": "日常修持",
+  "routine_block_default_title": "{title} +另外 {count} 項",
+  "bookmarks": "書籤",
+  "routine_empty_title": "日常修持",
+  "routine_edit": "編輯",
+  "routine_empty_description": "探索更多課程與修持計畫，加入學習選單或新增至您的修持安排",
+  "routine_build": "建立日常修持",
+  "routine_add_session": "添加課程",
+  "routine_edit_title": "編輯日常修持",
+  "routine_delete_block": "刪除時段",
+  "routine_add_plan": "添加計畫",
+  "routine_add_recitation": "添加持誦",
+  "routine_add_plan_to_routine": "新增至日常修持",
+  "routine_load_error": "無法載入。請檢查您的網路連線，然後再試一次。",
+  "routine_time_conflict": "此時間已在您的日常修持中，請選擇其他時間。",
+  "routine_already_exists": "您已有日常修持安排，請關閉此畫面後重新開啟。",
+  "routine_empty_block_title_singular": "空白時段",
+  "routine_empty_block_title_plural": "空白時段 ({count})",
+  "@routine_empty_block_title_plural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_empty_block_message_singular": "此時段尚未新增內容。請新增或將其從您的修持安排中移除",
+  "routine_empty_block_message_plural": "有 {count} 個時段尚未新增內容。請新增，或從您的修持安排中移除",
+  "@routine_empty_block_message_plural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_empty_block_add_items": "新增清單",
+  "routine_empty_block_delete_singular": "刪除時段",
+  "routine_empty_block_delete_plural": "刪除空白時段",
+  "routine_notification_title": "讓修持成為習慣",
+  "routine_notification_description": "請開啟通知權限，以便我們提醒您進行修持。",
+  "routine_notification_enable": "啟用通知",
+  "routine_notification_skip": "跳過",
+  "routine_time_adjusted": "已調整為 {time}（最少 {gap} 分鐘的間隔）",
+  "@routine_time_adjusted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "gap": {
+        "type": "int"
+      }
+    }
+  },
+  "routine_add_block_label": "時段",
+  "continueWithGoogle": "使用 Google 繼續",
+  "continueWithApple": "使用 Apple 繼續",
+  "continueWithPhone": "使用電話繼續",
+  "login_last_used": "上次使用",
+  "phone_login_title": "輸入您的電話號碼",
+  "phone_login_subtitle": "我們會以簡訊傳送驗證碼給您，以確認您的身分。",
+  "phone_login_number_hint": "電話號碼",
+  "phone_login_country_search": "搜尋國家或地區",
+  "phone_login_send_code": "傳送驗證碼",
+  "phone_login_code_title": "輸入驗證碼",
+  "phone_login_code_subtitle": "我們已將 6 位數驗證碼傳送至 {phoneNumber}。",
+  "phone_login_code_hint": "6 位數驗證碼",
+  "phone_login_verify": "驗證",
+  "phone_login_resend": "重新傳送驗證碼",
+  "phone_login_resend_in": "{seconds} 秒後可重新傳送驗證碼",
+  "phone_login_change_number": "更改號碼",
+  "login_error_invalid_phone": "請輸入有效的電話號碼。",
+  "login_error_invalid_code": "驗證碼不正確，請檢查後再試一次。",
+  "login_error_code_expired": "驗證碼已過期，請重新取得驗證碼。",
+  "login_error_too_many_requests": "嘗試次數過多，請稍後再試。",
+  "login_error_network": "請檢查您的網路連線後再試一次。",
+  "login_error_email_not_verified": "此帳號的電子郵件地址尚未驗證。請先向您的服務提供者完成驗證，然後再試一次。",
+  "login_error_generic": "無法登入，請再試一次。",
+  "exploreAsGuest": "以訪客身份探索",
+  "signIn": "登入",
+  "profileError": "加載個人資料時出錯",
+  "profileTitle": "個人資料",
+  "notLoggedIn": "尚未登入",
+  "retry": "重試",
+  "back": "返回",
+  "delete": "刪除",
+  "close": "關閉",
+  "tryAgain": "再試一次",
+  "pleaseTryAgain": "請再試一次",
+  "error": "錯誤",
+  "anonymous": "匿名",
+  "noContentAvailable": "沒有可用內容",
+  "unableToLoad": "無法載入，請再試一次",
+  "reader_not_translated": "未翻譯",
+  "error_offline_title": "沒有網路連線",
+  "error_server_title": "目前無法載入",
+  "reader_error_server_message": "目前無法載入此經文，請稍後再試。",
+  "chants_error_server_message": "目前無法載入持誦，請稍後再試。",
+  "error_offline_message": "沒有網路連線。請檢查您的網路連線後再試一次。",
+  "error_server_message": "我們這邊出了點問題，請稍後再試。",
+  "error_no_permission": "您沒有執行此操作的權限。",
+  "error_too_many_requests": "嘗試次數過多，請稍候片刻再試。",
+  "somethingWrong": "出了點問題，請檢查您的連接並重試",
+  "source": "來源",
+  "noTasks": "沒有可用任務",
+  "taskNotFound": "找不到任務",
+  "updateTaskError": "無法更新任務狀態",
+  "enrollError": "無法完成註冊。請檢查您的網路連線，然後再試一次。",
+  "unenrollSuccess": "您已退出 {planTitle}",
+  "unenrollError": "無法取消註冊。請檢查您的網路連線，然後再試一次",
+  "unenrollGenericError": "發生錯誤。請檢查您的網路連線，然後再試一次",
+  "notFound": "此內容已無法使用。請編輯您的修持安排以進行更新",
+  "noTimeSlot": "沒有可用的時間段，請先移除一個區塊",
+  "maxBlocks": "已達最多 {max} 個可選時間區段上限。",
+  "duplicateItem": "此項目已在本時間區塊",
+  "removeItem": "移除項目",
+  "removeConfirmation": "要從此時段中移除「{itemName}」嗎？",
+  "shareError": "無法分享。請再試一次",
+  "captureError": "QR code 掃描失敗，請再試一次",
+  "qrShareError": "無法分享QRcode，請稍後再試",
+  "errorDetail": "錯誤：{error}",
+  "@errorDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@unenrollSuccess": {
+    "placeholders": {
+      "planTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@maxBlocks": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@removeConfirmation": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "missedDaysCount": "{count, plural,\n=0 {未錯過天數}\n=1 {錯過1天}\nother {錯過{count}天}\n}",
+  "@missedDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plan_status_on_track": "進度正常！",
+  "start_now": "立即開始",
+  "plan_enroll": "加入",
+  "root_text": "根本文",
+  "version": "所有版本",
+  "reader_languages_title": "語言",
+  "reader_sections_title": "章節",
+  "reader_original_label": "原文",
+  "reader_translation_label": "譯文",
+  "version_not_available": "無可用版本",
+  "series_stats": "{planCount} 個章節 · {totalDays} 天",
+  "force_update_title": "需要更新",
+  "force_update_message": "新版本已上線，請更新後再繼續使用。",
+  "force_update_button": "立即更新",
+  "settings_section_personalisation": "個人化",
+  "settings_section_more": "更多",
+  "settings_section_account": "帳號",
+  "settings_edit_profile": "編輯個人檔案",
+  "settings_theme": "主題",
+  "settings_notification_row": "通知",
+  "settings_feedback_row": "意見回饋",
+  "edit_profile_title": "編輯個人檔案",
+  "edit_profile_save": "儲存",
+  "edit_profile_display_name": "顯示名稱",
+  "edit_profile_bio": "自我介紹",
+  "edit_profile_bio_hint": "向大家介紹一下自己",
+  "edit_profile_delete_account": "刪除帳號",
+  "edit_profile_photo_not_uploaded": "相片尚未上傳",
+  "edit_profile_photo_too_large": "圖片過大，請選擇 1 MB 以下的相片後再試一次",
+  "edit_profile_photo_upload_failed": "無法上傳您的相片，請再試一次",
+  "edit_profile_choose_from_library": "從相簿選擇",
+  "edit_profile_take_photo": "拍照",
+  "edit_profile_offline": "您目前離線中，請連接網路後再試一次",
+  "edit_profile_save_failed": "無法儲存您的變更，請再試一次",
+  "edit_profile_traditions": "傳承",
+  "edit_profile_choose_traditions": "選擇您的傳承",
+  "edit_profile_tradition_remove_failed": "無法移除傳承，請再試一次",
+  "edit_profile_tradition_save_failed": "無法儲存傳承，請再試一次",
+  "username_label": "使用者名稱",
+  "username_taken": "這個名稱已被使用",
+  "username_available_label": "可使用：",
+  "username_check_error": "無法檢查使用者名稱，請再試一次",
+  "username_invalid_format": "使用者名稱格式無效",
+  "username_min_length": "使用者名稱至少需 3 個字元",
+  "username_max_length": "使用者名稱不可超過 30 個字元",
+  "username_no_spaces": "使用者名稱不可包含空格",
+  "username_invalid_chars": "僅允許字母、數字、_ . -",
+  "username_must_start_alphanumeric": "使用者名稱須以字母或數字開頭",
+  "username_must_end_alphanumeric": "使用者名稱須以字母或數字結尾",
+  "person_name_min_length": "至少需要 1 個字元",
+  "person_name_max_length": "不得超過 50 個字元",
+  "person_name_invalid_chars": "僅允許字母、空格、連字號和撇號",
+  "onboarding_profile_title": "我們該怎麼稱呼您？",
+  "onboarding_profile_subtitle": "社群中的其他人會這樣看到您",
+  "onboarding_profile_note": "您隨時可以在「設定」中變更。",
+  "onboarding_profile_display_name_required": "請輸入顯示名稱",
+  "about_title": "關於",
+  "about_connect_with_us": "聯繫我們",
+  "about_description": "我們協助佛教徒透過每日的學習、修持與交流，能多一些善舉，少一些惡行，並更深入了解自己的心。",
+  "about_social_website": "官網",
+  "me_guest_headline": "體驗完整功能",
+  "me_guest_subtitle": "建立免費帳號以儲存您的進度",
+  "me_my_stats": "我的統計",
+  "me_day_streak": "連續 {count} 天",
+  "@me_day_streak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "me_best_streak": "最長連續：{count} 天",
+  "@me_best_streak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accumulations": "持誦計數",
+  "accumulations_search": "查詢計數結果",
+  "accumulations_search_for": "尋找計數內容",
+  "accumulations_no_found": "尚無持誦計數紀錄",
+  "me_accumulation": "累積總數",
+  "me_minutes": "分鐘",
+  "me_hours": "小時",
+  "me_total_meditation_time": "禪修總時間",
+  "me_days_plan_practiced_suffix": "天計畫已完成",
+  "me_streak_share_quote": "我在 WeBuddhist 的連續紀錄！",
+  "me_streak_days_count": "{count} 天",
+  "@me_streak_days_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "share_this_streak": "分享我的連續紀錄",
+  "me_streak_share_error": "無法分享連續紀錄，請重試",
+  "delete_account_title": "刪除帳號",
+  "delete_account_description": "若您刪除帳號，您在 WeBuddhist 中的所有資料、紀錄與個人化設定將被永久刪除。請注意，此操作無法復原。如欲繼續，請點按下方按鈕。",
+  "delete_account_button": "刪除帳號",
+  "delete_account_confirm_message": "您確定要刪除您的 WeBuddhist 帳號嗎？",
+  "legal_title": "法律資訊",
+  "legal_terms_of_service": "使用條款",
+  "legal_privacy_policy": "隱私政策",
+  "follow": "追蹤",
+  "calendar_title": "日曆",
+  "calendar_upcoming_events": "近期活動",
+  "calendar_day_short": "日",
+  "calendar_day_label": "日",
+  "calendar_lunar_month": "藏曆{ordinal}月",
+  "@calendar_lunar_month": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_choose_calendar": "選擇日曆",
+  "calendar_tradition_vajrayana": "金剛乘",
+  "calendar_tradition_theravada": "上座部",
+  "calendar_tradition_mahayana": "大乘",
+  "calendar_type_phugpa": "藏曆（浦派）",
+  "calendar_type_tsurphu": "藏曆（楚布派）",
+  "calendar_type_nyingmapa": "寧瑪派",
+  "calendar_type_sinhalese": "僧伽羅曆",
+  "calendar_type_thai": "泰曆",
+  "calendar_type_burmese": "緬甸曆",
+  "calendar_type_mahanikaya": "大宗派",
+  "calendar_type_myanmar": "緬甸曆",
+  "calendar_observance_uposatha_eve": "布薩前日",
+  "calendar_type_lao": "寮國曆",
+  "calendar_type_chinese": "農曆",
+  "calendar_type_vietnamese": "越南曆",
+  "calendar_type_korean": "韓國曆",
+  "calendar_type_japanese": "日本曆",
+  "calendar_today": "今天",
+  "calendar_no_events": "沒有活動",
+  "calendar_source_lunar": "陰曆",
+  "calendar_add_event": "新增活動",
+  "calendar_event_name": "活動名稱",
+  "calendar_event_name_hint": "在日曆中新增活動",
+  "calendar_repeat": "重複",
+  "calendar_does_not_repeat": "不重複",
+  "calendar_repeat_weekly": "每週",
+  "calendar_repeat_monthly": "每月",
+  "calendar_repeat_yearly": "每年",
+  "calendar_repeat_monthly_lunar": "每月（陰曆{day}日）",
+  "@calendar_repeat_monthly_lunar": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_repeat_yearly_lunar": "每年（陰曆日期）",
+  "calendar_delete_event": "刪除活動",
+  "calendar_delete_event_title": "刪除活動？",
+  "calendar_delete_event_body": "「{title}」將從你的日曆中移除。此操作無法復原。",
+  "@calendar_delete_event_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_delete_repeating_title": "刪除重複活動？",
+  "calendar_delete_repeating_body": "「{title}」（{repeat}）的所有日期都將從你的日曆中移除。此操作無法復原。",
+  "@calendar_delete_repeating_body": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "repeat": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_event_deleted": "已刪除活動",
+  "moon_phase_new_moon": "新月",
+  "moon_phase_first_quarter": "上弦月",
+  "moon_phase_full_moon": "满月",
+  "join": "加入",
+  "group_member": "位成員",
+  "group_members": "位成員",
+  "group_tab_members": "成員",
+  "group_tab_followers": "追蹤者",
+  "group_members_heading": "成員 ({count})",
+  "group_followers_heading": "追蹤者({count})",
+  "@group_members_heading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@group_followers_heading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_invite": "邀請",
+  "group_request_to_join": "申請加入",
+  "group_request": "申請加入",
+  "group_request_sent": "已送出申請",
+  "group_join_request_title": "申請加入",
+  "group_join_request_message_label": "訊息（選填）",
+  "group_join_request_message_hint": "您如何修持，或是誰邀請您的？",
+  "group_join_request_send": "送出申請",
+  "group_join_request_sent_snackbar": "已送出申請。管理員將進行審核",
+  "group_join_request_error": "無法送出申請，請再試一次",
+  "group_join_requests_title": "加入申請",
+  "group_join_requests_admit": "接受",
+  "group_join_requests_deny": "拒絕",
+  "group_join_requests_empty": "沒有待審核的申請",
+  "group_join_requests_load_error": "無法載入加入申請，請再試一次",
+  "group_join_requests_admit_error": "無法接受此申請，請再試一次",
+  "group_join_requests_deny_error": "無法拒絕此申請，請再試一次",
+  "group_reports_title": "檢舉",
+  "group_reports_section_posts": "貼文",
+  "group_reports_section_comments": "留言",
+  "group_reports_section_messages": "訊息",
+  "group_reports_count": "{count, plural,\nother {{count} 則檢舉}\n}",
+  "@group_reports_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_reports_view_post": "查看貼文",
+  "group_reports_view_message": "查看訊息",
+  "group_reports_delete_post": "刪除貼文",
+  "group_reports_delete_comment": "刪除留言",
+  "group_reports_delete_message": "刪除訊息",
+  "group_reports_empty": "沒有待審核的檢舉",
+  "group_reports_load_error": "無法載入檢舉，請再試一次。",
+  "group_reports_delete_confirm_title": "你確定嗎？",
+  "group_reports_delete_message_confirm": "這則訊息將被永久刪除。",
+  "group_reports_message_removed": "訊息已移除",
+  "group_reports_delete_message_error": "無法刪除訊息，請再試一次。",
+  "group_members_only_title": "僅限成員",
+  "group_members_only_message": "加入此社群即可查看內容",
+  "group_join_request_waiting_title": "等待管理員審核",
+  "group_join_request_waiting_message": "申請審核完成後，我們會通知您",
+  "group_members_load_error": "無法載入成員，請再試一次",
+  "group_followers_load_error": "無法載入追蹤者，請再試一次。",
+  "group_members_empty": "尚無成員",
+  "group_member_admin": "管理員",
+  "group_remove_member": "移除 {name}",
+  "group_remove_member_title": "移除 {name}",
+  "group_remove_member_message": "對方將被移出此社群，並在 {duration} 內無法重新加入。",
+  "group_remove_member_blocked_for": "封鎖期間：",
+  "group_remove_member_duration_day": "1 天",
+  "group_remove_member_duration_days": "{count} 天",
+  "group_remove_member_duration_year": "1 年",
+  "group_remove_member_reason_label": "原因（選填）",
+  "group_remove_member_reason_hint": "其他...",
+  "group_remove_member_action": "移除",
+  "group_remove_member_success": "已將 {name} 移出社群",
+  "group_remove_member_error": "無法移除此成員，請再試一次",
+  "group_join_banned_until": "您已被移出此社群，在 {date} 之前無法重新加入",
+  "group_join_banned": "您已被移出此社群，在禁令解除前無法重新加入",
+  "group_removed_title": "您已被移出此社群",
+  "group_removed_message": "{group} 的管理員已將您移出此社群。您將無法查看其中的貼文、活動和修持，也無法在 {duration} 內要求重新加入。",
+  "group_removed_message_no_date": "{group} 的管理員已將您移出此社群。您將無法查看其中的貼文、活動和修持，也無法要求重新加入",
+  "group_removed_rejoin_label": "您可以在以下日期申請加入此社群",
+  "group_removed_rejoin_value": "{date} · {remaining}",
+  "group_removed_day_left": "剩 1 天",
+  "group_removed_days_left": "剩 {count} 天",
+  "group_removed_last_day": "剩不到一天",
+  "group_followers_empty": "尚無追蹤者",
+  "group_follower": "位追蹤者",
+  "group_followers": "位追蹤者",
+  "group_links_title": "連結",
+  "group_about_description": "社群介紹",
+  "group_about_empty": "尚無相關資訊",
+  "group_and_more_links": "及另外 {count} 個連結",
+  "group_practice_with_us": "與我們一起修行",
+  "series_practicing_with_group": "與 {groupName} 一起修行",
+  "group_change_practice_title": "更換修持社群",
+  "group_change_practice_message": "您目前已在另一個社群修持此計畫。您想更換修持社群嗎？",
+  "group_join_to_contribute": "加入以參與計數",
+  "group_accumulator_join_error": "無法加入計數統計，請再試一次",
+  "group_accumulator_participants": "{count} 位參與者",
+  "group_accumulator_leaderboard": "排行榜",
+  "group_accumulator_everyone": "所有人",
+  "group_accumulator_me": "我",
+  "group_accumulator_my_contributions": "我的貢獻",
+  "group_accumulator_recited": "已持誦",
+  "group_accumulator_total": "總數",
+  "group_accumulator_contributions_empty": "加入共修計數以追蹤您的貢獻",
+  "group_accumulator_leaderboard_empty": "尚無持誦紀錄",
+  "group_accumulator_recite_now": "立即持誦",
+  "group_accumulator_chant_again": "再次持誦",
+  "group_accumulator_finish_session": "結束此次持誦",
+  "group_accumulator_offline_recitation": "線下持誦",
+  "group_accumulator_add_offline_chants_title": "新增離線持誦次數：",
+  "group_accumulator_add_offline_chants_message": "新增您在此應用程式之外完成的持誦次數",
+  "group_accumulator_session_complete": "課誦完成！",
+  "group_accumulator_session_recitations": "您這次完成了 {count} 遍",
+  "group_accumulator_session_share_message": "我在 WeBuddhist 上 {group} 社群的共修計數「{accumulation}」中完成了 {count} 遍持誦，快來加入我吧！",
+  "group_accumulator_session_share_message_no_group": "我在 WeBuddhist 上的共修計數活動「{accumulation}」中完成了 {count} 遍的持誦，快來加入我吧！",
+  "group_accumulator_session_share_error": "無法分享課誦，請重試",
+  "share_this_verse": "分享這段偈頌",
+  "shared_from": "分享自",
+  "verse_share_error": "無法分享引文，請再試一次",
+  "share_app_message": "我一直在用這個應用程式培養每日佛法修持的習慣，覺得您也會喜歡。",
+  "share_streak_message": "我一直在養成每日修持的好習慣，想和您分享。有朋友一起堅持會更容易。來 WeBuddhist 和我一起吧。",
+  "share_chant_message": "我想和您分享這段持誦。您可以在 WeBuddhist 上修持它，還能找到完整的持誦與經典文庫。",
+  "share_quote_message": "我喜歡 WeBuddhist 上的這段引文，想和您分享。在 WeBuddhist 應用程式上閱讀更多富有洞見的引文。",
+  "share_poem_message": "我喜欢WeBuddhist上的这首诗，想和你分享。",
+  "share_poem_title": "「{title}」",
+  "share_mala_message": "我一直在 WeBuddhist 上使用這串電子念珠，想和您分享。這是隨時隨地修持的便利方式。",
+  "share_passage_message": "我喜歡這段經文，想和您分享。您可以在 WeBuddhist 上閱讀完整的上下文。",
+  "share_timer_message": "我想和您分享 WeBuddhist 上的這個禪修計時器。它讓建立禪修習慣變得更輕鬆。",
+  "share_plan_message": "我正在跟隨這個佛法修持計畫，想和您分享。您可以在 WeBuddhist 上免費和我一起修持。",
+  "share_plan_subject": "在WeBuddhist上和我一起吧",
+  "share_group_invite_message": "來這個社群和我一起吧。讓我們在 WeBuddhist 上一起修持！",
+  "connect_subtitle": "尋找你的社群，一起修持",
+  "connect_looking_for": "正在尋找",
+  "connect_sort_spaces": "排序社群",
+  "connect_sort_popular": "熱門",
+  "connect_sort_newly_added": "最新加入",
+  "connect_sort_most_active": "最活躍",
+  "connect_find_your_space": "尋找你的社群",
+  "connect_your_spaces": "你的社群",
+  "connect_no_spaces_match": "找不到符合「{query}」的社群",
+  "@connect_no_spaces_match": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "discover_groups": "探索社群",
+  "my_groups": "我的社群",
+  "see_all": "查看全部",
+  "search_groups": "搜尋社群",
+  "search_for_groups": "搜尋社群",
+  "no_groups_found": "找不到符合的社群",
+  "connect_groups_empty_title": "尚無社群",
+  "connect_groups_load_error": "無法載入社群，\n請檢查網路連線後重試",
+  "weekday_monday": "週一",
+  "weekday_tuesday": "週二",
+  "weekday_wednesday": "週三",
+  "weekday_thursday": "週四",
+  "weekday_friday": "週五",
+  "weekday_saturday": "週六",
+  "weekday_sunday": "週日",
+  "reader_search_failed": "搜尋失敗。\n請重試",
+  "reader_swipe_up_for_more": "向上滑動查看更多",
+  "reader_videos": "影片",
+  "mala_no_mantras": "暫無咒語",
+  "mala_count_load_error": "無法載入您的計數",
+  "bookmarks_empty_all_title": "尚無書籤",
+  "bookmarks_empty_all_subtitle": "加入書籤，即可將任何內容儲存於此。",
+  "bookmarks_empty_plans_title": "尚無加入書籤的修持計畫",
+  "bookmarks_empty_plans_subtitle": "將修持計畫加入書籤，即可收藏於此",
+  "bookmarks_empty_malas_title": "尚無加入書籤的念珠",
+  "bookmarks_empty_malas_subtitle": "將念珠加入書籤，即可收藏於此",
+  "bookmarks_empty_timers_title": "尚無加入書籤的計時器",
+  "bookmarks_empty_timers_subtitle": "將計時器加入書籤，即可收藏於此",
+  "bookmarks_empty_texts_title": "尚無加入書籤的文本",
+  "bookmarks_empty_texts_subtitle": "將文本加入書籤，即可收藏於此",
+  "bookmark_removed": "已移除書籤",
+  "bookmark_remove_failed": "無法移除書籤",
+  "bookmark_saved": "書籤已儲存",
+  "bookmark_save_failed": "無法儲存書籤",
+  "bookmarks_yesterday": "昨天",
+  "webview_timeout_error": "頁面載入時間過長。請檢查您的網路連線",
+  "webview_load_failed": "無法載入頁面",
+  "privacy_policy_load_error": "無法載入隱私政策頁面",
+  "terms_of_service_load_error": "無法載入服務條款頁面",
+  "series_enroll_error": "無法加入系列",
+  "series_share_message": "和我一起在 WeBuddhist 上修習 {title}。\n\n{url}",
+  "player_back_10": "後退 10 秒",
+  "player_pause": "暫停",
+  "player_play": "播放",
+  "player_forward_10": "快進 10 秒",
+  "session_plans_load_error": "無法載入計畫。\n請稍後再試",
+  "session_chants_load_error": "無法載入課誦",
+  "session_no_chants": "未找到課誦",
+  "session_malas_load_error": "無法載入念珠",
+  "session_no_malas": "未找到念珠",
+  "session_timers_load_error": "無法載入計時器",
+  "session_no_timers": "未找到計時器",
+  "days_count": "{count, plural,\nother {{count} 天}\n}",
+  "timer_minute_session": "{minutes} 分鐘練習",
+  "plan_day_of": "第 {day} 天，共 {total} 天",
+  "pagination_position": "{current} / {total}",
+  "plan_shorts_title": "社群短片",
+  "author_details_load_error": "無法載入作者資料\n請重試",
+  "link_cannot_open": "無法開啟此連結",
+  "link_invalid": "無效的網址",
+  "author_no_plans": "尚未建立修持計畫",
+  "author_plans_load_error": "無法載入修持計畫",
+  "drag_to_resize": "拖動以調整大小",
+  "day_completion_share_message": "我剛在 WeBuddhist 上完成了今天的修持。加入我，一起培養每日修持的好習慣。",
+  "group_accumulator_share_message": "我正在參加 WeBuddhist 上 {group} 社群的共修計數「{accumulation}」，快來加入我吧！",
+  "group_accumulator_share_message_no_group": "我正在參加 WeBuddhist 上的共修計數「{accumulation}」，快來加入我吧！",
+  "connect_tab_feed": "動態",
+  "connect_tab_events": "活動",
+  "connect_tab_practices": "修持計畫",
+  "connect_tab_groups": "社群",
+  "connect_segment_my": "您的社群",
+  "connect_segment_discover": "探索",
+  "connect_empty_discover_events": "沒有可探索的活動",
+  "connect_empty_discover_feed": "沒有可探索的內容",
+  "connect_empty_discover_groups": "沒有可探索的共修空間",
+  "connect_all_groups": "所有共修空間",
+  "connect_my_empty_feed_title": "您的共修空間最近很安靜",
+  "connect_my_empty_events_title": "沒有即將舉行的活動",
+  "connect_my_empty_groups_title": "尚未加入社群",
+  "connect_my_empty_feed_subtitle": "您的社群還沒有分享新內容",
+  "connect_my_empty_events_subtitle": "您的社群還沒有安排任何活動",
+  "connect_my_empty_groups_subtitle": "你還沒有加入任何社群。探索可以一起修持的社群。",
+  "connect_my_empty_feed_browse": "看看其他共修空間在分享什麼",
+  "connect_my_empty_events_browse": "瀏覽開放活動",
+  "connect_comment_replying_to": "回覆 @{handle}",
+  "@connect_comment_replying_to": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_comment_hint": "請問您對這則貼文有什麼想法？",
+  "connect_comment_reply_hint": "撰寫回覆…",
+  "connect_comment_reply": "回覆",
+  "connect_comment_delete_title": "刪除留言？",
+  "connect_comment_delete_message": "這則留言將被永久刪除",
+  "connect_comment_delete_failed": "無法刪除留言",
+  "connect_post_comments_count": "{count, plural,\nother {{count} 則留言}\n}",
+  "@connect_post_comments_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connect_post_comments_empty": "還沒有留言。開始討論吧",
+  "connect_post_unavailable": "此貼文已無法查看",
+  "connect_post_media_viewer_hint": "雙指縮放或點兩下放大 · 滑動查看下一張",
+  "connect_online": "線上",
+  "home_group_events": "精選活動",
+  "home_poems": "詩偈",
+  "poems_load_error": "無法載入詩歌。\n請檢查您的連線並再試一次",
+  "poems_empty": "尚無詩歌，請稍後再來。",
+  "connect_events_filter_all": "全部",
+  "connect_events_filter_in_person": "現場",
+  "connect_events_filter_empty_online": "尚無線上活動",
+  "connect_events_filter_empty_in_person": "尚無現場活動",
+  "connect_events_filter_hybrid": "混合型",
+  "connect_events_filter_empty_hybrid": "沒有混合型的活動",
+  "connect_event_fallback_title": "活動",
+  "connect_group_fallback_title": "共修空間",
+  "connect_event_participants_attending": "{count} 位參與者",
+  "@connect_event_participants_attending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connect_event_participants_empty": "尚無人參加",
+  "connect_event_tab_videos": "影片",
+  "connect_event_tab_about": "活動介紹",
+  "connect_event_links_title": "更多活動介紹",
+  "connect_event_date_tba": "日期尚待公告",
+  "connect_event_about_empty": "尚無活動資訊",
+  "timer_notification_in_progress": "禪修進行中",
+  "timer_notification_paused": "已暫停 · 剩餘 {time}",
+  "@timer_notification_paused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_notification_complete": "你的課程已完成",
+  "chats_title": "聊天室",
+  "chats_empty_title": "尚無聊天室",
+  "chats_empty_body": "加入共修空間，即可開始聊天",
+  "group_chat_inappropriate": "此訊息包含不允許的用語，因此無法傳送",
+  "group_chat_not_a_member": "只有成員可以開啟此聊天室",
+  "group_chat_open": "聊天",
+  "group_chat_message_hint": "訊息",
+  "group_chat_today": "今天",
+  "group_chat_yesterday": "昨天",
+  "group_chat_empty_title": "尚無訊息",
+  "group_chat_empty_body": "和您的社群開始聊天吧",
+  "group_chat_load_failed": "無法載入訊息",
+  "group_chat_message_not_found": "此訊息已不在聊天中",
+  "group_chat_retry": "重試",
+  "group_chat_unknown_sender": "成員",
+  "group_chat_reactions_all": "全部",
+  "group_chat_reacted": "已回應",
+  "group_chat_reply": "回覆",
+  "group_chat_copy": "複製",
+  "group_chat_copied": "訊息已複製",
+  "group_chat_report": "檢舉",
+  "group_chat_report_title": "您為什麼要檢舉此內容？",
+  "group_chat_report_privacy": "您的姓名將保密",
+  "group_chat_report_reason_harassment": "騷擾或霸凌",
+  "group_chat_report_reason_hate": "仇恨或有害言論",
+  "group_chat_report_reason_sexual": "色情或露骨內容",
+  "group_chat_report_reason_spam": "垃圾訊息或詐騙",
+  "group_chat_report_reason_off_topic": "離題或干擾",
+  "group_chat_report_reason_other": "其他",
+  "group_chat_report_note_title": "新增備註",
+  "group_chat_report_note_hint": "其他...",
+  "group_chat_report_submit": "送出檢舉",
+  "group_chat_report_thanks": "感謝您的回饋",
+  "group_chat_report_offline": "您目前離線。請稍後再試",
+  "group_chat_report_failed": "無法送出檢舉",
+  "group_chat_report_retry": "重試",
+  "group_chat_delete": "刪除",
+  "group_chat_delete_title": "要刪除訊息嗎？",
+  "group_chat_delete_title_many": "要刪除 {count} 則訊息嗎？",
+  "group_chat_delete_confirm_body": "{count, plural,\n=1 {此訊息將從聊天室中對所有人移除}\nother {這些訊息將從聊天室中對所有人移除}\n}",
+  "@group_chat_delete_confirm_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_delete_failed": "{count, plural,\n=1 {無法刪除訊息}\nother {無法刪除 {count} 則訊息}\n}",
+  "@group_chat_delete_failed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_selection_limit": "最多可選取 {count} 則訊息",
+  "group_chat_mute_notifications": "將聊天室通知設為靜音",
+  "group_chat_unmute_notifications": "取消聊天室通知靜音",
+  "group_chat_notifications_muted": "已將聊天室通知設為靜音",
+  "group_chat_notifications_unmuted": "聊天室通知已開啟",
+  "group_chat_message_deleted_by_sender": "此訊息已被刪除",
+  "group_chat_reaction_failed": "無法儲存您的回應",
+  "group_chat_reactions_count": "{count, plural,\n=1 {1 個回應}\nother {{count} 個回應}\n}",
+  "@group_chat_reactions_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_you": "您",
+  "group_chat_tap_to_remove": "點一下即可移除",
+  "group_chat_reply_parent_gone": "該訊息已無法使用，因此已移除引用。請重新傳送以發布您的訊息",
+  "group_tab_posts": "貼文",
+  "group_tab_events": "活動",
+  "group_posts_empty_title": "尚無貼文",
+  "group_posts_empty_message": "分享您社群的第一則動態",
+  "group_posts_load_error": "無法載入貼文，請再試一次",
+  "group_post_button": "發布",
+  "group_post_new_title": "新貼文",
+  "group_post_posting_to": "發布至：",
+  "group_post_caption_hint": "有什麼新消息？",
+  "group_post_photos": "相片",
+  "group_post_link": "連結",
+  "group_post_discard_title": "要捨棄貼文嗎？",
+  "group_post_discard_message": "您撰寫的內容將會遺失",
+  "group_post_keep_editing": "繼續編輯",
+  "group_post_discard": "捨棄",
+  "group_post_add_link_title": "新增連結",
+  "group_post_add_link_hint": "貼上連結，我們會顯示預覽",
+  "group_post_link_field_hint": "連結",
+  "group_post_attach": "附加",
+  "group_post_attach_as_link": "以連結形式附加",
+  "group_post_preview_failed_title": "無法載入預覽",
+  "group_post_preview_failed_message": "您仍可以連結形式附加",
+  "group_post_invalid_link": "請輸入有效的連結，例如：https://example.com",
+  "group_post_photo_limit": "最多可新增 {count} 張相片",
+  "group_post_upload_error": "無法上傳相片，請再試一次",
+  "group_post_publish_error": "無法發布您的貼文，請再試一次",
+  "group_post_published": "您的貼文已發布。",
+  "group_post_delete_title": "要刪除貼文嗎？",
+  "group_post_delete_message": "此貼文將被永久刪除",
+  "group_post_delete_failed": "無法刪除貼文，請再試一次",
+  "edit": "編輯",
+  "group_post_edit_title": "編輯貼文",
+  "group_post_update_error": "無法儲存您的變更，請再試一次",
+  "group_post_updated": "您的變更已儲存",
+  "event_prayer_requests": "迴向與祈願",
+  "event_prayer_empty_title": "尚無迴向祈願名單",
+  "event_prayer_empty_body": "您的迴向祈願與您社群的迴向祈願會出現在這裡",
+  "event_prayer_add": "加入迴向名單",
+  "event_prayer_hint": "今天我們可以為您祈願什麼呢？",
+  "event_prayer_load_failed": "無法載入迴向祈願",
+  "event_prayer_closed": "本活動的迴向名單已關閉",
+  "event_prayer_pray": "迴向祈願",
+  "connect_event_participation_prompt": "您會怎麼參加?",
+  "connect_event_practice_in_person": "現場修持",
+  "connect_event_practice_online": "線上修持",
+  "connect_event_view_in_person": "現場檢視",
+  "connect_event_view_online": "線上檢視",
+  "connect_event_join_to_practice": "參加活動即可修持",
+  "connect_event_leave": "退出活動",
+  "connect_event_leave_confirm_title": "要退出此活動嗎？",
+  "connect_event_leave_confirm_message": "您將不再參加{title}。您仍可查看此活動，並隨時再次參加。",
+  "@connect_event_leave_confirm_message": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_event_organizer": "主辦單位",
+  "connect_event_when": "時間",
+  "connect_event_where": "地點",
+  "connect_event_tab_accumulations": "計數統計",
+  "connect_event_add_recitations": "填入您的持誦次數",
+  "connect_event_add_recitations_message": "新增您在線上直播，或在此應用程式之外已完成的持誦次數",
+  "connect_event_every_day": "每天",
+  "connect_event_every_weekday": "每個{weekday}",
+  "@connect_event_every_weekday": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "connect_event_every_month": "每個月",
+  "connect_event_every_date": "輸入{date}",
+  "@connect_event_every_date": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_accumulator_join_before_practice": "先加入本共修計數活動，再將它加入您的修持計畫",
+  "bookmarks_empty_group_accumulations_title": "尚無加入書籤的共修計數",
+  "bookmarks_empty_group_accumulations_subtitle": "將共修計數加入書籤，即可收藏於此",
+  "event_live_badge": "直播中",
+  "event_live_video_mode": "影片",
+  "event_live_audio_mode": "音訊",
+  "event_live_go_live": "直播中",
+  "event_replays": "回放",
+  "event_replay_session": "第 {day} 天 · 第 {session} 場",
+  "event_replay_recording": "錄影",
+  "event_replay_back_to_live": "返回直播",
+  "event_replays_empty": "尚無錄影",
+  "event_puja_starts_in": "法會開始於",
+  "event_puja_not_started": "法會尚未開始",
+  "event_prayer_request_count": "{count, plural,\n=1 {1 個迴向祈願}\nother {{count} 個迴向祈願}\none {1 個迴向祈願}\n}",
+  "@event_prayer_request_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_request_button": "申請迴向祈願",
+  "feedback_add_image": "新增圖片",
+  "feedback_image_limit": "最多可附加 {count} 張圖片",
+  "feedback_send": "傳送",
+  "feedback_error_offline": "您目前離線。請稍後再試",
+  "feedback_error_rate_limited": "請求次數過多。請稍候再試",
+  "feedback_error_too_large": "圖片太大。請移除一張後再試",
+  "feedback_error_failed": "無法送出意見回饋，請再試一次",
+  "feedback_error_unavailable": "目前無法使用意見回饋",
+  "settings_help_contact_row": "協助與聯絡",
+  "help_contact_title": "協助與聯絡",
+  "help_contact_intro": "回報問題、分享想法，或提供協助與合作。我們會閱讀每一則訊息。",
+  "help_contact_message": "訊息",
+  "help_contact_photos": "照片或螢幕截圖（選填）",
+  "help_contact_topic": "這是關於什麼？（選填）",
+  "help_contact_hint_default": "您想告訴我們什麼？",
+  "help_contact_hint_report_problem": "發生了什麼事？您在那之前正在做什麼？附上截圖會很有幫助。",
+  "help_contact_hint_idea_feedback": "怎樣能讓 WeBuddhist 對您的修行更有幫助？",
+  "help_contact_hint_suggest_content": "您希望在這裡看到哪些教法、經文或老師？歡迎附上連結。",
+  "help_contact_hint_help_collaborate": "您想如何協助？請分享您的技能、語言能力，或能提供的時間。",
+  "help_topic_report_problem": "回報問題",
+  "help_topic_idea_feedback": "想法或意見",
+  "help_topic_suggest_content": "建議內容",
+  "help_topic_help_collaborate": "協助或合作",
+  "help_contact_footer": "回覆會由 WeBuddhist 團隊傳送到您的聊天室。",
+  "help_contact_sent_title": "訊息已送出",
+  "help_contact_sent_body": "謝謝。我們通常會在 1 天內回覆。您可以在聊天室中看到 WeBuddhist 團隊的回覆。",
+  "help_contact_sent_body_named": "謝謝，{name}。我們通常會在 1 天內回覆。您可以在聊天室中看到 WeBuddhist 團隊的回覆。",
+  "help_contact_your_request": "您的請求",
+  "help_contact_open_chat": "開啟聊天室",
+  "help_context_sent_from": "來自協助與聯絡",
+  "help_context_photos": "{count, plural,\nother {{count} 張照片}\n}",
+  "chat_official_badge": "官方",
+  "chat_team_reply_time": "通常在 1 天內回覆",
+  "player_fullscreen": "全螢幕",
+  "player_exit_fullscreen": "退出全螢幕",
+  "event_prayer_new_request": "新增迴向祈願",
+  "event_prayer_choose_intention": "選擇一種願望",
+  "event_prayer_intentions_failed": "無法載入祈願意向",
+  "event_prayer_you": "你",
+  "event_prayer_waiting_first": "正在等待第一個迴向祈願⋯⋯",
+  "event_prayer_more_praying": "+{count} 人已迴向",
+  "@event_prayer_more_praying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_people_praying": "{count, plural,\n=1 {1 人已迴向}\nother {{count} 人已迴向}\n}",
+  "@event_prayer_people_praying": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_praying_for_you": "已為您迴向",
+  "event_prayer_your_request": "您的迴向祈願",
+  "event_prayer_supporters_failed": "無法載入正在迴向祈願的人",
+  "event_prayer_no_supporters": "目前還沒有人迴向",
+  "recitation_live_sync": "同步",
+  "recitation_live_label": "直播中",
+  "recitation_live_session_ended": "直播已結束",
+  "bookmark_group_accumulation": "共修空間總計數",
+  "routine_session_title_hint": "標題...",
+  "routine_expand_all": "全部展開",
+  "routine_collapse_all": "全部收合",
+  "group_notifications_title": "通知",
+  "group_notifications_chat": "社群聊天室",
+  "group_notifications_content": "社群內容",
+  "group_notifications_master_off": "此應用程式的通知已關閉",
+  "group_notifications_open_settings": "開啟",
+  "group_notifications_update_failed": "無法更新通知設定，請再試一次",
+  "group_notifications_load_failed": "無法載入通知設定",
+  "group_leave_confirm_message": "您將不再收到此社群的訊息和動態",
+  "space_mala_name_label": "念珠名稱",
+  "space_mala_name_hint": "例如：藥師佛",
+  "space_mala_mantra": "咒語",
+  "space_mala_script_label": "原文",
+  "space_mala_script_hint": "例如：藏文或梵文",
+  "space_mala_pronunciation_hint": "此語言的讀法",
+  "space_mala_back_to_space": "返回社群",
+  "space_malas_heading": "念珠",
+  "space_mala_request_title": "申請念珠",
+  "space_mala_request_row": "申請新念珠",
+  "space_mala_request_banner_title": "你的申請會送交 WeBuddhist 團隊",
+  "space_mala_request_banner_body": "我們會審核每一份申請並新增念珠。完成後你會收到通知。",
+  "space_mala_mantra_add_one": "原文必填，讀音選填",
+  "space_mala_pronunciation": "讀音",
+  "space_mala_beads_per_round": "每圈珠數",
+  "space_mala_reference_image": "參考圖片（選填）",
+  "space_mala_notes_label": "給團隊的備註（選填）",
+  "space_mala_notes_hint": "傳承、上師、出處，或其他團隊應該知道的事",
+  "space_mala_send_request": "送出申請",
+  "space_mala_send_helper": "輸入名稱和原文即可送出",
+  "space_mala_request_discard_title": "要捨棄此申請嗎？",
+  "space_mala_request_failed": "無法送出申請，請再試一次。",
+  "space_mala_request_forbidden": "只有社群管理員可以申請念珠。",
+  "space_mala_request_sent_title": "申請已送出",
+  "space_mala_request_sent_body": "謝謝你。我們會審核你的申請，並將念珠加入資料庫。完成後你會收到通知。",
+  "space_mala_in_review": "審核中",
+  "space_mala_beads_sent_now": "{count} 顆 · 剛剛送出",
+  "group_leave_space": "退出社群",
+  "group_leave_space_confirm_title": "要退出此社群嗎？",
+  "group_leave_space_failed": "無法退出社群，請再試一次",
+  "group_member_owner": "擁有者",
+  "group_recitation_collection_share_message": "來看看 WeBuddhist 上 {group} 社群的持誦集「{collection}」。和我們一起修持吧！",
+  "@group_recitation_collection_share_message": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_recitation_collection_share_message_no_group": "來看看 WeBuddhist 上的持誦集「{collection}」。和我們一起修持吧！",
+  "@group_recitation_collection_share_message_no_group": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      }
+    }
+  },
+  "chant_book_already_in_practices": "此持誦集已在您的修持中",
+  "practice_group_accumulator_already_added": "此共修計數已在您的修持中",
+  "event_prayer_edit_request": "編輯迴向祈願內容",
+  "event_prayer_delete_title": "要刪除此迴向祈願?",
+  "event_prayer_delete_body": "此則迴向祈願將從本活動刪除",
+  "event_prayer_delete_failed": "無法刪除此迴向祈願",
+  "connect_failed_load_discover_groups_error": "無法下載社群清單",
+  "connect_failed_like_post_error": "無法幫貼文點讚",
+  "connect_failed_unlike_post_error": "無法刪除貼文點讚",
+  "reader_display_title": "顯示",
+  "text_size": "文字大小",
+  "reader_more_settings": "更多設定",
+  "reader_spacing": "間距",
+  "reader_spacing_compact": "緊湊",
+  "reader_spacing_normal": "標準",
+  "reader_spacing_relaxed": "寬鬆",
+  "reader_background": "背景",
+  "reader_background_rice_paper": "宣紙",
+  "reader_background_gold": "金色",
+  "reader_background_sky": "天藍",
+  "reader_background_white": "白色",
+  "reader_background_plum": "梅紫",
+  "reader_background_temple_red": "寺院紅",
+  "reader_background_robe_saffron": "袈裟橙",
+  "reader_in_the_text": "文中",
+  "reader_ritual_instructions": "儀軌說明",
+  "reader_verse_numbers": "偈頌編號",
+  "reader_change_languages": "更改語言",
+  "reader_live_paused": "已暫停",
+  "reader_follow_live": "跟隨直播",
+  "reader_text_smaller": "縮小文字",
+  "reader_text_larger": "放大文字",
+  "reader_section_position": "第 {current} / {total} 節",
+  "reader_round_position": "第 {current} / {total} 輪",
+  "reader_round_number": "第 {current} 輪",
+  "reader_count_position": "{current} / {total}",
+  "reader_show_script_in": "{language}顯示方式",
+  "reader_verse_label": "偈頌 {number}",
+  "reader_tab_commentary": "注釋",
+  "reader_tab_versions": "版本",
+  "chants_filter_all": "全部",
+  "chants_chant_books": "持誦集",
+  "chants_filter_single_chants": "單篇持誦",
+  "chants_my_chant_books_title": "我的持誦集",
+  "chants_text_only": "純文字持誦",
+  "chants_from_your_spaces": "來自你的社群",
+  "chants_explore_more": "探索更多",
+  "chants_create_chant_book": "持誦集",
+  "chants_open_chant": "開啟持誦",
+  "chants_your_spaces": "你的社群",
+  "chants_other_spaces": "其他社群",
+  "chants_search_hint_chant_books": "搜尋持誦與持誦集",
+  "chants_cant_find": "找不到你要的經文嗎？",
+  "chants_request_text": "申請經文",
+  "chants_request_done": "已申請",
+  "chants_request_sent": "謝謝，我們已收到你的申請。",
+  "chants_request_limit": "你今天已送出許多申請，請稍後再試。",
+  "chants_with_audio": "有音檔的持誦",
+  "chants_audio_chants": "音檔持誦",
+  "reader_no_resources_title": "此段落尚無注釋或版本",
+  "reader_no_resources_subtitle": "我們會定期新增文本，請稍後再來查看",
+  "mala_section_practice": "修持",
+  "mala_section_appearance": "外觀",
+  "mala_section_save_share": "儲存與分享",
+  "mala_mantra_animation": "咒語動畫",
+  "mala_play_animation": "播放動畫",
+  "mala_speed": "速度",
+  "mala_animation_off": "關閉",
+  "mala_bead_style": "念珠款式",
+  "mala_bead_default": "預設",
+  "mala_use_this_style": "使用此款式",
+  "mala_bead_style_updated": "念珠款式已更新",
+  "mala_change_image": "更換圖片",
+  "mala_use_image": "使用",
+  "mala_restore_default_image": "恢復預設",
+  "mala_image_updated": "圖片已更新",
+  "mala_images_empty": "沒有可用的圖片",
+  "mala_images_load_error": "無法載入圖片",
+  "mala_bookmarked": "已加入書籤",
+  "mala_beads_load_error": "無法載入念珠款式",
+  "mala_appearance_save_failed": "無法儲存。請再試一次",
+  "session_search_plans_hint": "搜尋計劃",
+  "session_search_chants_hint": "搜尋持誦",
+  "session_search_malas_hint": "搜尋念珠",
+  "session_search_timers_hint": "依名稱或時長搜尋計時",
+  "search_min_query_length": "請至少輸入 {count} 個字元以搜尋",
+  "splash_tagline_1": "我們佛弟子一起修持",
+  "splash_tagline_2": "我們佛弟子每日修持",
+  "practice_next_session": "下一堂課程",
+  "practice_more_in_session": "此課程還有 {count} 項",
+  "@practice_more_in_session": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practice_from_your_spaces": "來自你的社群",
+  "practice_discover_more": "探索更多",
+  "practice_space_accumulations": "社群持誦計數",
+  "practice_no_space_accumulations": "目前沒有其他社群的持誦計數",
+  "practice_search_hint": "搜尋修持",
+  "practice_search_recent": "最近",
+  "practice_search_no_results": "找不到「{query}」的結果",
+  "@practice_search_no_results": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_popular_practices": "熱門修持",
+  "practice_start_routine": "開始日常修持",
+  "practice_start_routine_hint": "或點選一項修持，選擇「加入我的修持」。",
+  "plan_day_locked": "此日已鎖定",
+  "plan_day_opens_at": "{date} 開放",
+  "connect_create_a_space": "建立社群",
+  "space_create_title": "建立修持社群",
+  "space_create_logo": "標誌",
+  "space_create_banner": "橫幅",
+  "space_create_optional": "（選填）",
+  "space_create_change_logo": "更換標誌",
+  "space_create_change_banner": "更換橫幅",
+  "space_create_upload_photo": "從你的相片上傳",
+  "space_create_choose_preset": "從預設圖片中選擇",
+  "space_create_use": "使用",
+  "space_create_title_and_about": "標題與簡介",
+  "space_create_add_language": "新增語言",
+  "space_create_title_label": "{language}標題",
+  "@space_create_title_label": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_description_label": "{language}簡介",
+  "@space_create_description_label": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_description_hint": "簡單介紹這個社群",
+  "space_create_title_required": "請輸入標題",
+  "space_create_visibility": "將此社群設為",
+  "space_create_private": "私人",
+  "space_create_public": "公開",
+  "space_create_tradition": "傳承",
+  "space_create_tradition_required": "選擇傳承",
+  "space_create_terms_agree": "我已閱讀並同意{terms}",
+  "@space_create_terms_agree": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "space_create_terms_link": "條款與細則",
+  "space_create_success": "你的修持社群已建立",
+  "space_create_failed": "無法建立社群，請再試一次。",
+  "space_create_publish_failed": "社群已儲存，但無法發布，請再試一次。",
+  "space_create_name_rejected": "社群名稱含有不當用語，請修改後再試一次。",
+  "space_edit_title": "編輯社群",
+  "space_edit_load_failed": "無法載入此社群，請再試一次。",
+  "space_edit_save": "儲存變更",
+  "space_edit_saved": "已儲存變更",
+  "space_edit_save_failed": "無法儲存變更，請再試一次。",
+  "space_edit_markdown_hint": "支援 Markdown。點選眼睛圖示即可預覽。",
+  "space_edit_links": "連結",
+  "space_edit_links_subtitle": "網站與社群媒體",
+  "space_edit_add_link": "+ 新增連結",
+  "space_edit_link_type": "類型",
+  "space_edit_link_url": "網址",
+  "space_edit_link_invalid": "請輸入此類型的有效連結",
+  "space_edit_remove_link": "移除連結",
+  "about_social_email": "電子郵件",
+  "space_settings_title": "社群設定",
+  "space_settings_profile": "簡介",
+  "space_settings_edit_details": "編輯詳細資料",
+  "space_settings_edit_details_subtitle": "名稱、說明、封面、傳承",
+  "space_settings_notifications": "通知",
+  "space_settings_delete": "刪除社群",
+  "space_settings_delete_confirm_title": "要刪除此社群嗎？",
+  "space_settings_delete_confirm_message": "社群及其所有內容將對所有成員移除，且無法復原。",
+  "space_settings_delete_failed": "無法刪除社群，請再試一次。",
+  "space_settings_deleted": "社群已刪除",
+  "space_accumulator_create_title": "建立累計",
+  "space_accumulator_edit_title": "編輯累計",
+  "space_accumulator_cover": "封面圖片",
+  "space_accumulator_change_image": "更換圖片",
+  "space_accumulator_cover_required": "請加入封面圖片",
+  "space_accumulator_description_required": "請輸入說明",
+  "space_accumulator_target": "目標數量",
+  "space_accumulator_target_hint": "例如 10000",
+  "space_accumulator_target_invalid": "請輸入 1 或以上的整數",
+  "space_accumulator_start_date": "開始日期",
+  "space_accumulator_end_date": "結束日期",
+  "space_accumulator_choose_date": "選擇日期",
+  "space_accumulator_end_before_start": "結束日期不能早於開始日期",
+  "space_accumulator_preset": "連結的預設",
+  "space_accumulator_preset_none": "無（選填）",
+  "space_accumulator_preset_help": "選填：連結到使用者據以計數的公開預設（咒語和／或文本）。",
+  "space_accumulator_mantra": "咒語",
+  "space_accumulator_mantra_search": "搜尋咒語",
+  "space_accumulator_mantra_help": "選填。取代預設的咒語。列出共享資料庫及本團體自有的咒語。",
+  "space_accumulator_mantra_preset_conflict": "本團體自有的咒語不能與連結的預設一起使用。請選擇資料庫中的咒語，或移除預設。",
+  "space_accumulator_mantra_empty": "找不到咒語",
+  "space_accumulator_mantras_load_failed": "無法載入咒語。",
+  "space_accumulator_bead": "念珠",
+  "space_accumulator_links_subtitle": "影片及其他連結",
+  "space_accumulator_link_invalid": "請輸入以 https:// 開頭的網址",
+  "space_accumulator_created": "已建立累計",
+  "space_accumulator_save_failed": "無法儲存累計，請再試一次。",
+  "space_accumulator_load_failed": "無法載入累計。",
+  "space_accumulator_delete_message": "將為所有成員移除，且無法復原。",
+  "space_practices_title": "修持",
+  "space_practices_add_accumulator": "新增累計",
+  "space_practices_new_chant_book": "新持誦集",
+  "space_practices_empty_title": "尚無修持",
+  "space_practices_empty_message": "新增累計或持誦集，讓成員一起修持。",
+  "space_practices_add": "新增修持",
+  "space_practices_drafts": "草稿",
+  "space_practice_deleted": "已刪除修持",
+  "space_practice_delete_failed": "無法刪除，請再試一次。",
+  "space_practices_drafts_load_failed": "無法載入持誦集草稿。",
+  "guest_name_title": "我們該怎麼稱呼您？",
+  "guest_name_subtitle": "輸入您的名字以訪客身份繼續。隨時登入即可保留您的所有紀錄。",
+  "guest_name_hint": "您的名字",
+  "guest_name_required": "請輸入您的名字以繼續。",
+  "login_error_guest_too_many": "來自此網路的訪客過多，請稍後再試。",
+  "guest_activity_added_to_account": "您以訪客身份的紀錄已加入您的帳號。",
+  "space_entry_event_missing": "找不到這個活動。",
+  "event_prayer_sign_in_hint": "登錄後即可加入迴向名單，並為他人祈願。",
+  "event_live_tab_text": "經文",
+  "home_live_events": "直播活動",
+  "event_prayer_voice_hint": "或用語音輸入",
+  "event_prayer_voice_add_more": "用語音繼續補充",
+  "event_prayer_voice_start": "以語音提出迴向祈願",
+  "event_prayer_voice_listening": "正在聆聽…",
+  "event_prayer_voice_cancel": "捨棄錄音",
+  "event_prayer_voice_done": "說完了",
+  "event_prayer_voice_transcribing": "正在將您的話轉成文字…",
+  "event_prayer_voice_seconds_left": "剩下 {seconds} 秒",
+  "@event_prayer_voice_seconds_left": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_voice_nothing_heard": "沒有聽到聲音，請再試一次。",
+  "event_prayer_voice_failed": "無法將語音轉成文字，請再試一次或直接輸入。",
+  "event_prayer_voice_mic_off": "麥克風已關閉，請到「設定」開啟",
+  "event_prayer_too_long": "內容太長，請縮短您的祈願",
+  "mala_rounds_unit": "{count, plural,\n=1 {遍}\nother {遍}\n}",
+  "@mala_rounds_unit": {
+    "description": "Unit shown beside the number picked in the add mala rounds wheel",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mala_hand_layout_tooltip": "切換左右手配置",
+  "mala_settings_section": "念珠設定",
+  "mala_speed_normal": "正常",
+  "mala_show_full_mantra": "顯示完整咒語",
+  "onboarding_live_events_title": "進行中的活動：",
+  "onboarding_live_events_subtitle": "點擊活動即可加入。",
+  "onboarding_live_events_live_now": "正在直播",
+  "onboarding_live_events_maybe_later": "稍後再說",
+  "onboarding_live_events_empty": "目前沒有正在直播的活動。您稍後可以在「社群」中查看活動。",
+  "onboarding_live_events_join_failed": "無法加入此活動。請再試一次。",
+  "see_more": "查看更多",
+  "connect_landing_title": "連結您的佛教社群",
+  "connect_ended": "已結束",
+  "connect_ended_on": "已於 {date} 結束",
+  "@connect_ended_on": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "home_community_feed": "來自社群",
+  "connect_event_accumulation_online": "線上",
+  "connect_event_accumulation_in_person": "現場",
+  "connect_event_has_ended": "此活動已結束",
+  "connect_event_participants_attended": "{count} 人參加",
+  "@connect_event_participants_attended": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playback_speed": "播放速度",
+  "settings_signed_in_with_google": "已使用 Google 登入",
+  "settings_signed_in_with_apple": "已使用 Apple 登入",
+  "settings_signed_in_with_phone": "已使用手機號碼登入",
+  "settings_signed_in_as": "已登入為",
+  "settings_calendar_row": "日曆",
+  "group_accumulator_practice_unavailable": "目前無法開啟此修持內容。",
+  "group_accumulator_view_practice": "查看修持",
+  "group_accumulator_completed_recitations": "您已完成持誦次數",
+  "@group_accumulator_completed_recitations": {
+    "description": "Label above the big number of recitations at the end of a group chant"
+  },
+  "group_accumulator_recite_again": "再誦一遍",
+  "@group_accumulator_recite_again": {
+    "description": "Counts the recitation just finished and jumps back to the start of the chant"
+  },
+  "group_accumulator_finish_and_count": "完成並計數",
+  "@group_accumulator_finish_and_count": {
+    "description": "Counts the recitation just finished and ends the chant session"
+  },
+  "group_accumulator_finish_without_counting": "完成但不計數",
+  "@group_accumulator_finish_without_counting": {
+    "description": "Ends the chant session without counting the recitation just finished"
+  },
+  "group_accumulator_recitations_counted": "{count, plural,\n=1 {已計入 1 遍持誦}\nother {已計入 {count} 遍持誦}\n}",
+  "@group_accumulator_recitations_counted": {
+    "description": "Toast after Recite again; count is the recitations counted so far in this visit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_accumulator_recitation_count_badge": "×{count}",
+  "@group_accumulator_recitation_count_badge": {
+    "description": "Running recitation count on the reader's section chip",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "undo": "復原",
+  "group_recitation_collection_completed_title": "已完成「{collection}」",
+  "@group_recitation_collection_completed_title": {
+    "placeholders": {
+      "collection": {
+        "type": "String"
+      }
+    }
+  },
+  "group_recitation_collection_dedication": "願以此功德，令一切眾生\n遠離痛苦",
+  "verse_comments_title": "留言 · {count}",
+  "@verse_comments_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verse_likes_title": "按讚 · {count}",
+  "@verse_likes_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "likes_title": "按讚",
+  "likes_empty": "尚無按讚",
+  "verse_like_failed": "無法更新按讚狀態，請再試一次",
+  "verse_comment_failed": "無法發佈留言，請再試一次",
+  "verse_comment_replying_to": "正在回覆 {name}",
+  "@verse_comment_replying_to": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_room_closed": "此聊天室已關閉。",
+  "group_chat_message_too_far_back": "這則訊息位於較早的聊天紀錄中",
+  "group_chat_keep_looking": "繼續尋找",
+  "group_chat_preview_photo": "相片",
+  "group_chat_preview_photos": "{count, plural,\n=1 {1 張相片}\nother {{count} 張相片}\n}",
+  "@group_chat_preview_photos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_preview_video": "影片",
+  "group_chat_preview_videos": "{count, plural,\n=1 {1 部影片}\nother {{count} 部影片}\n}",
+  "@group_chat_preview_videos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_preview_media": "媒體",
+  "group_chat_media_upload_failed": "無法上傳媒體，請再試一次",
+  "group_chat_media_sending": "正在傳送第 {current} 個，共 {total} 個",
+  "@group_chat_media_sending": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_failed": "失敗",
+  "group_chat_media_share_title": "在聊天室中分享",
+  "group_chat_media_gallery": "相簿",
+  "group_chat_media_camera": "相機",
+  "group_chat_media_photo": "相片",
+  "group_chat_media_video": "影片",
+  "group_chat_media_caption_hint": "訊息…",
+  "group_chat_media_camera_caption_hint": "新增說明文字…",
+  "group_chat_media_send": "傳送",
+  "group_chat_media_limited_access": "僅顯示您允許存取的相片。",
+  "group_chat_media_select_more": "選取更多",
+  "group_chat_media_permission_title": "允許存取相片",
+  "group_chat_media_permission_body": "請在「設定」中允許存取您的相片，以分享相片和影片。",
+  "group_chat_media_open_settings": "開啟設定",
+  "group_chat_media_empty": "在此裝置上找不到相片或影片。",
+  "group_chat_media_empty_limited": "此處尚無您允許存取的相片。",
+  "group_chat_media_unreadable": "部分項目無法載入，已取消選取。請重新選取或傳送其餘項目。",
+  "group_chat_media_photo_limit": "您最多可選取 {count} 張相片。",
+  "@group_chat_media_photo_limit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_mixed_selection": "最多可傳送 {count} 張相片，或單獨傳送一部影片。",
+  "@group_chat_media_mixed_selection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_video_unreadable": "無法開啟此影片，請選擇其他影片。",
+  "group_chat_media_error_photo_too_large": "此相片檔案過大，即使壓縮後仍無法傳送。",
+  "group_chat_media_error_too_large": "此檔案過大，無法傳送。",
+  "group_chat_media_error_too_long": "影片長度上限為 {max}。",
+  "@group_chat_media_error_too_long": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_error_unsupported": "無法傳送此檔案類型。",
+  "group_chat_media_error_rate_limited": "您已分享了許多相片和影片，請稍後再試。",
+  "group_chat_media_error_disabled": "此聊天室已關閉傳送相片和影片功能。",
+  "group_chat_media_video_busy": "另一部影片仍在準備中，請稍後再試。",
+  "group_chat_media_video_too_large": "此影片大小為 {size} MB。影片上限為 {max} MB，因此無法新增。",
+  "@group_chat_media_video_too_large": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_video_too_long": "此影片長度為 {duration}。影片長度上限為 {max}，因此無法新增。",
+  "@group_chat_media_video_too_long": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_camera_too_large": "此影片大小為 {size} MB。影片上限為 {max} MB，請錄製較短的片段。",
+  "@group_chat_media_camera_too_large": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_camera_too_long": "此影片長度為 {duration}。影片長度上限為 {max}，請錄製較短的片段。",
+  "@group_chat_media_camera_too_long": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "group_chat_media_position": "{index} / {total}",
+  "@group_chat_media_position": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_chat_media_download": "下載",
+  "group_chat_media_saved": "已儲存至相簿",
+  "group_chat_media_save_failed": "無法儲存，請再試一次",
+  "group_chat_media_save_denied": "請在「設定」中允許存取相片以進行儲存",
+  "group_chat_media_mute": "靜音",
+  "group_chat_media_unmute": "取消靜音",
+  "group_chat_browser_open_external": "在瀏覽器中開啟",
+  "group_chat_browser_copy_link": "複製連結",
+  "group_chat_browser_link_copied": "已複製連結",
+  "group_chat_browser_back": "上一頁",
+  "group_chat_browser_forward": "下一頁",
+  "group_chat_browser_load_failed": "無法載入此頁面",
+  "group_post_in_app_content": "應用程式內內容",
+  "group_post_add_in_app_content_title": "新增應用程式內內容",
+  "group_post_in_app_content_empty": "尚無可新增的內容",
+  "event_prayer_hint_intention": "請求為以下事項祈願：{topics}",
+  "@event_prayer_hint_intention": {
+    "placeholders": {
+      "topics": {
+        "type": "String"
+      }
+    }
+  },
+  "group_prayer_closed": "此社群已關閉祈願請求",
+  "group_prayer_delete_body": "此祈願將從此社群的所有成員畫面中移除。",
+  "event_prayer_my_count": "+{count}",
+  "@event_prayer_my_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_sort_by": "為誰祈願",
+  "event_prayer_sort_needs_prayers": "需要祈願",
+  "event_prayer_sort_most_prayed": "祈願最多",
+  "event_prayer_sort_newest": "最新",
+  "event_prayer_sort_oldest": "最早",
+  "event_prayer_sort_by_intention": "依祈願意向",
+  "event_prayer_clear_intention": "清除祈願意向",
+  "event_prayer_filter_empty_title": "沒有符合的請求",
+  "event_prayer_filter_empty_body": "請嘗試其他排序或祈願意向",
+  "event_prayer_see_translation": "查看譯文",
+  "event_prayer_see_original": "查看原文",
+  "event_prayer_translated_from": "翻譯自{language}",
+  "@event_prayer_translated_from": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "event_prayer_translated": "已翻譯",
+  "event_prayer_sort_mine": "我的祈願",
+  "event_prayer_section_active": "進行中",
+  "event_prayer_section_accomplished": "已圓滿",
+  "event_prayer_mark_accomplished": "已圓滿",
+  "event_prayer_mark_active": "標記為進行中",
+  "event_prayer_mine_empty_title": "您尚未發佈任何祈願請求",
+  "event_prayer_mine_empty_body": "您在此發佈的祈願請求將會顯示於此清單",
+  "event_prayer_update_failed": "無法更新祈願請求",
+  "event_prayer_find": "為您尋找祈願",
+  "event_prayer_random": "隨機",
+  "event_prayer_finding": "正在尋找祈願請求…",
+  "event_prayer_found": "這個人需要您的祈願",
+  "event_prayer_skip": "略過",
+  "event_prayer_next": "下一則祈願請求",
+  "event_prayer_be_first": "成為第一位祈願者",
+  "event_prayer_random_empty_title": "尚無可尋找的祈願",
+  "event_prayer_random_empty_body": "目前尚無其他人在這裡發佈祈願請求",
+  "event_prayer_random_failed": "無法找到祈願",
+  "event_prayer_people_count": "{count, plural,\n=1 {1 人}\nother {{count} 人}\n}",
+  "@event_prayer_people_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "event_prayer_prayers_count": "{count, plural,\n=1 {1 次祈願}\nother {{count} 次祈願}\n}",
+  "@event_prayer_prayers_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "me_prayer_requests": "我的祈願請求",
+  "me_prayer_requests_empty_title": "尚無祈願請求",
+  "me_prayer_requests_empty_body": "您在社群和活動中發佈的祈願請求將會顯示於此",
+  "me_prayer_delete_body": "此祈願將從該社群或活動的所有成員畫面中移除。",
+  "group_events_load_error": "無法載入活動，請再試一次。",
+  "group_events_empty": "尚無活動",
+  "group_events_empty_message": "建立您的第一場聚會——成員將會收到通知。",
+  "group_event_create_button": "建立活動",
+  "group_event_new_title": "新增活動",
+  "group_event_step_of": "第 {current} 步，共 {total} 步",
+  "@group_event_step_of": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_step_about": "簡介",
+  "group_event_cover_image": "封面圖片",
+  "group_event_add_cover_photo": "新增封面相片",
+  "group_event_change_cover": "更換",
+  "group_event_name_and_description": "名稱與描述",
+  "group_event_name_label": "活動名稱",
+  "group_event_name_hint": "例如：週三共修",
+  "group_event_description_label": "描述（選填）",
+  "group_event_description_hint": "大家將一起修持什麼？需要攜帶任何物品嗎？",
+  "group_event_write": "編輯",
+  "group_event_preview": "預覽",
+  "group_event_preview_empty": "尚無可預覽的內容",
+  "group_event_continue": "繼續",
+  "group_event_name_required_hint": "請輸入活動名稱以繼續",
+  "group_event_languages_title": "活動語言",
+  "group_event_languages_add": "新增語言",
+  "group_event_languages_hint": "已根據您社群的語言預先選取。若有對應的語言版本，讀者將以其慣用語言查看此活動。",
+  "group_event_discard_title": "要放棄此活動嗎？",
+  "group_event_discard_message": "您輸入的內容將會遺失",
+  "group_event_format_bold": "粗體",
+  "group_event_format_italic": "斜體",
+  "group_event_format_heading": "標題",
+  "group_event_format_bullet_list": "項目符號清單",
+  "group_event_format_numbered_list": "編號清單",
+  "group_event_format_link": "連結",
+  "group_event_link_title": "插入連結",
+  "group_event_link_text_hint": "文字",
+  "group_event_link_url_hint": "https://",
+  "group_event_link_insert": "插入",
+  "group_event_step_when_where": "時間與地點",
+  "group_event_when": "時間",
+  "group_event_where": "地點",
+  "group_event_one_time": "單次",
+  "group_event_recurring": "重複",
+  "group_event_date": "日期",
+  "group_event_start_date": "開始日期",
+  "group_event_end_date": "結束日期",
+  "group_event_first_date": "首次日期",
+  "group_event_choose_date": "選擇日期",
+  "group_event_multi_day": "多日活動",
+  "group_event_all_day": "全天",
+  "group_event_all_day_hint": "在活動頁面上顯示為全天。",
+  "group_event_start_time": "開始時間",
+  "group_event_end_time": "結束時間",
+  "group_event_add_start_time": "新增開始時間",
+  "group_event_add_end_time": "新增結束時間",
+  "group_event_time_starts": "{time} 開始",
+  "@group_event_time_starts": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_time_ends": "{time} 結束",
+  "@group_event_time_ends": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_timezone": "時區",
+  "group_event_repeats": "重複",
+  "group_event_choose_repeats": "選擇重複方式",
+  "group_event_duration": "時間長度",
+  "group_event_duration_decrease": "減少時長",
+  "group_event_duration_increase": "增加時長",
+  "group_event_duration_days": "{count, plural,\n=1 {1 天}\nother {{count} 天}\n}",
+  "@group_event_duration_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_repeats_weekly": "每週{weekday}",
+  "@group_event_repeats_weekly": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_monthly": "每月 {day} 日",
+  "@group_event_repeats_monthly": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_monthly_lunar": "每月藏曆 {day} 日",
+  "@group_event_repeats_monthly_lunar": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_yearly": "每年 {date}",
+  "@group_event_repeats_yearly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_repeats_yearly_lunar": "每年此藏曆日期",
+  "group_event_full_moon": "滿月",
+  "group_event_new_moon": "新月",
+  "group_event_gregorian": "公曆",
+  "group_event_tibetan_lunar": "藏曆",
+  "group_event_next_dates": "接下來的日期",
+  "group_event_repeats_hint": "選項會依據首次日期而定。",
+  "group_event_in_person": "現場",
+  "group_event_live": "直播",
+  "group_event_both": "兩者皆有",
+  "group_event_venue": "場地",
+  "group_event_add_venue": "新增場地位置",
+  "group_event_venue_search_hint": "搜尋區域、街道或地標",
+  "group_event_venue_no_results": "找不到地點",
+  "group_event_venue_search_error": "搜尋功能目前無法使用",
+  "group_event_drop_pin": "放置圖釘",
+  "group_event_drop_pin_hint": "在地圖上選擇位置",
+  "group_event_pin_marker": "活動場地",
+  "group_event_selected_location": "已選取的位置",
+  "group_event_pin_unnamed": "已標記的位置",
+  "group_event_confirm_location": "確認位置",
+  "group_event_name_location": "為此位置命名",
+  "group_event_venue_name": "場地名稱",
+  "group_event_venue_name_hint": "例如：金剛薩埵佛法中心",
+  "group_event_save_venue": "儲存場地",
+  "group_event_live_link": "直播連結",
+  "group_event_live_link_hint": "youtube.com/… 或會議連結",
+  "group_event_use_channel_link": "使用頻道連結",
+  "group_event_live_link_youtube_help": "您社群的 YouTube 直播，會在 WeBuddhist 內播放。貼上其他連結即可更換。",
+  "group_event_live_link_custom_help": "自訂連結，觀眾將在 WeBuddhist 之外開啟。",
+  "group_event_live_link_invalid": "這看起來還不是有效的連結",
+  "group_event_pick_date_hint": "請選擇日期以繼續",
+  "group_event_pick_repeats_hint": "請選擇重複方式以繼續",
+  "group_event_end_date_hint": "結束日期必須晚於開始日期",
+  "group_event_end_time_hint": "結束時間必須晚於開始時間",
+  "group_event_venue_hint": "請選擇場地以繼續",
+  "group_event_link_required_hint": "請新增會議連結以繼續",
+  "group_event_map_attribution": "© OpenStreetMap 貢獻者",
+  "group_event_step_practices": "修持與影片",
+  "group_event_optional_note": "此處所有內容皆為選填，您也可以稍後再補充這些詳細資訊。",
+  "group_event_practices_section": "活動修持",
+  "group_event_add_practice": "新增修持",
+  "group_event_practice_search_hint": "搜尋您社群的修持",
+  "group_event_practice_filter_all": "全部",
+  "group_event_practice_filter_content": "計畫與系列",
+  "group_event_practice_filter_collections": "持誦集",
+  "group_event_practice_filter_accumulators": "共修計數",
+  "group_event_practice_rule": "每場活動可包含一個計畫或系列及一個持誦集，共修計數則可依需求新增。",
+  "group_event_practice_replaced": "已選擇「{chosen}」，取代了「{previous}」。",
+  "@group_event_practice_replaced": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_practices_empty": "此社群尚無修持",
+  "group_event_practices_load_error": "無法載入修持，請再試一次。",
+  "group_event_practices_none_match": "沒有符合的修持",
+  "group_event_add_practices_count": "{count, plural,\n=0 {新增修持}\n=1 {新增 1 項修持}\nother {新增 {count} 項修持}\n}",
+  "@group_event_add_practices_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_counted_by": "計數方式",
+  "group_event_count_mode_title": "由誰新增計數？",
+  "group_event_count_mode_attendees": "參加者在應用程式內新增",
+  "group_event_count_mode_attendees_hint": "每人在活動期間或結束後新增自己的持誦次數",
+  "group_event_count_mode_admin": "管理員為現場參加者新增",
+  "group_event_count_mode_admin_hint": "由您輸入團體的計數，即人數 × 遍數",
+  "group_event_count_mode_admin_short": "管理員新增",
+  "group_event_count_mode_attendees_taken": "另一個共修計數已使用此方式。每場活動中，參加者只能為一個共修計數新增次數。",
+  "group_event_remove_practice": "移除「{title}」",
+  "@group_event_remove_practice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_videos_section": "介紹影片",
+  "group_event_videos_hint": "顯示在活動的「關於」頁面上，可用來介紹活動或說明活動內容。",
+  "group_event_add_video": "新增影片",
+  "group_event_video_link": "YouTube 連結",
+  "group_event_video_link_hint": "https://youtu.be/…",
+  "group_event_paste": "貼上",
+  "group_event_video_loading": "正在取得影片詳情…",
+  "group_event_video_invalid": "這看起來不是 YouTube 連結，請貼上來自 YouTube 的連結。",
+  "group_event_video_source": "YouTube",
+  "group_event_video_untitled": "YouTube 影片",
+  "group_event_remove_video": "移除影片",
+  "group_event_skip": "略過",
+  "group_event_step_review": "檢查並發布",
+  "group_event_review_event": "活動",
+  "group_event_review_settings": "設定",
+  "group_event_review_name": "名稱",
+  "group_event_review_languages": "語言",
+  "group_event_review_when": "時間",
+  "group_event_review_where": "地點",
+  "group_event_review_live_link": "直播連結",
+  "group_event_review_practices": "修持",
+  "group_event_review_videos": "介紹影片",
+  "group_event_review_event_settings": "活動設定",
+  "group_event_review_none": "無",
+  "group_event_review_tap_hint": "點按任一列即可變更。",
+  "group_event_review_notify_hint": "發布後，成員將收到通知。",
+  "group_event_review_more": "{first} 等另外 {count} 項",
+  "@group_event_review_more": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_review_recurring_from": "{rule} · {times} · 自 {date} 起",
+  "@group_event_review_recurring_from": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_review_youtube_live": "YouTube 直播",
+  "group_event_review_online": "線上",
+  "group_event_chat_on": "聊天已開啟",
+  "group_event_chat_off": "聊天已關閉",
+  "group_event_notifications_on": "通知已開啟",
+  "group_event_notifications_off": "通知已關閉",
+  "group_event_all_intentions": "所有祈願意向",
+  "group_event_intentions_count": "{count, plural,\n=1 {1 項祈願意向}\nother {{count} 項祈願意向}\n}",
+  "@group_event_intentions_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_publish": "發布",
+  "group_event_publish_error": "無法發布活動，請再試一次",
+  "group_event_settings_title": "活動設定",
+  "group_event_settings_chat": "活動聊天室",
+  "group_event_settings_chat_hint": "為活動開設專屬聊天室，成員可在其中交流並發布迴向與祈願。",
+  "group_event_settings_notifications": "通知",
+  "group_event_settings_notifications_hint": "包含發布時的通知、活動開始前的提醒，以及您自行發送的通知。",
+  "group_event_settings_intentions": "祈願意向",
+  "group_event_settings_intentions_hint": "全部不勾選即允許所有祈願意向。",
+  "group_event_settings_intentions_error": "目前無法載入祈願意向。",
+  "group_event_published_title": "已發布",
+  "group_event_published_headline": "「{name}」已上線",
+  "@group_event_published_headline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_published_message": "{group} 的成員已收到通知。您可以隨時在活動頁面中編輯。",
+  "@group_event_published_message": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_published_message_silent": "您可以隨時在活動頁面中編輯。",
+  "group_event_view_event": "查看活動",
+  "group_event_drafts_section": "草稿",
+  "group_event_draft_label": "草稿",
+  "group_event_draft_untitled": "未命名活動",
+  "group_event_draft_menu_continue": "繼續編輯",
+  "group_event_draft_menu_delete": "刪除草稿",
+  "group_event_draft_menu_delete_hint": "此操作無法復原",
+  "group_event_draft_saved": "已儲存為草稿",
+  "group_event_draft_save_error": "無法儲存草稿，請再試一次",
+  "group_event_draft_deleted": "草稿已刪除",
+  "group_event_draft_delete_error": "無法刪除草稿，請再試一次",
+  "group_event_draft_delete_title": "要刪除草稿嗎？",
+  "group_event_draft_delete_message": "此草稿將被永久移除",
+  "group_event_edit_draft_title": "編輯草稿",
+  "group_event_edit_title": "編輯活動",
+  "group_event_save_changes": "儲存變更",
+  "group_event_changes_saved": "變更已儲存",
+  "group_event_manage": "管理活動",
+  "group_event_manage_details": "詳情",
+  "group_event_manage_counts": "計數",
+  "group_event_manage_accumulations": "共修計數",
+  "group_event_manage_admin_adds_pending": "管理員新增",
+  "group_event_manage_admin_adds": "管理員新增 · 目前 {count}",
+  "@group_event_manage_admin_adds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_manage_attendees_add_pending": "參加者在應用程式內新增",
+  "group_event_manage_attendees_add": "{people, plural,\n=1 {參加者在應用程式內新增 · 1 人共 {count}}\nother {參加者在應用程式內新增 · {people} 人共 {count}}\n}",
+  "@group_event_manage_attendees_add": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "group_event_manage_add_count": "新增計數",
+  "group_event_manage_no_accumulations": "此活動沒有共修計數。",
+  "group_event_manage_recurring_note": "重複活動不保留參加者名單，各場次的計數會累計相加。",
+  "group_event_in_person_of_target": "{count} / {target}",
+  "@group_event_in_person_of_target": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_in_total": "共 {count}",
+  "@group_event_in_person_in_total": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_legend_app": "應用程式",
+  "group_event_in_person_legend_in_person": "現場",
+  "group_event_in_person_add_day": "新增日期",
+  "group_event_in_person_day": "日期",
+  "group_event_in_person_count": "計數",
+  "group_event_in_person_empty": "尚無現場計數。",
+  "group_event_in_person_invalid_count": "請輸入至少為 1 的整數",
+  "group_event_in_person_added": "已新增現場計數",
+  "group_event_in_person_updated": "已更新現場計數",
+  "group_event_in_person_deleted": "已刪除現場計數",
+  "group_event_in_person_delete_title": "要刪除現場計數嗎？",
+  "group_event_in_person_delete_message": "{day} 的 {count} 將從共修計數總數中扣除。",
+  "@group_event_in_person_delete_message": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "group_event_in_person_exists": "該日期已有計數，請改為編輯。",
+  "group_event_in_person_no_accumulation": "請為此活動連結一個社群共修計數，以記錄現場計數。",
+  "group_event_in_person_save_error": "無法儲存計數。",
+  "group_event_in_person_load_more": "載入更多",
+  "mala_failed_load_catalogue_error": "無法載入目錄",
+  "chant_collection_reload_error": "無法重新載入持誦集以調整順序",
+  "chant_collection_reorder_error": "無法調整持誦順序",
+  "timer_duration_label": "時長",
+  "timer_ambient_sound_label": "環境音",
+  "timer_begin_session": "開始禪修",
+  "timer_save_changes": "儲存變更",
+  "timer_new_title": "新增計時器",
+  "timer_title_hint": "標題...",
+  "timer_edit_title": "編輯計時器",
+  "timer_your_timers": "您的計時器",
+  "timer_ambient_sounds_title": "環境音",
+  "timer_ambient_sound_none": "預設（無聲音）",
+  "timer_ambient_sounds_load_error": "無法載入環境音",
+  "timer_volume_label": "音量",
+  "timer_duration_title": "時長",
+  "timer_edit": "編輯計時器",
+  "timer_delete": "刪除計時器",
+  "timer_delete_title": "要刪除計時器嗎？",
+  "timer_delete_message": "此計時器將從您的計時器中移除。",
+  "timer_duration_must_be_greater_than_error": "時長必須大於 0",
+  "timer_duplicate_setup": "已存在相同時長、聲音與標題的計時器。",
+  "timer_create_custom": "建立自訂計時器",
+  "timer_starting": "正在開始...",
+  "timer_duration_hours": "小時",
+  "timer_duration_hr": "小時",
+  "timer_duration_sec": "秒",
+  "timer_resume": "繼續",
+  "timer_paused_caption": "已暫停 · 點按以繼續",
+  "timer_discard_title": "要放棄此次修持嗎？",
+  "timer_discard_message": "您已修持的 {elapsed} 將不會儲存",
+  "@timer_discard_message": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "timer_save_session": "儲存此次修持",
+  "timer_session_saved": "已儲存修持紀錄",
+  "timer_session_complete": "修持完成",
+  "timer_saved_to_practice": "{elapsed} · 已儲存至您的修持紀錄",
+  "@timer_saved_to_practice": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_settings_title": "日曆設定",
+  "calendar_menu_calendars": "日曆",
+  "calendar_menu_birthday": "生日",
+  "calendar_choose_calendars": "選擇日曆",
+  "calendar_default_label": "{name}（預設）",
+  "@calendar_default_label": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_from_your_groups": "來自您的社群",
+  "calendar_intro_calendars": "{count, plural,\n=1 {{names}日曆}\nother {{names}日曆}\n}",
+  "@calendar_intro_calendars": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendar_list_and": "{first}與{last}",
+  "@calendar_list_and": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_change": "變更",
+  "calendar_more_options": "更多選項",
+  "calendar_todays_astrology": "今日曆算",
+  "calendar_astrology": "藏曆星算",
+  "calendar_day_repeated": "初{day}（閏日）",
+  "@calendar_day_repeated": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_day_number": "第 {day} 日",
+  "@calendar_day_number": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_tibetan_year": "藏曆 {year} 年",
+  "@calendar_tibetan_year": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_show_more_count": "顯示另外 {count} 項",
+  "@calendar_show_more_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendar_observance_medicine_buddha": "藥師佛日",
+  "calendar_observance_guru_rinpoche": "蓮師日",
+  "calendar_observance_dakini": "空行母日",
+  "calendar_observance_losar": "洛薩 · 藏曆新年",
+  "calendar_astrology_yours": "個人星算",
+  "calendar_astrology_general": "當日宜忌與星算",
+  "calendar_astrology_month": "月份：{designation}",
+  "@calendar_astrology_month": {
+    "placeholders": {
+      "designation": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_birth_sign": "生肖",
+  "calendar_tibetan_age": "藏曆年齡",
+  "calendar_birth_mewa": "本命九宮",
+  "calendar_la_rests_at": "魂魄所在位置",
+  "calendar_gu_mig_title": "逢九關卡年",
+  "calendar_gu_mig_body": "——傳統上宜格外謹慎並多修持除障護輪的一年。",
+  "calendar_five_energies": "您的五大運勢",
+  "calendar_energy": "能量",
+  "calendar_this_year": "今年",
+  "calendar_energy_life_force": "壽命（sog）",
+  "calendar_energy_body": "身體（lü）",
+  "calendar_energy_power": "權勢（wangthang）",
+  "calendar_energy_wind_horse": "風馬（lungta）",
+  "calendar_energy_soul": "魂魄（la）",
+  "calendar_rating_very_good": "極佳",
+  "calendar_rating_good": "佳",
+  "calendar_rating_neutral": "平",
+  "calendar_rating_bad": "凶",
+  "calendar_rating_very_bad": "極凶",
+  "calendar_days_of_week": "您的每週曜星日",
+  "calendar_soul_day": "魂魄日",
+  "calendar_life_force_day": "壽命日",
+  "calendar_obstacle_day": "障礙日",
+  "calendar_add_birthday_prompt": "新增您的生日，即可查看生肖、五大運勢與每週曜星日。",
+  "calendar_add_birthday": "新增生日",
+  "calendar_daily_guidance": "每日宜忌指引",
+  "calendar_lunar_mansion": "星宿",
+  "calendar_solar_term": "節氣",
+  "calendar_auspicious_times": "吉時",
+  "calendar_torma_offering": "朵瑪供養",
+  "calendar_empty_vase": "空瓶方位",
+  "calendar_avoid": "忌",
+  "calendar_guidance_naga_day": "龍王日",
+  "calendar_guidance_flag_day": "懸掛風馬旗",
+  "calendar_guidance_fire_ritual": "火供",
+  "calendar_guidance_hair_cutting": "理髮",
+  "calendar_guidance_inauspicious_day": "凶日",
+  "calendar_status_very_auspicious": "大吉",
+  "calendar_status_auspicious": "吉",
+  "calendar_status_neutral": "平",
+  "calendar_status_avoid": "忌",
+  "calendar_status_caution": "宜謹慎",
+  "calendar_status_not_recommended": "不宜",
+  "calendar_guidance_tag": "{type}：{status}",
+  "@calendar_guidance_tag": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "calendar_astrology_unavailable": "此日期的星算資料尚無法使用。",
+  "calendar_birthday_title": "生日",
+  "calendar_birthday_privacy": "只有您能看到自己的生日，此資料僅用於計算您的個人星算。",
+  "calendar_remove_birthday": "移除生日",
+  "calendar_birthday_removed": "已移除生日",
+  "calendar_offline_toast": "您目前處於離線狀態，正在顯示已儲存的日期。",
+  "calendar_load_failed_toast": "無法載入日曆。",
+  "calendar_try_again": "再試一次",
+  "learn_tab_for_you": "為您推薦",
+  "@learn_tab_for_you": {
+    "description": "Learn feed tab: ranked reels from all spaces"
+  },
+  "learn_tab_following": "追蹤中",
+  "@learn_tab_following": {
+    "description": "Learn feed tab: reels from spaces the user joined"
+  },
+  "learn_like": "喜歡",
+  "@learn_like": {
+    "description": "Learn reel rail: like button label for screen readers"
+  },
+  "learn_comments": "留言",
+  "@learn_comments": {
+    "description": "Learn reel rail and comments sheet title"
+  },
+  "learn_save": "儲存",
+  "@learn_save": {
+    "description": "Learn reel rail: save button label"
+  },
+  "learn_saved": "已儲存",
+  "@learn_saved": {
+    "description": "Learn reel rail: save button label once saved"
+  },
+  "learn_share": "分享",
+  "@learn_share": {
+    "description": "Learn reel rail: share button label"
+  },
+  "learn_more_options": "更多選項",
+  "@learn_more_options": {
+    "description": "Learn reel rail: the ••• button, for screen readers"
+  },
+  "learn_caption_more": "更多",
+  "@learn_caption_more": {
+    "description": "Learn reel caption: expands a clipped caption, after an ellipsis"
+  },
+  "learn_join": "加入",
+  "@learn_join": {
+    "description": "Learn reel: join the space that posted the reel"
+  },
+  "learn_open_space": "開啟 {space}",
+  "@learn_open_space": {
+    "description": "Learn reel: screen-reader label for the space avatar and name",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
+  "learn_following_empty_title": "加入修持社群",
+  "@learn_following_empty_title": {
+    "description": "Learn Following tab: empty state title"
+  },
+  "learn_following_empty_body": "您加入的社群所發布的內容會依最新順序顯示於此。",
+  "@learn_following_empty_body": {
+    "description": "Learn Following tab: empty state text"
+  },
+  "learn_discover_spaces": "探索社群",
+  "@learn_discover_spaces": {
+    "description": "Learn Following tab: button to the space list"
+  },
+  "learn_following_guest_title": "登入以追蹤社群",
+  "@learn_following_guest_title": {
+    "description": "Learn Following tab for guests: title"
+  },
+  "learn_following_guest_body": "您加入的社群所發布的短片會顯示於此。",
+  "@learn_following_guest_body": {
+    "description": "Learn Following tab for guests: text"
+  },
+  "learn_sign_in": "登入",
+  "@learn_sign_in": {
+    "description": "Learn Following tab for guests: button"
+  },
+  "learn_feed_empty_title": "尚無可觀看的影片",
+  "@learn_feed_empty_title": {
+    "description": "Learn For you tab: no reels at all"
+  },
+  "learn_feed_empty_body": "修持社群發布的法教短片將會顯示於此。",
+  "@learn_feed_empty_body": {
+    "description": "Learn For you tab: no reels at all, text"
+  },
+  "learn_feed_error": "無法載入法教內容",
+  "@learn_feed_error": {
+    "description": "Learn feed: the first page failed"
+  },
+  "learn_retry": "再試一次",
+  "@learn_retry": {
+    "description": "Learn feed: retry button"
+  },
+  "learn_comments_empty": "尚無留言，成為第一個分享法喜的人吧。",
+  "@learn_comments_empty": {
+    "description": "Learn comments sheet: no comments"
+  },
+  "learn_comments_error": "無法載入留言",
+  "@learn_comments_error": {
+    "description": "Learn comments sheet: load failed"
+  },
+  "learn_comment_delete": "刪除留言",
+  "@learn_comment_delete": {
+    "description": "Learn comments sheet: delete your own comment"
+  },
+  "learn_not_interested": "不感興趣",
+  "@learn_not_interested": {
+    "description": "Learn more sheet: hide this reel and show fewer like it"
+  },
+  "learn_not_interested_done": "系統將減少推薦此類貼文",
+  "@learn_not_interested_done": {
+    "description": "Learn: snackbar after Not interested"
+  },
+  "learn_undo": "復原",
+  "@learn_undo": {
+    "description": "Learn: undo button in a snackbar"
+  },
+  "learn_report": "檢舉",
+  "@learn_report": {
+    "description": "Learn more sheet: report the reel"
+  },
+  "learn_report_sent": "感謝你的回報，社群管理員將會進行審核。",
+  "@learn_report_sent": {
+    "description": "Learn: snackbar after a report is sent"
+  },
+  "learn_auto_advance": "自動播放下一則",
+  "@learn_auto_advance": {
+    "description": "Learn more sheet: setting title"
+  },
+  "learn_auto_advance_body": "播放結束後自動跳至下一則貼文",
+  "@learn_auto_advance_body": {
+    "description": "Learn more sheet: setting subtitle"
+  },
+  "learn_action_failed": "發生錯誤，請再試一次。",
+  "@learn_action_failed": {
+    "description": "Learn: an action (like, save, join, comment) failed"
+  },
+  "learn_image_label": "第 {index} 張圖片，共 {total} 張",
+  "@learn_image_label": {
+    "description": "Learn carousel: screen-reader label for an image with no alt text",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learn_play": "播放",
+  "@learn_play": {
+    "description": "Learn video: screen-reader label of the play button"
+  },
+  "learn_scrub_hint": "拖曳以調整進度 · 長按右側邊緣可 2 倍速播放",
+  "@learn_scrub_hint": {
+    "description": "Learn video, paused: how to seek and speed up"
+  },
+  "learn_speed_2x": "2x",
+  "@learn_speed_2x": {
+    "description": "Learn video: badge while the right edge is held for double speed"
+  },
+  "plan_audio_seek_label": "播放位置",
+  "plan_audio_seek_value": "{position}，共 {duration}"
+}

@@ -13,6 +13,7 @@ import org.pecha.app.core.auth.SecureGuestDeviceKeyStore
 import org.pecha.app.core.auth.SecureSessionTokenStore
 import org.pecha.app.core.auth.SessionTokens
 import org.pecha.app.core.error.NonFatals
+import org.pecha.app.core.l10n.AppLanguageStore
 import org.pecha.app.core.theme.ThemeModeStore
 
 class FlutterSessionMigrationTest {
@@ -37,6 +38,14 @@ class FlutterSessionMigrationTest {
         }
     }
 
+    private class FakeLanguage(var tag: String? = null) : AppLanguageStore {
+        override suspend fun read() = tag
+
+        override suspend fun write(tag: String) {
+            this.tag = tag
+        }
+    }
+
     private class FakeProgress : MigrationProgress {
         override var done = false
         override var attempts = 0
@@ -47,10 +56,11 @@ class FlutterSessionMigrationTest {
     private val values = FakeSecureValues()
     private val prefs = FakeAuthPrefs()
     private val theme = FakeTheme()
+    private val language = FakeLanguage()
     private val progress = FakeProgress()
     private val reported = mutableListOf<String>()
 
-    private fun migration() = FlutterSessionMigration(source, values, "production", prefs, theme, progress, NonFatals { _, where -> reported += where })
+    private fun migration() = FlutterSessionMigration(source, values, "production", prefs, theme, language, progress, NonFatals { _, where -> reported += where })
 
     private val session = """{"access_token":"a","refresh_token":"r","server":"production"}"""
     private val deviceKey = "d".repeat(48)
@@ -59,7 +69,7 @@ class FlutterSessionMigrationTest {
     fun `the session, device key, identity and theme move over`() = runTest {
         source.secure[SecureSessionTokenStore.KEY] = session
         source.secure[SecureGuestDeviceKeyStore.KEY] = deviceKey
-        source.prefs += mapOf("is_guest_mode" to true, "is_guest_account" to true, "current_user_id" to "auth0|x", "theme_mode" to 2L, "unrelated" to "x")
+        source.prefs += mapOf("is_guest_mode" to true, "is_guest_account" to true, "current_user_id" to "auth0|x", "theme_mode" to 2L, "locale" to "zh-Hans", "unrelated" to "x")
         migration().runOnce()
         assertEquals(SessionTokens("a", "r"), SecureSessionTokenStore(values, "production").read())
         assertEquals(deviceKey, values.map[SecureGuestDeviceKeyStore.KEY])
@@ -67,6 +77,7 @@ class FlutterSessionMigrationTest {
         assertEquals("auth0|x", prefs.currentUserId)
         assertFalse("unrelated" in prefs.stored)
         assertEquals(2, theme.index)
+        assertEquals("zh-Hans", language.tag)
         assertTrue(progress.done)
     }
 
@@ -82,11 +93,21 @@ class FlutterSessionMigrationTest {
     fun `native values are never overwritten`() = runTest {
         values.map[SecureSessionTokenStore.KEY] = "native"
         theme.index = 1
+        language.tag = "bo"
         source.secure[SecureSessionTokenStore.KEY] = session
         source.prefs["theme_mode"] = 2L
+        source.prefs["locale"] = "en"
         migration().runOnce()
         assertEquals("native", values.map[SecureSessionTokenStore.KEY])
         assertEquals(1, theme.index)
+        assertEquals("bo", language.tag)
+    }
+
+    @Test
+    fun `a language this app does not offer is not moved`() = runTest {
+        source.prefs["locale"] = "fr"
+        migration().runOnce()
+        assertNull(language.tag)
     }
 
     @Test
