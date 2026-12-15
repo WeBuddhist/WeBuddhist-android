@@ -1,5 +1,6 @@
 package org.pecha.app.core.network
 
+import android.util.Log
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.ConnectException
@@ -8,6 +9,10 @@ import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.TimeZone
 import javax.net.ssl.SSLException
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import okhttp3.Interceptor
 import okhttp3.Response
 import org.pecha.app.core.error.AppException
@@ -15,9 +20,8 @@ import org.pecha.app.core.error.ErrorResponses
 import org.pecha.app.core.error.NetworkException
 
 /**
- * Where the bearer token comes from. Part 2 of the core foundation supplies
- * the real one (refreshing when the token is about to expire); until then
- * [NoTokens] is bound. Flutter: `TokenProvider` / `AuthService.getValidAccessToken`.
+ * Where the bearer token comes from: `AuthService`, which renews it when it
+ * is about to expire. Flutter: `TokenProvider` / `getValidAccessToken`.
  */
 fun interface TokenProvider {
     /** A valid access token, or null for no session. Never throws. */
@@ -26,6 +30,21 @@ fun interface TokenProvider {
 
 object NoTokens : TokenProvider {
     override suspend fun token(): String? = null
+}
+
+/** What the client does when the server refuses a request's identity. Implemented by `AuthService`. */
+interface ReactiveAuth {
+    /** A new token to replay the request with, or null (the session may have ended meanwhile). */
+    suspend fun refreshAfterRejection(): String?
+
+    /** A 403 `GUEST_NOT_ALLOWED`: the app asks the guest to sign in. The request still fails for its caller. */
+    fun guestNotAllowed()
+}
+
+object NoReactiveAuth : ReactiveAuth {
+    override suspend fun refreshAfterRejection(): String? = null
+
+    override fun guestNotAllowed() = Unit
 }
 
 /**
@@ -46,27 +65,66 @@ class TimezoneInterceptor(private val zoneId: () -> String = { TimeZone.getDefau
 }
 
 /**
- * Adds the bearer token on [ProtectedRoutes] (always) and optional routes
- * (when there is a token). Flutter: `AuthInterceptor`.
+ * The bearer, and its renewal when the server refuses it. Flutter:
+ * `AuthInterceptor` plus the auth half of `RetryInterceptor`.
+ *
+ * - Adds the bearer on [ProtectedRoutes] (always) and optional routes (when
+ *   there is a token).
+ * - A 401, or a 403 to a protected or optional request sent *without* a
+ *   bearer (FastAPI's HTTPBearer answers a missing header with 403), gets one
+ *   refresh shared with every other caller, then one replay with the new
+ *   token. A 403 that carried a bearer is a real permissions answer and goes
+ *   to the caller.
+ * - A 403 `GUEST_NOT_ALLOWED` tells [ReactiveAuth.guestNotAllowed] and goes
+ *   to the caller.
+ * - Requests marked [RequestFlags.noAuthRefresh] or [RequestFlags.anonymous]
+ *   get their 401 as it is.
  */
-class AuthInterceptor(private val tokens: TokenProvider) : Interceptor {
+class AuthInterceptor(
+    private val tokens: TokenProvider,
+    private val reactive: ReactiveAuth = NoReactiveAuth,
+) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
+        val flags = request.flags
         val path = ProtectedRoutes.apiPath(request.url.encodedPath)
-        if (request.flags.anonymous || path == null) return chain.proceed(request)
-        val protected = ProtectedRoutes.isProtected(path)
-        if (!protected && !ProtectedRoutes.isOptional(path)) return chain.proceed(request)
+        val routed = path != null && (ProtectedRoutes.isProtected(path) || ProtectedRoutes.isOptional(path))
         // OkHttp runs interceptors on its own threads, so blocking here is fine.
-        val token = runCatching { kotlinx.coroutines.runBlocking { tokens.token() } }.getOrNull()
-        if (token == null) {
-            if (protected) android.util.Log.w(TAG, "No token for protected ${request.method} $path")
-            return chain.proceed(request)
+        val token = if (routed && !flags.anonymous) runBlocking { tokens.token() } else null
+        if (token == null && path != null && ProtectedRoutes.isProtected(path) && !flags.anonymous) {
+            Log.w(TAG, "No token for protected ${request.method} $path")
         }
-        return chain.proceed(request.newBuilder().header("Authorization", "Bearer $token").build())
+        val sent = if (token != null) request.withBearer(token) else request
+        val response = chain.proceed(sent)
+        if (flags.anonymous || flags.noAuthRefresh) return response
+
+        if (response.code == 403 && response.detail() == GUEST_NOT_ALLOWED) {
+            Log.i(TAG, "Guest not allowed: $path")
+            reactive.guestNotAllowed()
+            return response
+        }
+        val authFailure = response.code == 401 || (response.code == 403 && token == null && routed)
+        if (!authFailure) return response
+
+        Log.i(TAG, "Refreshing the token after ${response.code} on ${request.method} ${path ?: request.url.encodedPath}")
+        val fresh = runBlocking { reactive.refreshAfterRejection() } ?: return response
+        response.close()
+        return chain.proceed(request.withBearer(fresh))
     }
 
-    private companion object {
-        const val TAG = "AuthInterceptor"
+    private fun okhttp3.Request.withBearer(token: String) = newBuilder().header("Authorization", "Bearer $token").build()
+
+    /** FastAPI's text `detail`, read without consuming the body the caller gets. */
+    private fun Response.detail(): String? = runCatching {
+        val json = Json.parseToJsonElement(peekBody(16_384).string()) as? JsonObject
+        (json?.get("detail") as? JsonPrimitive)?.takeIf { it.isString }?.content
+    }.getOrNull()
+
+    companion object {
+        private const val TAG = "AuthInterceptor"
+
+        /** `detail` of that 403 (backend `guest_access`). */
+        const val GUEST_NOT_ALLOWED = "GUEST_NOT_ALLOWED"
     }
 }
 
