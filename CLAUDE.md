@@ -271,7 +271,10 @@ features"), with Gradle instead of `flutter`.
 One commit per step, Conventional Commits (`feat(core): ...`), never on
 your own. When a step is done and its checks have run:
 
-1. Stage only that step's files with `git add <paths>`.
+1. Stage only that step's files with `git add <paths>`. `.claude/` (plans,
+   skills, settings) is local and never committed; of Claude's files only
+   `CLAUDE.md`, the project memory shared through the remote, is tracked
+   and goes in a commit when it changes.
 2. Write the proposed message (subject, blank line, short body saying what
    changed and why) to `.local/commit/<branch-with-slashes-as-dashes>.txt`.
 3. Open it with `GIT_EDITOR="zed --wait" git commit -v -e -F <that file>`,
