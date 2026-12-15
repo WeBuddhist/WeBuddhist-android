@@ -23,8 +23,8 @@ Requirements: Android Studio (latest stable) and the JDK and SDK versions
 set in `gradle/libs.versions.toml`.
 
 ```sh
-./gradlew assembleDevDebug
-./gradlew testDevDebugUnitTest
+./gradlew assembleDebug
+./gradlew testDebugUnitTest
 ```
 
 Local secrets, none of which are committed:
@@ -32,37 +32,28 @@ Local secrets, none of which are committed:
 | File | Holds |
 |---|---|
 | `local.properties` | SDK path, `airbridge.app.name`, `airbridge.app.token` |
-| `key.properties` | release signing per flavor (`dev.storeFile`, …) |
-| `app/google-services.json` per flavor | Firebase config |
+| `key.properties` | release signing, the `prod.` entries of the Flutter app's file (`prod.storeFile`, …) |
+| `env/<env>.properties` | backend URLs and keys per environment (`dev`, `staging`, `prod`) |
 
 Ask the team for the values.
 
-## Flavors
+## One app, three backends
 
-| Flavor | applicationId | Backend |
-|---|---|---|
-| `dev` | `org.pecha.app.dev` | dev |
-| `staging` | `org.pecha.app.staging` | staging |
-| `prod` | `org.pecha.app` | production |
-
-The three flavors install side by side. A native build and a Flutter build
-of the **same** flavor share an ID and signing key, so installing one
-replaces the other, the same way the Play update will for users. Use this
-to test the Hive-to-Room data migration.
-
-### Choosing the backend separately
-
-The day-to-day setup, the same as the Flutter app's
-`flutter run --flavor prod -t lib/main_dev.dart`, is the **prod** flavor
-(installed as `org.pecha.app`) talking to the **dev** backend:
+There is one app, `org.pecha.app` ("WeBuddhist"); there are no flavors.
+Debug builds talk to the **dev** backend and release builds to **prod**.
+To pick another for one build:
 
 ```sh
-./gradlew installProdDebug -PwbEnv=dev
+./gradlew installDebug -PwbEnv=staging
 ```
 
-To make that the default, including runs from Android Studio, add
-`wb.env=dev` to `local.properties`. Accepted values are `dev`, `staging` and
-`prod`. Without it, each flavor uses its own backend.
+To make it the default, including runs from Android Studio, add
+`wb.env=staging` to `local.properties`. Accepted values are `dev`,
+`staging` and `prod`.
+
+Every install replaces the WeBuddhist on the phone, Flutter or native, the
+same way the Play update will for users. Use this to test the move-over of
+the Flutter app's data.
 
 ## Structure
 

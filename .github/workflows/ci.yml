@@ -33,4 +33,4 @@ jobs:
       # Commits from Windows can drop the executable bit
       - run: chmod +x gradlew
       - name: Build, test, lint (dev debug)
-        run: ./gradlew assembleDevDebug testDevDebugUnitTest lintDevDebug
+        run: ./gradlew assembleDebug testDebugUnitTest lintDebug
