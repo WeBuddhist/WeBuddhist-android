@@ -1,0 +1,32 @@
+package org.pecha.app.debug
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.statusBarsPadding
+import org.pecha.app.core.auth.SignInHost
+import org.pecha.app.core.theme.ThemeMode
+
+/** Debug builds only: the theme preview and the auth screen, side by side in tabs. */
+@Composable
+fun DebugScreens(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, host: SignInHost) {
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    Column(Modifier.fillMaxSize()) {
+        PrimaryTabRow(selectedTabIndex = tab, modifier = Modifier.statusBarsPadding()) {
+            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Theme") })
+            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Auth") })
+        }
+        when (tab) {
+            0 -> ThemePreviewScreen(themeMode = themeMode, onThemeMode = onThemeMode)
+            else -> AuthDebugScreen(host = host)
+        }
+    }
+}

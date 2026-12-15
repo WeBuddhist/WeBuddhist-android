@@ -5,4 +5,14 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+
+    <!--
+      Launch theme: the system splash (core-splashscreen, all API levels) in the
+      page colour, held until the session is restored; then Theme.WeBuddhist.
+    -->
+    <style name="Theme.WeBuddhist.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/wb_page_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/launcher_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.WeBuddhist</item>
+    </style>
 </resources>

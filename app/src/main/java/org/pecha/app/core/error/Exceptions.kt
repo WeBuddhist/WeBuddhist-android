@@ -14,7 +14,8 @@ sealed class AppException(override val message: String) : IOException(message)
 
 class NetworkException(message: String) : AppException(message)
 
-class ServerException(message: String) : AppException(message)
+/** [statusCode]: the HTTP status, when the server answered (5xx or an unexpected one). */
+class ServerException(message: String, val statusCode: Int? = null) : AppException(message)
 
 class CacheException(message: String) : AppException(message)
 
