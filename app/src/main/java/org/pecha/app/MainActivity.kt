@@ -32,6 +32,8 @@ import org.pecha.app.core.theme.ThemeMode
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
 import org.pecha.app.core.theme.wb
+import org.pecha.app.core.l10n.L10nController
+import org.pecha.app.core.l10n.ProvideL10n
 import org.pecha.app.debug.DebugScreens
 import org.pecha.app.feature.auth.data.ActivityHost
 import org.pecha.app.feature.auth.domain.AuthController
@@ -44,36 +46,53 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var authController: AuthController
 
+    @Inject lateinit var l10n: L10nController
+
     private var themeLoaded by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // The system splash stays up until the session is restored and the
-        // saved theme is read, so the first frame is the right screen in the
-        // right colours (Flutter awaits both before runApp too).
+        // saved theme and language are read, so the first frame is the right
+        // screen in the right colours and words (Flutter awaits these before
+        // runApp too).
         installSplashScreen().setKeepOnScreenCondition { !themeLoaded || !authController.ready.value }
         super.onCreate(savedInstanceState)
         lifecycleScope.launch {
-            // The first launch after the update moves the Flutter theme over:
-            // read it after that.
+            // The first launch after the update moves the Flutter theme and
+            // language over: read them after that.
             auth.initialize()
             theme.ensureInitialized()
+            l10n.ensureInitialized()
             themeLoaded = true
         }
         setContent {
-            val mode by theme.mode.collectAsState()
-            val dark = mode.isDark(isSystemInDarkTheme())
-            LaunchedEffect(dark) { applySystemBars(dark) }
-            if (BuildConfig.DEBUG) {
-                DebugScreens(themeMode = mode, onThemeMode = theme::setTheme, host = remember { ActivityHost(this) })
-            } else {
-                Placeholder(mode)
-            }
+            val language by l10n.language.collectAsState()
+            val strings by l10n.strings.collectAsState()
+            ProvideL10n(language, strings) { Content() }
+        }
+    }
+
+    @Composable
+    private fun Content() {
+        val mode by theme.mode.collectAsState()
+        val dark = mode.isDark(isSystemInDarkTheme())
+        LaunchedEffect(dark) { applySystemBars(dark) }
+        if (BuildConfig.DEBUG) {
+            DebugScreens(
+                themeMode = mode,
+                onThemeMode = theme::setTheme,
+                onLanguage = l10n::setLanguage,
+                host = remember { ActivityHost(this) },
+            )
+        } else {
+            Placeholder(mode)
         }
     }
 
     override fun onStart() {
         super.onStart()
         authController.resume()
+        l10n.onForeground()
     }
 
     /** Status and navigation bar icons follow the in-app theme, not the phone's. */

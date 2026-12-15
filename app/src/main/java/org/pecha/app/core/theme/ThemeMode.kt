@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -105,7 +106,9 @@ class ThemeModeController(
     private val _mode = MutableStateFlow(ThemeMode.System)
     val mode: StateFlow<ThemeMode> = _mode.asStateFlow()
 
-    private val loaded: Deferred<Unit> = scope.async(loadDispatcher) {
+    // Lazy: read when startup asks, after the Flutter move-over has copied
+    // the Flutter theme, not as soon as this is created.
+    private val loaded: Deferred<Unit> = scope.async(loadDispatcher, start = CoroutineStart.LAZY) {
         val saved = try {
             ThemeMode.fromIndex(store.read())
         } catch (_: Exception) {
@@ -116,7 +119,7 @@ class ThemeModeController(
         applyNative(_mode.value)
     }
 
-    /** Completes once the saved mode has been read. */
+    /** Reads the saved mode (once); completes when it is read. */
     suspend fun ensureInitialized() = loaded.await()
 
     fun setTheme(mode: ThemeMode) {

@@ -26,11 +26,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,7 +38,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.pecha.app.core.l10n.AppLanguages
+import org.pecha.app.core.l10n.LocalWbStrings
+import org.pecha.app.core.l10n.WbFormat
 import org.pecha.app.core.l10n.toTibetanDigits
+import org.pecha.app.core.ui.icons.Ph
+import org.pecha.app.core.ui.icons.PhWeight
+import org.pecha.app.core.ui.icons.PhosphorIcon
 import org.pecha.app.core.theme.AppColors
 import org.pecha.app.core.theme.LocalWbLanguage
 import org.pecha.app.core.theme.ThemeMode
@@ -57,13 +63,14 @@ import org.pecha.app.core.theme.withTibetanMetrics
 /**
  * Debug-only screen to check the theme on a phone against the Flutter app:
  * palette, type scale, fonts per language, Tibetan line boxes, components.
- * The language chips switch fonts without changing the phone's locale.
+ * The language chips switch the app language (saved, as the real setting
+ * will be), which also switches the fonts and the strings shown below.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ThemePreviewScreen(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit) {
-    var language by rememberSaveable { mutableStateOf("bo") }
-    WeBuddhistTheme(themeMode = themeMode, languageTag = language) {
+fun ThemePreviewScreen(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onLanguage: (String) -> Unit) {
+    val language = LocalWbLanguage.current ?: AppLanguages.DEFAULT
+    WeBuddhistTheme(themeMode = themeMode) {
         Scaffold(
             containerColor = MaterialTheme.wb.pageBackground,
             topBar = {
@@ -82,7 +89,10 @@ fun ThemePreviewScreen(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Choices(ThemeMode.entries.map { it.name }, themeMode.name) { onThemeMode(ThemeMode.valueOf(it)) }
-                Choices(LANGUAGES, language) { language = it }
+                Choices(AppLanguages.ALL, language, onLanguage)
+                StringsSample()
+                PlatformFormats()
+                Icons()
                 Palette()
                 TypeScale()
                 TibetanBoxes()
@@ -96,8 +106,6 @@ fun ThemePreviewScreen(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit) {
         }
     }
 }
-
-private val LANGUAGES = listOf("bo", "en", "zh", "zh-Hans", "hi", "my")
 
 private const val TIBETAN = "སྐྱབས་འགྲོ་སེམས་བསྐྱེད། བསྒྲུབས་པའི་རྒྱལ་བ། ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ། ཐུགས་རྗེ་ཆེན་པོ།"
 private val SAMPLES = listOf(
@@ -228,4 +236,37 @@ private fun Components() = Section("Components") {
     }
     var text by remember { mutableStateOf("") }
     WbTextField(value = text, onValueChange = { text = it }, placeholder = label, modifier = Modifier.fillMaxWidth())
+}
+
+/** Strings in the app language: plain, with a placeholder, and a plural at 0, 1 and 5. */
+@Composable
+private fun StringsSample() = Section("Strings (${LocalWbStrings.current.lookup.language})") {
+    val s = LocalWbStrings.current
+    Text(s.continueWithGoogle)
+    Text(s.mala_my_total("108"))
+    listOf(0, 1, 5).forEach { Text("$it → ${s.mala_rounds_count(it)}") }
+}
+
+/** Dates, times and numbers as the app formats them ([WbFormat]), per language. */
+@Composable
+private fun PlatformFormats() = Section("Formats") {
+    val date = java.util.Date(1_797_000_000_000L)
+    AppLanguages.ALL.forEach { tag ->
+        Text(
+            "$tag | ${WbFormat.number(1_234_567.5, tag)} | ${WbFormat.date(date, tag)} | ${WbFormat.time(date, tag)}",
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+/** Phosphor through the same font files as Flutter, in the three weights the app uses. */
+@Composable
+private fun Icons() = Section("Phosphor icons") {
+    val icons = listOf(Ph.house, Ph.bookOpen, Ph.user, Ph.gear, Ph.bell, Ph.heart, Ph.magnifyingGlass, Ph.chatCircle, Ph.caretRight)
+    PhWeight.entries.forEach { weight ->
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(weight.name, Modifier.width(64.dp), style = MaterialTheme.typography.labelSmall)
+            icons.forEach { PhosphorIcon(it, contentDescription = null, weight = weight) }
+        }
+    }
 }

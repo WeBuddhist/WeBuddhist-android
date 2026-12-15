@@ -36,6 +36,16 @@ class ThemeModeControllerTest {
     }
 
     @Test
+    fun `nothing is read before ensureInitialized, so the Flutter theme moved at startup is found`() = runTest {
+        val store = FakeStore()
+        val c = controller(store)
+        testScheduler.advanceUntilIdle()
+        store.value = ThemeMode.Dark.ordinal // the move-over writes it after the controller exists
+        c.ensureInitialized()
+        assertEquals(ThemeMode.Dark, c.mode.value)
+    }
+
+    @Test
     fun `stays on system with nothing saved`() = runTest {
         val c = controller(FakeStore())
         c.ensureInitialized()

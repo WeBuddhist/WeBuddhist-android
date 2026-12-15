@@ -11,8 +11,8 @@ import androidx.core.os.ConfigurationCompat
 
 /**
  * The app's language as a BCP 47 tag (`bo`, `zh-Hans`). Text helpers read it
- * to pick fonts and Tibetan line heights. Until the l10n layer lands it is
- * the phone's locale.
+ * to pick fonts and Tibetan line heights. `ProvideL10n` sets it from the
+ * app language; outside it (previews) the theme uses the phone's locale.
  */
 val LocalWbLanguage = staticCompositionLocalOf<String?> { null }
 
@@ -24,7 +24,7 @@ val LocalWbLanguage = staticCompositionLocalOf<String?> { null }
 @Composable
 fun WeBuddhistTheme(
     themeMode: ThemeMode = ThemeMode.System,
-    languageTag: String? = ConfigurationCompat.getLocales(LocalConfiguration.current)[0]?.toLanguageTag(),
+    languageTag: String? = LocalWbLanguage.current ?: ConfigurationCompat.getLocales(LocalConfiguration.current)[0]?.toLanguageTag(),
     content: @Composable () -> Unit,
 ) {
     val dark = themeMode.isDark(isSystemInDarkTheme())
