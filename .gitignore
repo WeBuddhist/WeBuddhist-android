@@ -20,3 +20,6 @@ env/*.properties
 
 # Claude Code: settings.json is shared, personal settings stay local
 .claude/settings.local.json
+
+# Drafts opened in Zed by Claude (commit messages, PR bodies, issue cards)
+.local/
