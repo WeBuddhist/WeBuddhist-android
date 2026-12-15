@@ -27,6 +27,8 @@ import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
 import org.pecha.app.core.l10n.L10nController
+import org.pecha.app.core.navigation.SlotContent
+import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.l10n.ProvideL10n
 import org.pecha.app.debug.DebugScreens
 import org.pecha.app.feature.auth.data.ActivityHost
@@ -53,6 +55,8 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var config: AppConfig
 
     @Inject lateinit var deepLinks: DeepLinks
+
+    @Inject lateinit var slotContents: Map<String, @JvmSuppressWildcards SlotContent<*>>
 
     private var themeLoaded by mutableStateOf(false)
 
@@ -101,6 +105,7 @@ class MainActivity : ComponentActivity() {
                 host = host,
                 signOut = { authController.logout() },
                 deepLinks = deepLinks,
+                slots = Slots(slotContents),
                 learnEnabled = config.learnTabEnabled,
                 debug = config.debug,
                 debugScreens = if (config.debug) {

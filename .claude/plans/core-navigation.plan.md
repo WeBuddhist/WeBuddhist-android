@@ -50,6 +50,11 @@ OpenAPI spec, deliberate changes listed.
 
 One commit each, in that order, as described in the issue.
 
+- Slots (new: Flutter widgets import across features freely): `Slot<P>`
+  declared in `AppSlots`, `SlotContent<P>` filled from the owning feature's
+  Hilt module (`@IntoMap @StringKey`), drawn with `SlotHost`; an unfilled
+  slot draws nothing. `AppSlots` is empty until a port needs one.
+
 ## Deliberate changes from Flutter
 
 - Step 1: none (structure only).

@@ -38,6 +38,8 @@ import org.pecha.app.core.navigation.AppRoutes
 import org.pecha.app.core.navigation.GuardState
 import org.pecha.app.core.navigation.LocalAppNavigator
 import org.pecha.app.core.navigation.LocalSignInPrompt
+import org.pecha.app.core.navigation.LocalSlots
+import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.navigation.RouteGuard
 import org.pecha.app.core.navigation.appRoutes
 import org.pecha.app.core.navigation.navRouteOf
@@ -69,6 +71,8 @@ class AppDeps(
     val signOut: suspend () -> Unit,
     /** Links from outside the app, opened once it is off the splash. */
     val deepLinks: DeepLinks,
+    /** What features draw in each other's screens. */
+    val slots: Slots,
     val learnEnabled: Boolean,
     /** Debug builds: the placeholders' guard checks and shortcuts. */
     val debug: Boolean,
@@ -145,7 +149,7 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
     val offSplash = current != null && current.pattern != AppRoutes.SPLASH
     LaunchedEffect(offSplash) { deps.deepLinks.setReady(offSplash) }
 
-    CompositionLocalProvider(LocalSignInUi provides signInUi, LocalSignInPrompt provides signInUi, LocalAppNavigator provides navigator) {
+    CompositionLocalProvider(LocalSignInUi provides signInUi, LocalSignInPrompt provides signInUi, LocalAppNavigator provides navigator, LocalSlots provides deps.slots) {
         Scaffold(
             containerColor = MaterialTheme.wb.pageBackground,
             snackbarHost = { SnackbarHost(snackbar) { WbSnackbar(it) } },

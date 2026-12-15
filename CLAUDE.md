@@ -97,8 +97,11 @@ build-logic/         convention plugins: wb.android.library, .compose, wb.hilt, 
   placeholder.
 - Imports only go downward: a feature depends on `:core:*`, never on another
   feature (`checkModuleGraph` fails the build). To reach another feature,
-  navigate to its `AppRoutes` location with `LocalAppNavigator`, or use a
-  core API such as `LocalSignInPrompt`.
+  navigate to its `AppRoutes` location with `LocalAppNavigator`; to show
+  its widget inside another feature's screen, declare a `Slot` in
+  `AppSlots` (`:core:navigation/Slots.kt`), fill it from the owning
+  feature's Hilt module and draw it with `SlotHost`; or use a core API such
+  as `LocalSignInPrompt`.
 - Library modules never read `:app`'s `BuildConfig`; inject `AppConfig`.
 - Fakes shared by several modules' tests live in `:core:testing`
   (`testImplementation` only).
