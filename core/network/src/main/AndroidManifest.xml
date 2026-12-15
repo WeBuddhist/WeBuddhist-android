@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Going back online re-runs the session restore (AndroidConnectivity). -->
+    <!-- AndroidConnectivity: going back online re-runs the session restore and the traditions load. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
 </manifest>

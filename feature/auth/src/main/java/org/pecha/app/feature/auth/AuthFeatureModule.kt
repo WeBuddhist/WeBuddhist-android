@@ -16,7 +16,7 @@ import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.di.AppScope
 import org.pecha.app.core.network.ApiV1
 import org.pecha.app.feature.auth.data.AccountApi
-import org.pecha.app.feature.auth.data.AndroidConnectivity
+import org.pecha.app.core.network.AndroidConnectivity
 import org.pecha.app.feature.auth.data.ApiAccountDeleter
 import org.pecha.app.feature.auth.data.ApiCustomTokenSource
 import org.pecha.app.feature.auth.data.FirebaseAuthGatewayImpl

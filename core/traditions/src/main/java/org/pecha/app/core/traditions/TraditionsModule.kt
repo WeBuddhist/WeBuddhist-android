@@ -16,8 +16,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.di.AppScope
+import org.pecha.app.core.network.AndroidConnectivity
 import org.pecha.app.core.network.ApiV1
-import org.pecha.app.feature.auth.data.AndroidConnectivity
 import retrofit2.Retrofit
 
 private val Context.traditionsDataStore: DataStore<Preferences> by preferencesDataStore(name = "traditions_cache")

@@ -154,6 +154,7 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:deeplink"))
     implementation(project(":core:share"))
+    implementation(project(":core:traditions"))
     implementation(project(":feature:auth"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:home"))

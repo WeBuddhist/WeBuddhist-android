@@ -39,6 +39,7 @@ include(":core:ui")
 include(":core:navigation")
 include(":core:deeplink")
 include(":core:share")
+include(":core:traditions")
 include(":core:testing")
 
 // Features: one module per Flutter slice (lib/features/<name>).

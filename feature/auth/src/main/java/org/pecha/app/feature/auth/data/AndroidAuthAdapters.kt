@@ -1,26 +1,17 @@
 package org.pecha.app.feature.auth.data
 
 import android.content.Context
-import android.net.ConnectivityManager
-import android.net.Network
-import android.net.NetworkCapabilities
-import android.net.NetworkRequest
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.flow.filter
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import org.pecha.app.core.error.ServerException
 import org.pecha.app.feature.auth.domain.AccountDeleter
-import org.pecha.app.feature.auth.domain.Connectivity
 import org.pecha.app.feature.auth.domain.CustomToken
 import org.pecha.app.feature.auth.domain.CustomTokenSource
 import org.pecha.app.feature.auth.domain.FirebaseAuthGateway
@@ -70,26 +61,3 @@ class ApiAccountDeleter(private val api: AccountApi) : AccountDeleter {
     }
 }
 
-/** Offline → online transitions, from the system's network callbacks. */
-class AndroidConnectivity(context: Context) : Connectivity {
-    private val manager = context.applicationContext.getSystemService(ConnectivityManager::class.java)
-
-    private fun isOnline(): Boolean {
-        val caps = manager?.getNetworkCapabilities(manager.activeNetwork) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-    }
-
-    override fun backOnline(): Flow<Unit> {
-        val manager = manager ?: return emptyFlow()
-        return callbackFlow {
-            val callback = object : ConnectivityManager.NetworkCallback() {
-                override fun onAvailable(network: Network) { trySend(isOnline()) }
-                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) { trySend(isOnline()) }
-                override fun onLost(network: Network) { trySend(isOnline()) }
-            }
-            trySend(isOnline())
-            manager.registerNetworkCallback(NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), callback)
-            awaitClose { manager.unregisterNetworkCallback(callback) }
-        }.distinctUntilChanged().drop(1).filter { it }.map { }
-    }
-}

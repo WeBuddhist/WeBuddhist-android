@@ -18,17 +18,12 @@ import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.auth.SessionState
 import org.pecha.app.core.error.Outcome
 import org.pecha.app.core.error.outcome
+import org.pecha.app.core.network.Connectivity
 
 /** Work a feature must do while the session still works, before it ends: send what is pending, unregister push. */
 fun interface SignOutHook {
     /** [accountDeleted]: the account is gone, so there is nothing to send; clear what belongs to it. */
     suspend fun beforeSignOut(accountDeleted: Boolean)
-}
-
-/** Says when the device comes back online. */
-fun interface Connectivity {
-    /** Emits each time the device goes from offline to online. */
-    fun backOnline(): Flow<Unit>
 }
 
 /** Deletes the signed-in account on the backend (`DELETE /users/info`); throws on failure. */
