@@ -76,6 +76,7 @@ the first feature needs them, not up front.
 ./gradlew installDebug                # replaces WeBuddhist on the phone
 ./gradlew testDebugUnitTest           # unit tests
 ./gradlew lintDebug                   # Android lint
+./gradlew checkModuleGraph            # features depend only on core
 ```
 
 ## Architecture
@@ -83,10 +84,24 @@ the first feature needs them, not up front.
 Modules mirror the Flutter feature slices so a port can be traced 1:1:
 
 ```
-app/                 single activity, navigation graph, DI root
-core/<area>/         network, auth, l10n, theme, storage, realtime, audio, notifications
+app/                 single activity, NavHost, bottom bar, AppConfig from BuildConfig, debug screens
+core/<area>/         common, network, auth, migration, theme, l10n, ui, navigation, testing
 feature/<feature>/   data (API + DTOs + repository), domain, ui (screens, ViewModels)
+build-logic/         convention plugins: wb.android.library, .compose, wb.hilt, wb.android.feature
 ```
+
+- One Gradle module per feature, named after the Flutter slice
+  (`lib/features/more` → `:feature:more`), each with its own Hilt `@Module`
+  and graph, `fun FeatureRoutes.<feature>Graph()`, that claims its
+  `AppRoutes` patterns with `screen(...)`. Unclaimed routes show a
+  placeholder.
+- Imports only go downward: a feature depends on `:core:*`, never on another
+  feature (`checkModuleGraph` fails the build). To reach another feature,
+  navigate to its `AppRoutes` location with `LocalAppNavigator`, or use a
+  core API such as `LocalSignInPrompt`.
+- Library modules never read `:app`'s `BuildConfig`; inject `AppConfig`.
+- Fakes shared by several modules' tests live in `:core:testing`
+  (`testImplementation` only).
 
 Conventions carried over from the Flutter app:
 

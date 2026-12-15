@@ -20,6 +20,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.pecha.app.core.auth.AuthService
+import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
 import org.pecha.app.core.l10n.L10nController
@@ -45,6 +46,8 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var signIn: SignInController
 
     @Inject lateinit var onboarding: OnboardingStatus
+
+    @Inject lateinit var config: AppConfig
 
     private var themeLoaded by mutableStateOf(false)
 
@@ -89,8 +92,9 @@ class MainActivity : ComponentActivity() {
                 onboarding = onboarding,
                 host = host,
                 signOut = { authController.logout() },
-                learnEnabled = BuildConfig.LEARN_TAB_ENABLED.equals("true", ignoreCase = true),
-                debugScreens = if (BuildConfig.DEBUG) {
+                learnEnabled = config.learnTabEnabled,
+                debug = config.debug,
+                debugScreens = if (config.debug) {
                     {
                         val current by theme.mode.collectAsState()
                         WeBuddhistTheme(themeMode = current) {

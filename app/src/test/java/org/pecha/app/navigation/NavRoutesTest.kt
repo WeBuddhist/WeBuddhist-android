@@ -6,6 +6,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.pecha.app.core.auth.SessionState
+import org.pecha.app.core.navigation.navPathOf
+import org.pecha.app.core.navigation.navRouteOf
 import org.pecha.app.feature.onboarding.domain.Onboarding
 
 class NavRoutesTest {

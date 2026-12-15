@@ -36,7 +36,7 @@ python tool/patch_tibetan_font_metrics.py \
 
 ## Android notes
 
-In this repo the files live in `app/src/main/res/font/` under Android
+In this repo the files live in `core/theme/src/main/res/font/` under Android
 resource names: `noto_serif_tibetan_wb_{regular,medium,semibold,bold}.ttf`,
 `wb_tibetan_content.ttf`, `wb_tibetan_uchen.ttf`. The table above and the
 rebuild command describe the Flutter repo, where they were made.

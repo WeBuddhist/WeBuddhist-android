@@ -240,7 +240,7 @@ private fun Components() = Section("Components") {
 
 /** Strings in the app language: plain, with a placeholder, and a plural at 0, 1 and 5. */
 @Composable
-private fun StringsSample() = Section("Strings (${LocalWbStrings.current.lookup.language})") {
+private fun StringsSample() = Section("Strings (${LocalWbStrings.current.stringsLanguage})") {
     val s = LocalWbStrings.current
     Text(s.continueWithGoogle)
     Text(s.mala_my_total("108"))
