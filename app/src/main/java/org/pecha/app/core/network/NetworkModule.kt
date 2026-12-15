@@ -25,8 +25,8 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
  * HTTP clients, ported from Flutter `core_providers.dart` / `dio_client.dart`.
  *
  * - **API** (`BASE_API_URL`, `/api/v1`, and its `/api/v2` twin): one OkHttp
- *   client; interceptors from outermost: errors → timezone → auth → network
- *   retry → logging. 30 s timeouts.
+ *   client; interceptors from outermost: errors → timezone → auth (bearer,
+ *   refresh and replay) → network retry → logging. 30 s timeouts.
  * - **Library** (`LIBRARY_API_URL`): `X-API-Key`, no auth, no retry.
  *
  * The GET cache Flutter's `CacheInterceptor` adds is not ported yet (see
@@ -49,17 +49,13 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun tokenProvider(): TokenProvider = NoTokens
-
-    @Provides
-    @Singleton
-    fun apiClient(tokens: TokenProvider): OkHttpClient = OkHttpClient.Builder()
+    fun apiClient(tokens: TokenProvider, reactive: ReactiveAuth): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .writeTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .addInterceptor(ErrorInterceptor())
         .addInterceptor(TimezoneInterceptor())
-        .addInterceptor(AuthInterceptor(tokens))
+        .addInterceptor(AuthInterceptor(tokens, reactive))
         .addInterceptor(NetworkRetryInterceptor())
         .addInterceptor(logging())
         .build()
@@ -104,14 +100,14 @@ object NetworkModule {
         return v1.removeSuffix("/api/v1") + "/api/v2/"
     }
 
-    private fun retrofit(base: String, client: OkHttpClient, json: Json): Retrofit = Retrofit.Builder()
+    internal fun retrofit(base: String, client: OkHttpClient, json: Json): Retrofit = Retrofit.Builder()
         .baseUrl(base.trimEnd('/') + "/")
         .client(client)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
 
     /** Method, path, status and time in debug builds; tokens and keys masked. Nothing in release. */
-    private fun logging() = HttpLoggingInterceptor().apply {
+    internal fun logging() = HttpLoggingInterceptor().apply {
         level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC else HttpLoggingInterceptor.Level.NONE
         redactHeader("Authorization")
         redactHeader("X-API-Key")

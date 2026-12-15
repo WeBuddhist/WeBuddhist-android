@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
+import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.theme.ThemeMode
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
@@ -32,11 +33,18 @@ import org.pecha.app.debug.ThemePreviewScreen
 class MainActivity : ComponentActivity() {
     @Inject lateinit var theme: ThemeModeController
 
+    @Inject lateinit var auth: AuthService
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // One small DataStore read, so the first frame already uses the saved
-        // theme rather than the phone's (Flutter awaits it in main() too).
-        runBlocking { theme.ensureInitialized() }
+        // Before the first frame: the first launch after the update moves the
+        // Flutter session and theme over (the theme read needs it done), then
+        // one small DataStore read so the first frame uses the saved theme.
+        // Later launches only read a flag. Proper startup comes with part 3.
+        runBlocking {
+            auth.initialize()
+            theme.ensureInitialized()
+        }
         setContent {
             val mode by theme.mode.collectAsState()
             val dark = mode.isDark(isSystemInDarkTheme())

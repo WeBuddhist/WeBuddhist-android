@@ -25,10 +25,26 @@ class InterceptorsTest {
 
     @After fun stop() = server.close()
 
-    private fun client(tokens: TokenProvider = TokenProvider { "tok" }, vararg inner: Interceptor) = OkHttpClient.Builder()
+    /** Refreshes to [fresh] (or fails with null), counting calls. */
+    private class FakeReactive(val fresh: String?) : ReactiveAuth {
+        var refreshes = 0
+        var guestNotAllowed = 0
+
+        override suspend fun refreshAfterRejection(): String? = fresh.also { refreshes++ }
+
+        override fun guestNotAllowed() {
+            guestNotAllowed++
+        }
+    }
+
+    private fun client(
+        tokens: TokenProvider = TokenProvider { "tok" },
+        vararg inner: Interceptor,
+        reactive: ReactiveAuth = NoReactiveAuth,
+    ) = OkHttpClient.Builder()
         .addInterceptor(ErrorInterceptor())
         .addInterceptor(TimezoneInterceptor { "Asia/Kolkata" })
-        .addInterceptor(AuthInterceptor(tokens))
+        .addInterceptor(AuthInterceptor(tokens, reactive))
         .addInterceptor(NetworkRetryInterceptor(sleep = {}))
         .apply { inner.forEach { addInterceptor(it) } }
         .build()
@@ -122,6 +138,72 @@ class InterceptorsTest {
         assertThrows(org.pecha.app.core.error.ServerException::class.java) { get(client(inner = arrayOf(counter)), "/api/v1/poems") }
         assertEquals(1, counter.calls)
         assertTrue(server.requestCount == 1)
+    }
+
+    private fun status(code: Int, body: String = "{}") = server.enqueue(MockResponse.Builder().code(code).body(body).build())
+
+    @Test
+    fun `a 401 gets one refresh and a replay with the new token`() {
+        status(401); ok()
+        val reactive = FakeReactive("fresh")
+        get(client(reactive = reactive), "/api/v1/users/me")
+        assertEquals("Bearer tok", server.takeRequest().headers["Authorization"])
+        assertEquals("Bearer fresh", server.takeRequest().headers["Authorization"])
+        assertEquals(1, reactive.refreshes)
+    }
+
+    @Test
+    fun `a failed refresh hands the 401 to the caller`() {
+        status(401)
+        val reactive = FakeReactive(null)
+        assertThrows(org.pecha.app.core.error.AuthenticationException::class.java) {
+            get(client(reactive = reactive), "/api/v1/users/me")
+        }
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
+    fun `a bare 403 on a protected route is treated as a missing token`() {
+        status(403); ok()
+        val reactive = FakeReactive("fresh")
+        get(client(tokens = NoTokens, reactive = reactive), "/api/v1/users/me")
+        assertNull(server.takeRequest().headers["Authorization"])
+        assertEquals("Bearer fresh", server.takeRequest().headers["Authorization"])
+    }
+
+    @Test
+    fun `a 403 that carried a bearer, or on a public route, is a real refusal`() {
+        status(403); status(403)
+        val reactive = FakeReactive("fresh")
+        assertThrows(org.pecha.app.core.error.AuthorizationException::class.java) { get(client(reactive = reactive), "/api/v1/users/me") }
+        assertThrows(org.pecha.app.core.error.AuthorizationException::class.java) {
+            get(client(tokens = NoTokens, reactive = reactive), "/api/v1/poems/p1")
+        }
+        assertEquals(0, reactive.refreshes)
+    }
+
+    @Test
+    fun `GUEST_NOT_ALLOWED tells the app, and the caller still gets the 403 with its code`() {
+        status(403, """{"detail":"GUEST_NOT_ALLOWED"}""")
+        val reactive = FakeReactive("fresh")
+        val e = assertThrows(org.pecha.app.core.error.AuthorizationException::class.java) {
+            get(client(reactive = reactive), "/api/v1/chat/rooms")
+        }
+        assertEquals("GUEST_NOT_ALLOWED", e.code)
+        assertEquals(1 to 0, reactive.guestNotAllowed to reactive.refreshes)
+    }
+
+    @Test
+    fun `no_auth_refresh and anonymous requests get their 401 as it is`() {
+        status(401); status(401)
+        val reactive = FakeReactive("fresh")
+        assertThrows(org.pecha.app.core.error.AuthenticationException::class.java) {
+            get(client(reactive = reactive), "/api/v1/users/me", RequestFlags(noAuthRefresh = true))
+        }
+        assertThrows(org.pecha.app.core.error.AuthenticationException::class.java) {
+            get(client(reactive = reactive), "/api/v1/users/me", RequestFlags(anonymous = true))
+        }
+        assertEquals(0, reactive.refreshes)
     }
 
     @Test
