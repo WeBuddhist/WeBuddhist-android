@@ -1,5 +1,6 @@
 package org.pecha.app
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,11 +21,18 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.pecha.app.core.auth.AuthService
+import org.pecha.app.core.deeplink.AirbridgeLinks
+import org.pecha.app.core.deeplink.DeepLinks
+import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
 import org.pecha.app.core.l10n.L10nController
+import org.pecha.app.core.navigation.SlotContent
+import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.l10n.ProvideL10n
 import org.pecha.app.debug.DebugScreens
+import org.pecha.app.update.ForceUpdate
+import org.pecha.app.update.ForceUpdateGate
 import org.pecha.app.feature.auth.data.ActivityHost
 import org.pecha.app.feature.auth.domain.AuthController
 import org.pecha.app.feature.auth.domain.SignInController
@@ -46,6 +54,18 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var onboarding: OnboardingStatus
 
+    @Inject lateinit var config: AppConfig
+
+    /** The current intent's link went to [deepLinks] and the Airbridge SDK; kept across recreation. */
+    private var intentHandled = false
+
+    /** Blocks the app while Play has a newer version (release builds). */
+    private lateinit var forceUpdate: ForceUpdate
+
+    @Inject lateinit var deepLinks: DeepLinks
+
+    @Inject lateinit var slotContents: Map<String, @JvmSuppressWildcards SlotContent<*>>
+
     private var themeLoaded by mutableStateOf(false)
 
     /** The route guard has moved off the splash route: the first real screen is ready. */
@@ -60,6 +80,7 @@ class MainActivity : ComponentActivity() {
         // before onboarding).
         installSplashScreen().setKeepOnScreenCondition { !themeLoaded || !authController.ready.value || !leftSplash }
         super.onCreate(savedInstanceState)
+        forceUpdate = ForceUpdate(this, config.debug)
         lifecycleScope.launch {
             // The first launch after the update moves the Flutter theme and
             // language over: read them after that.
@@ -68,6 +89,11 @@ class MainActivity : ComponentActivity() {
             l10n.ensureInitialized()
             themeLoaded = true
         }
+        // The link the app was opened with, once: not again when the activity
+        // is recreated (rotation, process restore), nor when Recents relaunches
+        // the app with the intent it was first opened with.
+        intentHandled = savedInstanceState?.getBoolean(KEY_INTENT_HANDLED) == true || launchedFromHistory(intent)
+        if (!intentHandled) deepLinks.onAppLink(intent?.dataString)
         setContent {
             val language by l10n.language.collectAsState()
             val strings by l10n.strings.collectAsState()
@@ -89,8 +115,11 @@ class MainActivity : ComponentActivity() {
                 onboarding = onboarding,
                 host = host,
                 signOut = { authController.logout() },
-                learnEnabled = BuildConfig.LEARN_TAB_ENABLED.equals("true", ignoreCase = true),
-                debugScreens = if (BuildConfig.DEBUG) {
+                deepLinks = deepLinks,
+                slots = Slots(slotContents),
+                learnEnabled = config.learnTabEnabled,
+                debug = config.debug,
+                debugScreens = if (config.debug) {
                     {
                         val current by theme.mode.collectAsState()
                         WeBuddhistTheme(themeMode = current) {
@@ -102,9 +131,38 @@ class MainActivity : ComponentActivity() {
                 },
             )
         }
+        val updateRequired by forceUpdate.required.collectAsState()
         WeBuddhistTheme(themeMode = mode) {
-            AppNavHost(deps, onLeftSplash = { leftSplash = true })
+            ForceUpdateGate(required = updateRequired, onUpdate = forceUpdate::update) {
+                AppNavHost(deps, onLeftSplash = { leftSplash = true })
+            }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_INTENT_HANDLED, intentHandled)
+    }
+
+    private fun launchedFromHistory(intent: Intent?) =
+        intent != null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+
+    /** A link while the app is running (singleTask). */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        intentHandled = false
+        deepLinks.onAppLink(intent.dataString)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // The SDK reports the Airbridge links it tracks (as Flutter's
+        // trackDeeplink), once per intent: resuming again (back from the
+        // background, after rotation) would reopen the same link.
+        if (!intentHandled) AirbridgeLinks.handleIntent(intent, deepLinks)
+        intentHandled = true
+        forceUpdate.check()
     }
 
     override fun onStart() {
@@ -121,5 +179,9 @@ class MainActivity : ComponentActivity() {
             SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         }
         enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+    }
+
+    private companion object {
+        const val KEY_INTENT_HANDLED = "wb.intentHandled"
     }
 }

@@ -18,5 +18,9 @@ key.properties
 *.keystore
 env/*.properties
 
-# Claude Code: settings.json is shared, personal settings stay local
-.claude/settings.local.json
+# Claude Code: settings, plans and skills stay on each machine, as in the
+# Flutter repo. CLAUDE.md (the project memory) is tracked.
+.claude
+
+# Drafts opened in Zed by Claude (commit messages, PR bodies, issue cards)
+.local/

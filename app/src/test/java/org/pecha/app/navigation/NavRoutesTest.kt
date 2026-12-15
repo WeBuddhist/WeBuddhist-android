@@ -6,6 +6,11 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.pecha.app.core.auth.SessionState
+import org.pecha.app.core.navigation.navDestinationOf
+import org.pecha.app.core.navigation.navPathOf
+import org.pecha.app.core.navigation.navTargetOf
+import org.pecha.app.core.navigation.parseQuery
+import org.pecha.app.core.navigation.navRouteOf
 import org.pecha.app.feature.onboarding.domain.Onboarding
 
 class NavRoutesTest {
@@ -14,6 +19,19 @@ class NavRoutesTest {
         assertEquals("home/series/{id}", navRouteOf("/home/series/:id"))
         assertEquals("home/group/{groupId}/recitation-collections/{collectionId}", navRouteOf("/home/group/:groupId/recitation-collections/:collectionId"))
         assertEquals("home/series/42", navPathOf("/home/series/42?from=push"))
+    }
+
+    @Test
+    fun `a location's query reaches its screen`() {
+        assertEquals("reader/{textId}?wbQuery={wbQuery}", navDestinationOf("/reader/:textId"))
+        assertEquals("reader/t1", navTargetOf("/reader/t1"))
+        val target = navTargetOf("/reader/t1?segment=s9&from=deep_link")
+        assertEquals("reader/t1?wbQuery=segment%3Ds9%26from%3Ddeep_link", target)
+        // Navigation decodes the argument once; the screen reads the pairs.
+        val arrived = java.net.URLDecoder.decode(target.substringAfter("wbQuery="), "UTF-8")
+        assertEquals(mapOf("segment" to "s9", "from" to "deep_link"), parseQuery(arrived))
+        assertEquals(mapOf("poemId" to "a b"), parseQuery("poemId=a%20b"))
+        assertEquals(emptyMap<String, String>(), parseQuery(null))
     }
 
     @Test

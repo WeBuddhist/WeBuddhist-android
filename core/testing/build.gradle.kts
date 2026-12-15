@@ -1,0 +1,12 @@
+plugins {
+    alias(libs.plugins.wb.android.library)
+}
+
+android {
+    namespace = "org.pecha.app.core.testing"
+}
+
+// Hand-written fakes shared by more than one module's tests (testImplementation only).
+dependencies {
+    api(project(":core:auth"))
+}

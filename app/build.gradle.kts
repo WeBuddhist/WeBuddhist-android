@@ -78,7 +78,10 @@ android {
             ?: localProperties.getProperty("airbridge.app.token", "")
         buildConfigField("String", "AIRBRIDGE_APP_NAME", "\"$airbridgeName\"")
         buildConfigField("String", "AIRBRIDGE_SDK_TOKEN", "\"$airbridgeToken\"")
-        manifestPlaceholders["airbridgeAppName"] = airbridgeName
+        // The link hosts ({name}.airbridge.io, .abr.ge): "webuddhist" in every
+        // Flutter flavor, so a build without Airbridge credentials still
+        // registers the right ones.
+        manifestPlaceholders["airbridgeAppName"] = "webuddhist"
         resValue("string", "app_name", "WeBuddhist")
     }
 
@@ -138,7 +141,30 @@ android {
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
+    // :app only assembles: the activity, the NavHost that calls each
+    // feature's graph, the bottom bar, BuildConfig (as AppConfig) and the
+    // debug screens.
+    implementation(project(":core:common"))
+    implementation(project(":core:network"))
+    implementation(project(":core:auth"))
+    implementation(project(":core:migration"))
+    implementation(project(":core:theme"))
+    implementation(project(":core:l10n"))
+    implementation(project(":core:ui"))
+    implementation(project(":core:navigation"))
+    implementation(project(":core:deeplink"))
+    implementation(project(":core:share"))
+    implementation(project(":core:traditions"))
+    implementation(project(":feature:auth"))
+    implementation(project(":feature:onboarding"))
+    implementation(project(":feature:home"))
+    implementation(project(":feature:practice"))
+    implementation(project(":feature:connect"))
+    implementation(project(":feature:more"))
+    implementation(project(":feature:learn"))
+
     implementation(libs.androidx.core.ktx)
+    implementation(libs.play.app.update)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -146,105 +172,19 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui.text.google.fonts)
-    implementation(libs.androidx.datastore.preferences)
+    debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.kotlinx.serialization)
-    implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
-    debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.auth)
-    implementation(libs.kotlinx.coroutines.play.services)
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services)
-    implementation(libs.googleid)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.okhttp.mockwebserver)
-}
-
-// ---------- UI strings ----------
-// WbStrings: one member per key of the bundled app_en.arb (the Flutter ARBs,
-// copied unchanged into assets/l10n), so screens read `strings.sign_in` and
-// `strings.ai_greeting(name)` with the same names as Flutter. Generated on
-// every build, never committed, so it cannot drift from the ARB.
-abstract class GenerateWbStrings : DefaultTask() {
-    @get:InputFile
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val templateArb: RegularFileProperty
-
-    @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
-
-    @TaskAction
-    fun generate() {
-        @Suppress("UNCHECKED_CAST")
-        val arb = groovy.json.JsonSlurper().parse(templateArb.get().asFile, "UTF-8") as Map<String, Any?>
-        val keys = arb.keys.filter { !it.startsWith("@") }
-        fun kdoc(text: String) = text.replace("*/", "*&#47;").replace("\n", " ").trim()
-        val members = keys.joinToString("\n\n") { key ->
-            @Suppress("UNCHECKED_CAST")
-            val meta = arb["@$key"] as? Map<String, Any?> ?: emptyMap()
-            @Suppress("UNCHECKED_CAST")
-            val placeholders = meta["placeholders"] as? Map<String, Map<String, Any?>> ?: emptyMap()
-            val doc = (meta["description"] as? String)?.takeIf { it.isNotBlank() }?.let { "    /** ${kdoc(it)} */\n" } ?: ""
-            if (placeholders.isEmpty()) {
-                "$doc    val $key: String get() = lookup.text(\"$key\")"
-            } else {
-                val params = placeholders.entries.joinToString(", ") { (name, p) ->
-                    val type = when ((p["type"] as? String)?.lowercase()) {
-                        "int" -> "Int"
-                        "num", "double" -> "Double"
-                        else -> "String"
-                    }
-                    "$name: $type"
-                }
-                val args = placeholders.keys.joinToString(", ") { "\"$it\" to $it" }
-                "$doc    fun $key($params): String = lookup.format(\"$key\", mapOf($args))"
-            }
-        }
-        val dir = outputDir.get().asFile.resolve("org/pecha/app/core/l10n")
-        dir.mkdirs()
-        dir.resolve("WbStrings.kt").writeText(
-            """
-            |// Generated from assets/l10n/app_en.arb by :app:generateWbStrings. Do not edit.
-            |@file:Suppress("PropertyName", "FunctionName", "ktlint")
-            |
-            |package org.pecha.app.core.l10n
-            |
-            |/** The app's UI strings in the current language; keys and placeholders as in `app_en.arb`. */
-            |class WbStrings(internal val lookup: StringLookup) {
-            |$members
-            |
-            |    companion object {
-            |        /** How many keys `app_en.arb` has; a test checks the lookup layer serves them all. */
-            |        const val KEY_COUNT = ${keys.size}
-            |    }
-            |}
-            |""".trimMargin(),
-        )
-    }
-}
-
-val generateWbStrings = tasks.register<GenerateWbStrings>("generateWbStrings") {
-    templateArb.set(layout.projectDirectory.file("src/main/assets/l10n/app_en.arb"))
-    outputDir.set(layout.buildDirectory.dir("generated/wbstrings"))
-}
-
-androidComponents {
-    onVariants { variant ->
-        variant.sources.kotlin?.addGeneratedSourceDirectory(generateWbStrings, GenerateWbStrings::outputDir)
-    }
 }

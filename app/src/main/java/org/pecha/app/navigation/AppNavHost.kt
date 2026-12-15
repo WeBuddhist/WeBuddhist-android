@@ -12,8 +12,8 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,11 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.flow.Flow
@@ -33,18 +30,36 @@ import kotlinx.coroutines.flow.StateFlow
 import org.pecha.app.core.auth.SessionEvent
 import org.pecha.app.core.auth.SessionState
 import org.pecha.app.core.auth.SignInHost
+import org.pecha.app.core.deeplink.DeepLinkNavigation
+import org.pecha.app.core.deeplink.DeepLinks
 import org.pecha.app.core.l10n.LocalWbStrings
+import org.pecha.app.core.navigation.AppNavigatorHolder
+import org.pecha.app.core.navigation.AppRoutes
+import org.pecha.app.core.navigation.GuardState
+import org.pecha.app.core.navigation.LocalAppNavigator
+import org.pecha.app.core.navigation.LocalSignInPrompt
+import org.pecha.app.core.navigation.LocalSlots
+import org.pecha.app.core.navigation.Slots
+import org.pecha.app.core.navigation.RouteGuard
+import org.pecha.app.core.navigation.appRoutes
+import org.pecha.app.core.navigation.navDestinationOf
 import org.pecha.app.core.theme.WbSnackbar
 import org.pecha.app.core.theme.wb
 import org.pecha.app.feature.auth.domain.SignInController
 import org.pecha.app.feature.auth.ui.GuestNameSheet
 import org.pecha.app.feature.auth.ui.LocalSignInUi
 import org.pecha.app.feature.auth.ui.LoginDrawer
-import org.pecha.app.feature.auth.ui.LoginPage
 import org.pecha.app.feature.auth.ui.PhoneLoginOverlay
 import org.pecha.app.feature.auth.ui.SignInUi
+import org.pecha.app.feature.auth.authGraph
+import org.pecha.app.feature.connect.ConnectTab
+import org.pecha.app.feature.home.HomeTab
+import org.pecha.app.feature.learn.LearnTab
+import org.pecha.app.feature.more.MeTab
 import org.pecha.app.feature.onboarding.domain.Onboarding
 import org.pecha.app.feature.onboarding.domain.OnboardingStatus
+import org.pecha.app.feature.onboarding.onboardingGraph
+import org.pecha.app.feature.practice.PracticeTab
 
 /** What the app's navigation needs from the activity. */
 class AppDeps(
@@ -54,60 +69,18 @@ class AppDeps(
     val onboarding: OnboardingStatus,
     val host: SignInHost,
     val signOut: suspend () -> Unit,
+    /** Links from outside the app, opened once it is off the splash. */
+    val deepLinks: DeepLinks,
+    /** What features draw in each other's screens. */
+    val slots: Slots,
     val learnEnabled: Boolean,
+    /** Debug builds: the placeholders' guard checks and shortcuts. */
+    val debug: Boolean,
     /** The theme and auth debug screens, in debug builds. */
     val debugScreens: (@Composable () -> Unit)?,
 )
 
-/**
- * Opens routes through the guard. Flutter's `context.push` / `context.go`:
- * [open] pushes a location, [go] replaces the whole stack with it.
- */
-@Stable
-class AppNavigator internal constructor(
-    private val nav: NavHostController,
-    private val guard: (pattern: String, location: String) -> String?,
-) {
-    fun open(location: String) = navigate(location, replace = false)
-
-    fun go(location: String) = navigate(location, replace = true)
-
-    fun back() {
-        nav.popBackStack()
-    }
-
-    internal fun navigate(location: String, replace: Boolean) {
-        var target = location
-        var redirected = false
-        // A redirect can lead to another (login → pending → onboarding); a few hops at most.
-        repeat(MAX_REDIRECTS) {
-            val route = AppRoutes.routeOf(target) ?: return@repeat
-            val next = guard(route.pattern, target) ?: return@repeat
-            if (next == target) return@repeat
-            target = next
-            redirected = true
-        }
-        if (AppRoutes.routeOf(target) == null) target = AppRoutes.HOME
-        nav.navigate(navPathOf(target)) {
-            if (replace || redirected) popUpTo(nav.graph.id) { inclusive = true }
-            launchSingleTop = true
-        }
-    }
-
-    private companion object {
-        const val MAX_REDIRECTS = 5
-    }
-}
-
-val LocalAppNavigator = staticCompositionLocalOf<AppNavigator> { error("No AppNavigator") }
-
-/** A route pattern as Navigation Compose writes it: `/home/series/:id` → `home/series/{id}`. */
-internal fun navRouteOf(pattern: String) = pattern.removePrefix("/").replace(Regex(":(\\w+)"), "{$1}")
-
-/** A location as Navigation Compose navigates to it: no leading slash, no query (feature screens read theirs once ported). */
-internal fun navPathOf(location: String) = AppRoutes.pathOf(location).removePrefix("/")
-
-private val routesByNavRoute = AppRoutes.all.associateBy { navRouteOf(it.pattern) }
+private val routesByNavRoute = AppRoutes.all.associateBy { navDestinationOf(it.pattern) }
 
 /**
  * The app: every route, the guard that decides between them, the bottom bar,
@@ -159,7 +132,24 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(MainTab.Home) }
     if (!deps.learnEnabled && tab == MainTab.Learn) tab = MainTab.Home
 
-    CompositionLocalProvider(LocalSignInUi provides signInUi, LocalAppNavigator provides navigator) {
+    // Links open once the app is off the splash, on top of where it lands
+    // (Flutter runWhenOffSplash), so Back returns there.
+    DisposableEffect(navigator, deps.deepLinks) {
+        deps.deepLinks.attach(object : DeepLinkNavigation {
+            override fun go(location: String) = navigator.go(location)
+
+            override fun push(location: String) = navigator.open(location)
+
+            override fun selectTab(index: Int) {
+                MainTab.entries.getOrNull(index)?.let { tab = it }
+            }
+        })
+        onDispose { deps.deepLinks.detach() }
+    }
+    val offSplash = current != null && current.pattern != AppRoutes.SPLASH
+    LaunchedEffect(offSplash) { deps.deepLinks.setReady(offSplash) }
+
+    CompositionLocalProvider(LocalSignInUi provides signInUi, LocalSignInPrompt provides signInUi, LocalAppNavigator provides navigator, LocalSlots provides deps.slots) {
         Scaffold(
             containerColor = MaterialTheme.wb.pageBackground,
             snackbarHost = { SnackbarHost(snackbar) { WbSnackbar(it) } },
@@ -167,7 +157,7 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
                 if (AppRoutes.showsBottomBar(current)) {
                     BottomBar(tab, deps.learnEnabled, connectHasUnread = false) { picked ->
                         // Flutter: pop the shell stack and go to /home, then show the tab.
-                        if (current?.pattern != AppRoutes.HOME && !nav.popBackStack(navRouteOf(AppRoutes.HOME), inclusive = false)) navigator.go(AppRoutes.HOME)
+                        if (current?.pattern != AppRoutes.HOME && !nav.popBackStack(navDestinationOf(AppRoutes.HOME), inclusive = false)) navigator.go(AppRoutes.HOME)
                         tab = picked
                     }
                 }
@@ -175,11 +165,13 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
             contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
-                NavHost(nav, startDestination = navRouteOf(AppRoutes.SPLASH)) {
-                    AppRoutes.all.forEach { route ->
-                        composable(navRouteOf(route.pattern)) { backStack ->
-                            Screen(route, deps, tab, onTab = { tab = it }, args = backStack.arguments)
-                        }
+                NavHost(nav, startDestination = navDestinationOf(AppRoutes.SPLASH)) {
+                    // Each feature module draws its own routes; the rest get a placeholder.
+                    appRoutes(placeholder = { route, args -> FeaturePlaceholder(route, args) }) {
+                        screen(AppRoutes.SPLASH) { Box(Modifier.fillMaxSize().background(MaterialTheme.wb.pageBackground)) }
+                        screen(AppRoutes.HOME) { TabContent(tab, deps, session) }
+                        authGraph()
+                        onboardingGraph(deps.onboarding, deps.debug)
                     }
                 }
             }
@@ -196,25 +188,15 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
     }
 }
 
+/** The Home route shows the selected tab, each from its feature module (Flutter `MainNavigationScreen`). */
 @Composable
-private fun Screen(route: AppRoutes.Route, deps: AppDeps, tab: MainTab, onTab: (MainTab) -> Unit, args: android.os.Bundle?) {
-    when (route.pattern) {
-        AppRoutes.SPLASH -> Box(Modifier.fillMaxSize().background(MaterialTheme.wb.pageBackground))
-        AppRoutes.LOGIN -> LoginPage()
-        AppRoutes.ONBOARDING -> OnboardingPlaceholder(onContinue = deps.onboarding::markCompleted)
-        AppRoutes.HOME -> TabPlaceholder(tab, deps)
-        else -> FeaturePlaceholder(route, args)
-    }
-}
-
-/** Holds the navigator across recompositions while its guard reads the latest state. */
-private class AppNavigatorHolder {
-    private var guard: (String, String) -> String? = { _, _ -> null }
-    private var navigator: AppNavigator? = null
-
-    fun update(nav: NavHostController, guard: (String, String) -> String?): AppNavigator {
-        this.guard = guard
-        return navigator ?: AppNavigator(nav) { p, l -> this.guard(p, l) }.also { navigator = it }
+private fun TabContent(tab: MainTab, deps: AppDeps, session: SessionState) {
+    when (tab) {
+        MainTab.Home -> HomeTab(debug = deps.debug)
+        MainTab.Practice -> PracticeTab()
+        MainTab.Connect -> ConnectTab()
+        MainTab.Me -> MeTab(session, deps.signOut, deps.debugScreens)
+        MainTab.Learn -> LearnTab()
     }
 }
 
