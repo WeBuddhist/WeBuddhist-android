@@ -13,12 +13,19 @@ import org.pecha.app.core.auth.SessionMigration
 import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.error.NonFatals
 import org.pecha.app.core.l10n.AppLanguageStore
+import org.pecha.app.core.mala.GroupMalaCountDao
+import org.pecha.app.core.mala.MalaCountDao
+import org.pecha.app.core.plans.PendingPlanActionDao
+import org.pecha.app.core.plans.PendingSeriesEnrollmentDao
+import org.pecha.app.core.timer.PendingTimerStopDao
 import org.pecha.app.core.theme.ThemeModeStore
 
 /**
  * The first-launch move of what the Flutter app stored. Here rather than in
- * `:core:auth` because it also writes the theme and language: `:core:auth`
- * only sees it as a [SessionMigration].
+ * `:core:auth` because it also writes the theme, the language and the
+ * practice data: `:core:auth` only sees it as a [SessionMigration], run
+ * before it reads who is signed in, so the data moves before any
+ * repository has a user to read it for.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -45,5 +52,32 @@ object MigrationModule {
     )
 
     @Provides
-    fun sessionMigration(migration: FlutterSessionMigration): SessionMigration = migration
+    @Singleton
+    fun flutterDataMigration(
+        @ApplicationContext context: Context,
+        malaCounts: MalaCountDao,
+        groupCounts: GroupMalaCountDao,
+        planActions: PendingPlanActionDao,
+        seriesEnrollments: PendingSeriesEnrollmentDao,
+        timerStops: PendingTimerStopDao,
+        nonFatals: NonFatals,
+    ): FlutterDataMigration = FlutterDataMigration(
+        boxes = FlutterHiveFiles.of(context),
+        malaCounts = malaCounts,
+        groupCounts = groupCounts,
+        planActions = planActions,
+        seriesEnrollments = seriesEnrollments,
+        timerStops = timerStops,
+        beadImages = CoilBeadImageCache(context),
+        progress = SharedPrefsDataMigrationProgress(context),
+        nonFatals = nonFatals,
+    )
+
+    /** The session first: it decides whether the app opens signed in. */
+    @Provides
+    fun sessionMigration(session: FlutterSessionMigration, data: FlutterDataMigration): SessionMigration =
+        SessionMigration {
+            session.runOnce()
+            data.runOnce()
+        }
 }

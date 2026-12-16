@@ -1,6 +1,7 @@
 package org.pecha.app.core.spaces
 
 import java.time.Instant
+import java.time.LocalDate
 import kotlinx.serialization.json.JsonObject
 import org.pecha.app.core.json.bool
 import org.pecha.app.core.json.instant
@@ -8,13 +9,16 @@ import org.pecha.app.core.json.int
 import org.pecha.app.core.json.obj
 import org.pecha.app.core.json.objects
 import org.pecha.app.core.json.string
+import org.pecha.app.core.model.ResponsiveImage
+import org.pecha.app.core.plans.Plan
+import org.pecha.app.core.plans.PlanAuthor
+import org.pecha.app.core.plans.parseCalendarDate
 
 /*
  * A practice a space offers: an accumulation, a series, a chant book
  * (recitation collection) or a plan. Ported from Flutter
  * `group_profile/data/models/group_practice_model.dart` and
  * `domain/entities/group_practice.dart` (WeBuddhist-app d3a07e671).
- * `GroupPracticePlan.toPlan()` waits for the plans model (C.4).
  */
 
 enum class GroupPracticeType { ACCUMULATOR, SERIES, COLLECTION, PLAN }
@@ -59,12 +63,26 @@ data class GroupPracticePlan(
     val difficultyLevel: String? = null,
     val imageUrl: String? = null,
     val totalDays: Int = 0,
-    val startDate: Instant? = null,
+    /** Day 1, a calendar day (sent as UTC midnight). */
+    val startDate: LocalDate? = null,
     val seriesId: String? = null,
     val groupId: String? = null,
     val authorId: String? = null,
     val authorName: String? = null,
-)
+) {
+    /** As a catalogue plan, to open with the plan screens. */
+    fun toPlan() = Plan(
+        id = id,
+        title = title,
+        description = description,
+        language = language,
+        difficultyLevel = difficultyLevel,
+        coverImage = imageUrl?.ifEmpty { null }?.let(ResponsiveImage::uniform),
+        totalDays = totalDays,
+        author = if (authorId == null && authorName == null) null else PlanAuthor(id = authorId.orEmpty(), firstName = authorName.orEmpty()),
+        startDate = startDate,
+    )
+}
 
 data class GroupPractice(
     val type: GroupPracticeType,
@@ -153,7 +171,7 @@ private fun parseGroupPracticePlan(json: JsonObject): GroupPracticePlan {
         difficultyLevel = json.string("difficulty_level"),
         imageUrl = json.string("image_url"),
         totalDays = json.int("total_days") ?: 0,
-        startDate = json.instant("start_date"),
+        startDate = parseCalendarDate(json.string("start_date")),
         seriesId = json.string("series_id"),
         groupId = json.string("group_id"),
         authorId = author?.string("id"),

@@ -5,7 +5,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -32,6 +34,13 @@ class CachedResource<T : Any>(
 ) {
     /** The stored value, or null; an unreadable row is dropped. */
     suspend fun read(): T? = decode(store.read(key))
+
+    /**
+     * The stored value now and after every change, without fetching. Reads
+     * the JSON the store emits: [read] marks the row as used, which is a
+     * write, so calling it on every change would never settle.
+     */
+    fun stored(): Flow<T> = store.observe(key).filterNotNull().distinctUntilChanged().mapNotNull { decode(it) }
 
     /**
      * The stored value, then the fetched one if it changed, then later

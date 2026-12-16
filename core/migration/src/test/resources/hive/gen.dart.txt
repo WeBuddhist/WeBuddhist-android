@@ -1,0 +1,32 @@
+import 'dart:io';
+import 'package:hive/hive.dart';
+
+Future<void> main(List<String> args) async {
+  final out = args.first;
+  Hive.init(out);
+  // Mixed box: overwrite, delete, unicode, long value, int key.
+  final b = await Hive.openBox<String>('Mixed_Box');
+  await b.put('plain', 'hello');
+  await b.put('overwritten', 'first');
+  await b.put('overwritten', 'second');
+  await b.put('deleted', 'gone soon');
+  await b.delete('deleted');
+  await b.put('tibetan', 'བཀྲ་ཤིས་བདེ་ལེགས།');
+  await b.put('long', 'x' * 300);
+  await b.put('json', '{"total":108,"syncedTotal":27,"accumulatorId":null}');
+  await b.put('empty', '');
+  await b.put(7, 'int key');
+  await b.close();
+  // A real Flutter-shaped box.
+  final m = await Hive.openBox<String>('mala_counts');
+  await m.put('user-1:preset-a', '{"total":216,"syncedTotal":108,"totalCounted":1000}');
+  await m.put('user-2:preset-a', '{"total":5,"syncedTotal":5}');
+  await m.close();
+  // Non-string values in an untyped box.
+  final u = await Hive.openBox('untyped');
+  await u.put('num', 3);
+  await u.put('list', ['a', 'b']);
+  await u.put('str', 'kept');
+  await u.close();
+  stdout.writeln('ok');
+}

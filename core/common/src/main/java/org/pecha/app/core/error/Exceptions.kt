@@ -21,8 +21,12 @@ class ServerException(message: String, val statusCode: Int? = null) : AppExcepti
 
 class CacheException(message: String) : AppException(message)
 
-/** 400 and 409. [code] is the server's machine code, such as `GUEST_NAME_REQUIRED`. */
-class ValidationException(message: String, val code: String? = null) : AppException(message)
+/**
+ * 400 and 409. [code] is the server's machine code, such as
+ * `GUEST_NAME_REQUIRED`; [statusCode] tells a conflict (409: already
+ * bookmarked, a time block at that time) from a refusal (400).
+ */
+class ValidationException(message: String, val code: String? = null, val statusCode: Int? = null) : AppException(message)
 
 /** 401. */
 class AuthenticationException(message: String) : AppException(message)
@@ -30,9 +34,16 @@ class AuthenticationException(message: String) : AppException(message)
 /**
  * 403. [code] is set for coded refusals such as `GUEST_NOT_ALLOWED` or
  * `GROUP_BANNED`; [detail] is the body's `detail` object, for refusals that
- * carry more, such as a ban's `expires_at`.
+ * carry more, such as a ban's `expires_at`. [sentWithBearer] is false when
+ * the request went without a token: the backend answers a missing header
+ * with 403 too, which is a session problem rather than a refusal.
  */
-class AuthorizationException(message: String, val code: String? = null, val detail: JsonObject? = null) : AppException(message)
+class AuthorizationException(
+    message: String,
+    val code: String? = null,
+    val detail: JsonObject? = null,
+    val sentWithBearer: Boolean = true,
+) : AppException(message)
 
 /** 404, keeping the server's reason when it gave one. */
 class NotFoundException(message: String) : AppException(message)

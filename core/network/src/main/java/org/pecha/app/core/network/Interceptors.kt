@@ -178,7 +178,7 @@ class ErrorInterceptor : Interceptor {
         val body = response.body.string()
         val retryAfter = response.header("Retry-After")
         response.close()
-        throw ErrorResponses.toException(response.code, body, retryAfter)
+        throw ErrorResponses.toException(response.code, body, retryAfter, sentWithBearer = response.request.header("Authorization") != null)
     }
 
     companion object {

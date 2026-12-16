@@ -13,4 +13,8 @@ dependencies {
     api(project(":core:cache"))
     api(project(":core:spaces"))
     api(project(":core:chat"))
+    api(project(":core:practice"))
+    api(project(":core:plans"))
+    api(project(":core:mala"))
+    api(project(":core:timer"))
 }

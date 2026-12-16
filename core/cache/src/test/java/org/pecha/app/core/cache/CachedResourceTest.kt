@@ -156,4 +156,19 @@ class CachedResourceTest {
         dao.put(key, """{"v":"old"}""")
         assertEquals("old", resource().read())
     }
+
+    @Test fun `stored follows writes without fetching, and settles`() = runTest {
+        dao.put(key, """{"v":"a"}""")
+        val resource = resource()
+        val seen = mutableListOf<String>()
+        val job = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { resource.stored().collect { seen += it } }
+
+        dao.put(key, """{"v":"b"}""")
+        dao.put(key, """{"v":"b"}""", usedAt = 9)
+        runCurrent()
+        job.cancel()
+
+        assertEquals(listOf("a", "b"), seen)
+        assertEquals(0, fetchCalls)
+    }
 }

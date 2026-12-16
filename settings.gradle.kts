@@ -44,6 +44,10 @@ include(":core:realtime")
 include(":core:cache")
 include(":core:spaces")
 include(":core:chat")
+include(":core:timer")
+include(":core:practice")
+include(":core:mala")
+include(":core:plans")
 include(":core:testing")
 
 // Features: one module per Flutter slice (lib/features/<name>).

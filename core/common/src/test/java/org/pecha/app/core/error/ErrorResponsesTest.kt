@@ -2,6 +2,7 @@ package org.pecha.app.core.error
 
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,6 +29,12 @@ class ErrorResponsesTest {
         assertEquals("ACCOUNT_TAKEN" to "Taken", top.code to top.message)
         val inner = ErrorResponses.toException(400, """{"detail":{"code":"GUEST_NAME_REQUIRED","message":"Name?"}}""") as ValidationException
         assertEquals("GUEST_NAME_REQUIRED" to "Name?", inner.code to inner.message)
+    }
+
+    @Test
+    fun `a conflict is told from a refusal by its status`() {
+        assertEquals(409, (ErrorResponses.toException(409, null) as ValidationException).statusCode)
+        assertEquals(400, (ErrorResponses.toException(400, null) as ValidationException).statusCode)
     }
 
     @Test
@@ -72,5 +79,10 @@ class ErrorResponsesTest {
         assertEquals("Down", ErrorResponses.toException(503, """{"detail":"Down"}""").message)
         assertEquals("field required", ErrorResponses.toException(502, """{"detail":[{"msg":"field required"}]}""").message)
         assertEquals("Server error (504)", ErrorResponses.toException(504, "<html>gateway</html>").message)
+    }
+
+    @Test fun `a 403 records whether the request carried a token`() {
+        assertTrue((ErrorResponses.toException(403, "{}") as AuthorizationException).sentWithBearer)
+        assertFalse((ErrorResponses.toException(403, "{}", sentWithBearer = false) as AuthorizationException).sentWithBearer)
     }
 }

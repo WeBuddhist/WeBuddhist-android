@@ -13,6 +13,7 @@ dependencies {
     api(project(":core:common"))
     api(project(":core:cache"))
     api(project(":core:realtime"))
+    api(project(":core:plans"))
     implementation(project(":core:network"))
     implementation(project(":core:auth"))
 

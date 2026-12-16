@@ -23,7 +23,8 @@ object ErrorResponses {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun toException(status: Int, body: String?, retryAfter: String? = null): AppException {
+    /** [sentWithBearer]: whether the request carried a token (see [AuthorizationException.sentWithBearer]). */
+    fun toException(status: Int, body: String?, retryAfter: String? = null, sentWithBearer: Boolean = true): AppException {
         val obj = parse(body)
         val detail = obj?.get("detail")
         val detailObj = detail as? JsonObject
@@ -37,9 +38,9 @@ object ErrorResponses {
             ?: detailString?.takeIf { bareCode.matches(it) }
 
         return when (status) {
-            400, 409 -> ValidationException(message, code)
+            400, 409 -> ValidationException(message, code, status)
             401 -> AuthenticationException("Unauthorized")
-            403 -> AuthorizationException("Forbidden", code, detailObj)
+            403 -> AuthorizationException("Forbidden", code, detailObj, sentWithBearer)
             // Keeps the server's reason: "message not found" and "not a
             // member of this room" are the same status but not the same bug.
             404 -> NotFoundException(serverMessage ?: "Resource not found")
