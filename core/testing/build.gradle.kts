@@ -12,4 +12,5 @@ dependencies {
     api(project(":core:realtime"))
     api(project(":core:cache"))
     api(project(":core:spaces"))
+    api(project(":core:chat"))
 }
