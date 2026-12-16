@@ -15,6 +15,12 @@ import org.pecha.app.core.auth.FirebaseSignIn
 import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.di.AppScope
 import org.pecha.app.core.network.ApiV1
+import org.pecha.app.core.realtime.RealtimeSession
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import org.pecha.app.feature.auth.data.AccountApi
 import org.pecha.app.core.network.AndroidConnectivity
 import org.pecha.app.feature.auth.data.ApiAccountDeleter
@@ -52,6 +58,17 @@ abstract class AuthFeatureModule {
             api: AccountApi,
             @AppScope scope: CoroutineScope,
         ): LiveUpdatesSession? = FirebaseAuthGatewayImpl.createOrNull(context)?.let { LiveUpdatesSession(ApiCustomTokenSource(api), it, scope) }
+
+        /** Firestore signals are read only while the live-updates session is signed in. */
+        @Provides
+        @Singleton
+        fun realtimeSession(liveUpdates: LiveUpdatesSession?, @AppScope scope: CoroutineScope): RealtimeSession {
+            val flag: StateFlow<Boolean> = liveUpdates?.state?.map { it.signedIn }?.stateIn(scope, SharingStarted.Eagerly, liveUpdates.state.value.signedIn)
+                ?: MutableStateFlow(false)
+            return object : RealtimeSession {
+                override val signedIn = flag
+            }
+        }
 
         @Provides
         @Singleton

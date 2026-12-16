@@ -9,4 +9,5 @@ android {
 // Hand-written fakes shared by more than one module's tests (testImplementation only).
 dependencies {
     api(project(":core:auth"))
+    api(project(":core:realtime"))
 }
