@@ -14,7 +14,7 @@ import org.pecha.app.core.cache.ScreenCacheStore
 import org.pecha.app.core.network.ApiV1
 import retrofit2.Retrofit
 
-/** The plan API, remotes, the pending action queue and the repositories. */
+/** The plan and series API, remotes, the queues of unsent actions and the repositories. */
 @Module
 @InstallIn(SingletonComponent::class)
 object PlansModule {
@@ -23,7 +23,14 @@ object PlansModule {
     fun plansV1Api(@ApiV1 retrofit: Retrofit): PlansV1Api = retrofit.create(PlansV1Api::class.java)
 
     @Provides
+    @Singleton
+    fun seriesV1Api(@ApiV1 retrofit: Retrofit): SeriesV1Api = retrofit.create(SeriesV1Api::class.java)
+
+    @Provides
     fun plansRemote(v1: PlansV1Api): PlansRemote = ApiPlansRemote(v1)
+
+    @Provides
+    fun seriesRemote(v1: SeriesV1Api): SeriesRemote = ApiSeriesRemote(v1)
 
     @Provides
     fun userPlansRemote(v1: PlansV1Api): UserPlansRemote = ApiUserPlansRemote(v1)
@@ -36,6 +43,14 @@ object PlansModule {
 
     @Provides
     fun pendingPlanActionDao(database: PlansDatabase): PendingPlanActionDao = database.pendingPlanActions()
+
+    @Provides
+    fun pendingSeriesEnrollmentDao(database: PlansDatabase): PendingSeriesEnrollmentDao = database.pendingSeriesEnrollments()
+
+    @Provides
+    @Singleton
+    fun seriesRepository(remote: SeriesRemote, store: ScreenCacheStore, pending: PendingSeriesEnrollmentDao, auth: AuthService): SeriesRepository =
+        SeriesRepository(remote, store, pending, currentUserId = { auth.state.value.userId })
 
     @Provides
     @Singleton

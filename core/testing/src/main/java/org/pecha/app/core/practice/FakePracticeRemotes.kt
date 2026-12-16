@@ -19,6 +19,9 @@ class FakeRoutineRemote : RoutineRemote {
     var onUpdateTimeBlock: (routineId: String, timeBlockId: String, TimeBlockRequest) -> JsonObject = { _, _, _ -> EMPTY }
     var onDeleteTimeBlock: (routineId: String, timeBlockId: String) -> Unit = { _, _ -> }
 
+    /** Null: the user has no routine yet. */
+    var onRoutineInfo: () -> JsonObject? = { null }
+
     private inline fun <T> call(vararg parts: Any?, answer: () -> T): T {
         calls += parts.joinToString(" ")
         return answer()
@@ -36,6 +39,8 @@ class FakeRoutineRemote : RoutineRemote {
 
     override suspend fun deleteTimeBlock(routineId: String, timeBlockId: String) =
         call("deleteTimeBlock", routineId, timeBlockId) { onDeleteTimeBlock(routineId, timeBlockId) }
+
+    override suspend fun routineInfo() = call("routineInfo") { onRoutineInfo() }
 }
 
 class FakeBookmarksRemote : BookmarksRemote {

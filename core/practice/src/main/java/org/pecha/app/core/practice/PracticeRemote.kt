@@ -30,6 +30,9 @@ interface RoutineRemote {
     suspend fun updateTimeBlock(routineId: String, timeBlockId: String, block: TimeBlockRequest): JsonObject
 
     suspend fun deleteTimeBlock(routineId: String, timeBlockId: String)
+
+    /** `RoutineInfoResponse`, or null when the user has no routine yet (zero counts). */
+    suspend fun routineInfo(): JsonObject?
 }
 
 interface BookmarksRemote {
@@ -64,6 +67,13 @@ class ApiRoutineRemote(private val v1: PracticeV1Api) : RoutineRemote {
         v1.updateTimeBlock(routineId, timeBlockId, block.toJson())
 
     override suspend fun deleteTimeBlock(routineId: String, timeBlockId: String) = v1.deleteTimeBlock(routineId, timeBlockId)
+
+    override suspend fun routineInfo(): JsonObject? = try {
+        v1.routineInfo(FRESH)
+    } catch (e: ValidationException) {
+        // The same 400 "No routine…" as the routine itself (Flutter `RoutineInfoRemoteDatasource`).
+        if (e.statusCode == 400 && e.message.contains("no routine", ignoreCase = true)) null else throw e
+    }
 }
 
 class ApiBookmarksRemote(private val v1: PracticeV1Api) : BookmarksRemote {

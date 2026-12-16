@@ -208,4 +208,14 @@ class PracticeRemoteTest {
         assertEquals("DELETE", delete.method)
         assertEquals("/api/v1/users/me/bookmarks/b-9", delete.url.encodedPath)
     }
+
+    @Test
+    fun `routine info is read, and no routine yet is null`() = runTest {
+        reply("""{"series_count":2,"recitation_count":3}""")
+        assertEquals("""{"series_count":2,"recitation_count":3}""", routine.routineInfo().toString())
+        assertEquals("/api/v1/users/me/routine/info", server.takeRequest().url.encodedPath)
+
+        reply("""{"detail":{"error":"BAD_REQUEST","message":"No routine found for user"}}""", 400)
+        assertNull(routine.routineInfo())
+    }
 }

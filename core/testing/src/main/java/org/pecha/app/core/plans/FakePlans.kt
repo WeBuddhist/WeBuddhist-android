@@ -104,3 +104,68 @@ class FakePendingPlanActionDao : PendingPlanActionDao {
         rows.removeAll { it.id == id }
     }
 }
+
+class FakeSeriesRemote : SeriesRemote {
+    val calls = mutableListOf<String>()
+
+    var onFeatured: (language: String, limit: Int) -> JsonObject = { _, _ -> EMPTY }
+    var onSeriesList: (language: String) -> JsonObject = { EMPTY }
+    var onSeriesPage: (SeriesQuery) -> JsonObject = { EMPTY }
+    var onSeriesById: (seriesId: String, language: String) -> JsonObject = { _, _ -> EMPTY }
+    var onEnrolledSeriesIds: () -> Set<String> = { emptySet() }
+
+    /** The error to answer an enrol call for that series with, if any. */
+    val enrollErrors = mutableMapOf<String, Exception>()
+
+    /** Runs at the start of every enrol call, while the request is in flight. */
+    var onEnroll: ((seriesId: String, groupId: String?) -> Unit)? = null
+
+    override suspend fun featured(language: String, limit: Int): JsonObject {
+        calls += "featured $language $limit"
+        return onFeatured(language, limit)
+    }
+
+    override suspend fun seriesList(language: String): JsonObject {
+        calls += "seriesList $language"
+        return onSeriesList(language)
+    }
+
+    override suspend fun seriesPage(query: SeriesQuery): JsonObject {
+        calls += "seriesPage ${query.language} ${query.skip} ${query.limit}"
+        return onSeriesPage(query)
+    }
+
+    override suspend fun seriesById(seriesId: String, language: String): JsonObject {
+        calls += "seriesById $seriesId $language"
+        return onSeriesById(seriesId, language)
+    }
+
+    override suspend fun enroll(seriesId: String, groupId: String?) {
+        calls += "enroll $seriesId $groupId"
+        onEnroll?.invoke(seriesId, groupId)
+        enrollErrors[seriesId]?.let { throw it }
+    }
+
+    override suspend fun enrolledSeriesIds(): Set<String> {
+        calls += "enrolledSeriesIds"
+        return onEnrolledSeriesIds()
+    }
+}
+
+/** The queue in memory, in insertion order, a series at most once per user, as the Room table keeps it. */
+class FakePendingSeriesEnrollmentDao : PendingSeriesEnrollmentDao {
+    val rows = mutableListOf<PendingSeriesEnrollmentRow>()
+
+    /** The queued series of [userId], for assertions and setup. */
+    fun of(userId: String): Set<String> = rows.filter { it.userId == userId }.mapTo(LinkedHashSet()) { it.seriesId }
+
+    override suspend fun pending(userId: String): List<String> = of(userId).toList()
+
+    override suspend fun insert(row: PendingSeriesEnrollmentRow) {
+        if (rows.none { it.userId == row.userId && it.seriesId == row.seriesId }) rows += row
+    }
+
+    override suspend fun delete(userId: String, seriesId: String) {
+        rows.removeAll { it.userId == userId && it.seriesId == seriesId }
+    }
+}

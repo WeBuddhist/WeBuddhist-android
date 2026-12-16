@@ -61,6 +61,22 @@ class RoutineRepository(
     suspend fun refreshUserRoutine(language: String): Outcome<RoutineData> =
         userRoutine(language)?.refresh() ?: Outcome.Error(NOT_SIGNED_IN)
 
+    /** The counts on Home's "My practices", stored per user. No routine yet is zero of each. */
+    fun routineInfo(): CachedResource<RoutineInfo>? {
+        val userId = currentUserId()?.ifEmpty { null } ?: return null
+        return CachedResource(
+            store = store,
+            key = ScreenCacheKey.user("routine_info", userId, "all"),
+            fetchJson = { remote.routineInfo() ?: NO_ROUTINE },
+            fromJson = { RoutineInfo.fromJson(it.jsonObject) },
+            failureMessage = "Failed to get routine info",
+        )
+    }
+
+    fun watchRoutineInfo(): Flow<Outcome<RoutineInfo>> = routineInfo()?.watch() ?: flowOf(Outcome.Error(NOT_SIGNED_IN))
+
+    suspend fun refreshRoutineInfo(): Outcome<RoutineInfo> = routineInfo()?.refresh() ?: Outcome.Error(NOT_SIGNED_IN)
+
     /** From the network, not stored. No routine yet is an empty one. */
     suspend fun getUserRoutine(language: String, skip: Int = 0, limit: Int = 20): Outcome<RoutineData> = routineOutcome {
         routineDataFromApiResponse(remote.userRoutine(language, skip, limit)?.let(::readRoutine))

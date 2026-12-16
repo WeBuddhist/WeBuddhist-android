@@ -28,6 +28,9 @@ interface PracticeV1Api {
         @Tag flags: RequestFlags,
     ): JsonObject
 
+    @GET("users/me/routine/info")
+    suspend fun routineInfo(@Tag flags: RequestFlags): JsonObject
+
     /** Creates the routine with its first time block. */
     @POST("routines")
     suspend fun createRoutine(@Body body: JsonObject): JsonObject

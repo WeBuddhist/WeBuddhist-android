@@ -190,4 +190,27 @@ class RoutineRepositoryTest {
         assertEquals(routine("r-1", block("tb-1", 600)).toString(), dao.entries[key])
         assertEquals(listOf("updateTimeBlock r-1 tb-1 06:00", "deleteTimeBlock r-1 tb-1"), remote.calls)
     }
+
+    // Routine info
+
+    @Test
+    fun `routine info is stored per user, and no routine yet is zero of each`() = runTest {
+        remote.onRoutineInfo = { Json.parseToJsonElement("""{"series_count":2,"recitation_count":3}""").jsonObject }
+        val info = (repository().refreshRoutineInfo() as Outcome.Success).value
+
+        assertEquals(RoutineInfo(seriesCount = 2, recitationCount = 3), info)
+        assertEquals(5, info.totalCount)
+        assertTrue(dao.entries.containsKey("v1:u:user-1:all:routine_info"))
+
+        remote.onRoutineInfo = { null }
+        assertEquals(RoutineInfo(0, 0), (repository().refreshRoutineInfo() as Outcome.Success).value)
+    }
+
+    @Test
+    fun `signed out, routine info asks for nothing`() = runTest {
+        userId = null
+
+        assertTrue(repository().watchRoutineInfo().first().failure() is AuthenticationFailure)
+        assertEquals(emptyList<String>(), remote.calls)
+    }
 }
