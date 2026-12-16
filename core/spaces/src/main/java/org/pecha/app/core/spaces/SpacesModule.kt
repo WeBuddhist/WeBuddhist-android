@@ -36,6 +36,11 @@ object SpacesModule {
         SpacesRepository(remote, store, live, currentUserId = { auth.state.value.userId })
 
     @Provides
+    @Singleton
+    fun postsRepository(remote: PostsRemote, store: ScreenCacheStore, live: LiveSignals, auth: AuthService): PostsRepository =
+        PostsRepository(remote, store, live, currentUserId = { auth.state.value.userId })
+
+    @Provides
     fun accumulatorsRemote(v1: SpacesV1Api): AccumulatorsRemote = ApiAccumulatorsRemote(v1)
 }
 
