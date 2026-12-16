@@ -1,0 +1,56 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:hive/hive.dart';
+
+// Boxes shaped as the Flutter app writes them (mala_local_datasource.dart,
+// plans_local_datasource.dart, home_local_datasource.dart,
+// timers_local_datasource.dart): Box<String>, JSON values.
+Future<void> main(List<String> args) async {
+  final out = args.first;
+  Hive.init(out);
+  final bead = base64Encode(utf8.encode('bead-png-bytes'));
+
+  final m = await Hive.openBox<String>('mala_counts');
+  await m.put('catalogue:v3:user-1:en', jsonEncode([{'id': 'preset-a'}]));
+  await m.put('catalogue:en', '[]');
+  await m.put('user-1:preset-a', jsonEncode({
+    'total': 216, 'syncedTotal': 108, 'totalCounted': 1000,
+    'accumulatorId': 'acc-1', 'beadImageUrl': 'https://cdn.example/bead-a.png',
+    'beadImageBase64': bead,
+  }));
+  await m.put('user-1:preset-b', jsonEncode({'total': 54, 'syncedTotal': 54, 'totalCounted': 54}));
+  await m.put('user-2:preset-a', jsonEncode({'total': 7, 'syncedTotal': 0}));
+  await m.put('user-1:broken', 'not json');
+  await m.close();
+
+  final g = await Hive.openBox<String>('mala_group_counts');
+  await g.put('user-1:group-x', jsonEncode({'total': 30, 'syncedTotal': 10}));
+  await g.close();
+
+  final p = await Hive.openBox<String>('plans_local_data');
+  await p.put('plans:en:0:20', '[]');
+  await p.put('pending_plan_actions:user-1', jsonEncode([
+    {'id': '1:subscribe:{"planId":"plan-1"}', 'type': 'subscribe', 'payload': {'planId': 'plan-1'}, 'createdAtMs': 1000},
+    {'id': '2:completeSubTask', 'type': 'completeSubTask', 'payload': {'subTaskId': 'sub-1'}, 'createdAtMs': 2000},
+    {'id': '3:completeTask', 'type': 'completeTask', 'payload': {'taskId': 'task-1'}, 'createdAtMs': 3000},
+    {'id': '4:deleteTask', 'type': 'deleteTask', 'payload': {}, 'createdAtMs': 4000},
+    {'id': '5:unsubscribe', 'type': 'unsubscribe', 'payload': {'planId': 'plan-2'}, 'createdAtMs': 5000},
+  ]));
+  await p.put('pending_plan_actions:user-2', '[]');
+  await p.close();
+
+  final h = await Hive.openBox<String>('home_local_data');
+  await h.put('tags:en', '["a"]');
+  await h.put('pending_series_enrollments:user-1', jsonEncode(['series-2', 'series-1']));
+  await h.close();
+
+  final t = await Hive.openBox<String>('timers_local_data');
+  await t.put('preset_timers:user-1:0:100', '[]');
+  await t.put('pending_timer_stops:user-1', jsonEncode([
+    {'id': 'a', 'timerId': 'timer-1', 'durationMs': 600000, 'createdAtMs': 1000},
+    {'id': 'b', 'timerId': '', 'durationMs': 1000, 'createdAtMs': 2000},
+    {'id': 'c', 'timerId': 'timer-2', 'durationMs': 1200000, 'createdAtMs': 3000},
+  ]));
+  await t.close();
+  stdout.writeln('ok');
+}

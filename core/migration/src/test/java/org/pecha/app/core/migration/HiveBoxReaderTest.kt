@@ -40,6 +40,14 @@ class HiveBoxReaderTest {
     }
 
     @Test
+    fun `only the keys asked for are read, an overwritten one at its last value`() {
+        val box = HiveBoxReader.read(fixture("mixed_box.hive")) { it == "plain" || it == "overwritten" }
+
+        assertEquals(mapOf("plain" to "hello", "overwritten" to "second"), box.strings)
+        assertFalse(box.damaged)
+    }
+
+    @Test
     fun `integer keys are skipped and counted`() {
         val box = HiveBoxReader.read(fixture("mixed_box.hive"))
 

@@ -30,6 +30,10 @@ data class HiveBox(
  * unencrypted, as the Flutter app opens them.
  *
  * Mirrors `BinaryReaderImpl.readFrame` in hive 2.2.3 (Flutter `pubspec.lock`).
+ *
+ * [read]'s `keep` picks the string keys to decode; the others are checked
+ * and stepped over, so a box full of cached server copies is not decoded
+ * just to find the few keys moved over.
  */
 object HiveBoxReader {
     private const val KEY_UINT = 0
@@ -37,7 +41,7 @@ object HiveBoxReader {
     private const val VALUE_STRING = 4
     private const val MIN_FRAME = 8
 
-    fun read(bytes: ByteArray): HiveBox {
+    fun read(bytes: ByteArray, keep: (String) -> Boolean = { true }): HiveBox {
         // A key mapped to null holds a value that is not a string.
         val values = LinkedHashMap<Any, String?>()
         var offset = 0
@@ -59,7 +63,7 @@ object HiveBoxReader {
                 damaged = true
                 break
             }
-            val ok = readFrame(bytes, offset + 4, offset + frameLength - 4, values)
+            val ok = readFrame(bytes, offset + 4, offset + frameLength - 4, values, keep)
             if (!ok) {
                 damaged = true
                 break
@@ -75,7 +79,13 @@ object HiveBoxReader {
     }
 
     /** Applies the frame in `[start, end)` to [values]; false when it is malformed. */
-    private fun readFrame(bytes: ByteArray, start: Int, end: Int, values: MutableMap<Any, String?>): Boolean {
+    private fun readFrame(
+        bytes: ByteArray,
+        start: Int,
+        end: Int,
+        values: MutableMap<Any, String?>,
+        keep: (String) -> Boolean,
+    ): Boolean {
         var at = start
         if (at >= end) return false
         val key: Any = when (bytes[at++].toInt() and 0xFF) {
@@ -91,6 +101,7 @@ object HiveBoxReader {
             }
             else -> return false
         }
+        if (key is String && !keep(key)) return true
         if (at == end) {
             values.remove(key)
             return true

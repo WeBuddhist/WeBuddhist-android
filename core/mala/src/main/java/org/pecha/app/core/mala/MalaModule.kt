@@ -47,7 +47,13 @@ object MalaModule {
 
     @Provides
     @Singleton
-    fun malaCountStore(database: MalaDatabase): MalaCountStore = MalaCountStore(database.counts(), database.groupCounts())
+    fun malaCountStore(counts: MalaCountDao, groups: GroupMalaCountDao): MalaCountStore = MalaCountStore(counts, groups)
+
+    @Provides
+    fun malaCountDao(database: MalaDatabase): MalaCountDao = database.counts()
+
+    @Provides
+    fun groupMalaCountDao(database: MalaDatabase): GroupMalaCountDao = database.groupCounts()
 
     @Provides
     @Singleton
