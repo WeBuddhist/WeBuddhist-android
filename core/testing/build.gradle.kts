@@ -16,4 +16,5 @@ dependencies {
     api(project(":core:practice"))
     api(project(":core:plans"))
     api(project(":core:mala"))
+    api(project(":core:timer"))
 }
