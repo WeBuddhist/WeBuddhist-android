@@ -5,7 +5,11 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import org.pecha.app.core.auth.AuthService
+import org.pecha.app.core.auth.SessionState
+import org.pecha.app.core.cache.ScreenCacheStore
 import org.pecha.app.core.network.ApiV1
+import org.pecha.app.core.realtime.LiveSignals
 import org.pecha.app.core.network.ApiV2
 import retrofit2.Retrofit
 
@@ -27,5 +31,18 @@ object SpacesModule {
     fun postsRemote(v1: SpacesV1Api): PostsRemote = ApiPostsRemote(v1)
 
     @Provides
+    @Singleton
+    fun spacesRepository(remote: SpacesRemote, store: ScreenCacheStore, live: LiveSignals, auth: AuthService): SpacesRepository =
+        SpacesRepository(remote, store, live, currentUserId = { auth.state.value.userId })
+
+    @Provides
     fun accumulatorsRemote(v1: SpacesV1Api): AccumulatorsRemote = ApiAccumulatorsRemote(v1)
 }
+
+/** The signed-in or guest account's id, as Flutter's `currentUserIdSync`; null when signed out. */
+private val SessionState.userId: String?
+    get() = when (this) {
+        is SessionState.SignedIn -> userId
+        is SessionState.GuestAccount -> userId
+        else -> null
+    }

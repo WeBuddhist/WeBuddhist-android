@@ -3,6 +3,8 @@ package org.pecha.app.core.spaces
 import java.time.Instant
 import kotlinx.serialization.json.JsonObject
 import org.pecha.app.core.error.AuthorizationException
+import org.pecha.app.core.error.AuthorizationFailure
+import org.pecha.app.core.error.Failure
 import org.pecha.app.core.json.instant
 import org.pecha.app.core.json.int
 import org.pecha.app.core.json.objects
@@ -49,8 +51,16 @@ data class GroupJoinBan(val expiresAt: Instant?) {
         /** The ban in [error], or null for every other refusal so the caller keeps the generic error. */
         fun of(error: Throwable): GroupJoinBan? {
             val refused = error as? AuthorizationException ?: return null
-            if (refused.code?.trim()?.uppercase() != CODE) return null
-            return GroupJoinBan(refused.detail?.instant("expires_at"))
+            return of(refused.code, refused.detail)
         }
+
+        /** The ban in a repository's [failure], as [of] reads an exception. */
+        fun of(failure: Failure): GroupJoinBan? {
+            val refused = failure as? AuthorizationFailure ?: return null
+            return of(refused.code, refused.detail)
+        }
+
+        private fun of(code: String?, detail: JsonObject?): GroupJoinBan? =
+            if (code?.trim()?.uppercase() == CODE) GroupJoinBan(detail?.instant("expires_at")) else null
     }
 }

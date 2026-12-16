@@ -11,7 +11,10 @@ android {
 // the space, connect, chat, home and calendar features share.
 dependencies {
     api(project(":core:common"))
+    api(project(":core:cache"))
+    api(project(":core:realtime"))
     implementation(project(":core:network"))
+    implementation(project(":core:auth"))
 
     testImplementation(project(":core:testing"))
     testImplementation(libs.okhttp.mockwebserver)
