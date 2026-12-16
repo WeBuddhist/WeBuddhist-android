@@ -137,13 +137,20 @@ class MalaSyncEngine(
 
     /**
      * Sends everything, after any sync already running: for a caller about to
-     * lose the session (a guest signing in), which cannot leave what that
-     * sync missed unsent. Gives up after 30 seconds.
+     * lose the session (a guest signing in, a sign-out), which cannot leave
+     * what that sync missed unsent. Taps that land while it sends only ask
+     * for another sweep ([flush] returns false), so it sweeps again before
+     * returning, while the session still works. Gives up after 30 seconds.
      */
     suspend fun flushAfterIdle(reason: SyncReason) {
         withTimeoutOrNull(IDLE_TIMEOUT_MS) {
             val userId = userId() ?: return@withTimeoutOrNull
-            running.withLock { sweepOrScheduleRetry(userId, reason) }
+            running.withLock {
+                do {
+                    sweepAgain = false
+                    sweepOrScheduleRetry(userId, reason)
+                } while (sweepAgain)
+            }
         }
     }
 

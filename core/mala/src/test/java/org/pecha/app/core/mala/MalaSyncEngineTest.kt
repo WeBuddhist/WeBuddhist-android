@@ -72,6 +72,26 @@ class MalaSyncEngineTest {
     }
 
     @Test
+    fun `flushAfterIdle also sends taps that land while it sends, before it returns`() = runTest {
+        write(MalaCountRow(userA, presetId, total = 10, accumulatorId = "acc-1"))
+        val firstPush = CompletableDeferred<MalaCount>()
+        var calls = 0
+        remote.onUpdate = { id, count -> if (++calls == 1) firstPush.await() else MalaCount(accumulatorId = id, total = count) }
+        val engine = engine()
+
+        val handoff = async { engine.flushAfterIdle(SyncReason.GUEST_SIGN_IN) }
+        runCurrent()
+        counts.add(userA, presetId, 3) // tapped while the sign-in send is on the wire
+        assertFalse(engine.flush(SyncReason.DEBOUNCE)) // only asks for another sweep
+        firstPush.complete(MalaCount(accumulatorId = "acc-1", total = 10))
+        handoff.await()
+
+        // Before the session is handed over, not by a later sync under the new account.
+        assertEquals(listOf("update acc-1 10", "update acc-1 13"), updates())
+        assertFalse(read().isDirty)
+    }
+
+    @Test
     fun `existing accumulator updates with the absolute total (no create)`() = runTest {
         write(MalaCountRow(userA, presetId, total = 50, syncedTotal = 40, accumulatorId = "acc-1"))
 
