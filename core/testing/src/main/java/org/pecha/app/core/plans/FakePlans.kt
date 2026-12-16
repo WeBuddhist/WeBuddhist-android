@@ -49,9 +49,9 @@ class FakeUserPlansRemote : UserPlansRemote {
     var onCompletionStatus: (planId: String) -> JsonObject = { EMPTY }
 
     /** Every action (enroll, unenroll, completeTask, completeSubTask, deleteTask) answers from here. */
-    var onAction: (name: String, id: String) -> Unit = { _, _ -> }
+    var onAction: suspend (name: String, id: String) -> Unit = { _, _ -> }
 
-    private fun action(name: String, id: String) {
+    private suspend fun action(name: String, id: String) {
         calls += "$name $id"
         onAction(name, id)
     }

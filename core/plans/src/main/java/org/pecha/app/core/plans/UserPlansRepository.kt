@@ -132,28 +132,23 @@ class UserPlansRepository(
     suspend fun deleteTask(taskId: String) = act(PendingPlanActionType.DELETE_TASK, taskId, "Failed to delete task")
 
     /**
-     * Queues the action, sends it, and takes it off the queue once the server
-     * has it, or already had it ([isAlreadyDone]). A refusal that will never
-     * change ([isRefusedForGood]) is reported and not kept; any other failure
-     * leaves it queued.
+     * Queues the action, then sends the queue, oldest first, so the action
+     * goes after any still waiting (a leave queued offline goes before a
+     * join), and under the same lock as [flushPendingPlanActions], so a send
+     * already running cannot send it too. The action is saved before the
+     * wait, so it survives the app being killed; if a send running
+     * meanwhile took it off the queue, it has gone. A refusal that will
+     * never change is reported and not kept; if it, or an older action,
+     * could not go yet (offline, the session, the server), it stays queued
+     * and that failure is reported.
      */
     private suspend fun act(type: PendingPlanActionType, targetId: String, failureMessage: String): Outcome<Unit> {
         val userId = userId() ?: return SIGNED_OUT
         val id = pending.insert(PendingPlanActionRow(userId = userId, type = type.wire, targetId = targetId, createdAtMs = nowMs()))
         return outcome(failureMessage) {
-            try {
-                send(type, targetId)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                if (isAlreadyDone(type, e)) {
-                    pending.delete(id)
-                    return@outcome
-                }
-                if (isRefusedForGood(e)) pending.delete(id)
-                throw e
-            }
-            pending.delete(id)
+            val result = flushing.withLock { sendQueue(userId) }
+            result.refused[id]?.let { throw it }
+            if (id in result.kept) throw checkNotNull(result.stoppedBy)
         }
     }
 
@@ -165,18 +160,31 @@ class UserPlansRepository(
      */
     suspend fun flushPendingPlanActions() {
         val userId = userId() ?: return
-        flushing.withLock {
-            for (action in pending.pending(userId)) {
-                try {
-                    send(action.actionType, action.targetId)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    if (!isAlreadyDone(action.actionType, e) && !isRefusedForGood(e)) return
+        flushing.withLock { sendQueue(userId) }
+    }
+
+    /** What one pass over the queue did: who was refused for good, who stays, and the failure that stopped it. */
+    private class QueueResult(val refused: Map<Long, Exception>, val kept: Set<Long>, val stoppedBy: Exception?)
+
+    /** Under [flushing]. */
+    private suspend fun sendQueue(userId: String): QueueResult {
+        val queued = pending.pending(userId)
+        val refused = mutableMapOf<Long, Exception>()
+        for ((index, action) in queued.withIndex()) {
+            try {
+                send(action.actionType, action.targetId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                when {
+                    isAlreadyDone(action.actionType, e) -> Unit
+                    isRefusedForGood(e) -> refused[action.id] = e
+                    else -> return QueueResult(refused, queued.drop(index).mapTo(HashSet()) { it.id }, e)
                 }
-                pending.delete(action.id)
             }
+            pending.delete(action.id)
         }
+        return QueueResult(refused, emptySet(), null)
     }
 
     private suspend fun send(type: PendingPlanActionType, targetId: String) = when (type) {

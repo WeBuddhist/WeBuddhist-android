@@ -1,9 +1,13 @@
 package org.pecha.app.core.plans
 
 import java.time.Instant
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -226,6 +230,54 @@ class UserPlansRepositoryTest {
 
         assertTrue(result.failure() is NotFoundFailure)
         assertTrue(pending.rows.isEmpty())
+    }
+
+    @Test
+    fun `a new action goes after the older queued ones`() = runTest {
+        remote.onAction = { _, _ -> throw NetworkException("offline") }
+        val repository = repository()
+        repository.unenrollFromPlan("p1")
+        remote.calls.clear()
+        remote.onAction = { _, _ -> }
+
+        assertEquals(Outcome.Success(Unit), repository.subscribeToPlan("p1"))
+
+        // Left, then joined again, as the user did: not joined, then left.
+        assertEquals(listOf("unenroll p1", "enroll p1"), remote.calls)
+        assertTrue(pending.rows.isEmpty())
+    }
+
+    @Test
+    fun `a new action is not sent twice by a queue send at the same time`() = runTest {
+        val onTheWire = CompletableDeferred<Unit>()
+        remote.onAction = { _, _ -> onTheWire.await() }
+        val repository = repository()
+
+        val acting = async { repository.completeTask("t1") }
+        runCurrent()
+        val flushing = launch { repository.flushPendingPlanActions() }
+        runCurrent()
+        onTheWire.complete(Unit)
+        acting.await()
+        flushing.join()
+
+        assertEquals(listOf("completeTask t1"), remote.calls)
+        assertTrue(pending.rows.isEmpty())
+    }
+
+    @Test
+    fun `an older action that cannot go yet keeps the new one queued behind it`() = runTest {
+        remote.onAction = { _, _ -> throw NetworkException("offline") }
+        val repository = repository()
+        repository.completeTask("t1")
+        remote.calls.clear()
+        remote.onAction = { _, id -> if (id == "t1") throw NetworkException("offline") }
+
+        val result = repository.completeTask("t2")
+
+        assertTrue(result.failure() is NetworkFailure)
+        assertEquals(listOf("completeTask t1"), remote.calls)
+        assertEquals(listOf("t1", "t2"), pending.rows.map { it.targetId })
     }
 
     @Test
