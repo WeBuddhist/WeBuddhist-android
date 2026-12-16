@@ -31,13 +31,22 @@ class PracticeSyncTest {
     )
 
     @Test
-    fun `the mala sync starts only once the launch state is known`() = runTest(UnconfinedTestDispatcher()) {
+    fun `the syncs start only once the launch state is known`() = runTest(UnconfinedTestDispatcher()) {
         sync().start()
         assertEquals(listOf("guest hook"), calls)
 
         ready.value = true
 
-        assertEquals(listOf("guest hook", "mala start"), calls)
+        assertEquals(listOf("guest hook", "mala start", "plans", "series", "timers"), calls)
+    }
+
+    @Test
+    fun `queues left from before, or moved from Flutter, go out at launch without a reconnect`() = runTest(UnconfinedTestDispatcher()) {
+        ready.value = true
+
+        sync().start()
+
+        assertEquals(listOf("plans", "series", "timers"), calls.filter { it in setOf("plans", "series", "timers") })
     }
 
     @Test
@@ -47,7 +56,7 @@ class PracticeSyncTest {
         sync.start()
         sync.start()
 
-        assertEquals(listOf("guest hook", "mala start"), calls)
+        assertEquals(listOf("guest hook", "mala start", "plans", "series", "timers"), calls)
     }
 
     @Test

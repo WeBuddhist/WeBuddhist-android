@@ -14,12 +14,15 @@ import kotlinx.coroutines.launch
  * `homeSyncBootstrapProvider` and `timerSyncBootstrapProvider` kept alive in
  * `main.dart`.
  *
- * - The mala sync starts once [ready] says who is using the app: before
- *   that there is no user id, and its launch sync would send nothing.
- * - Each time the device is [backOnline], the queued plan actions, series
- *   enrolments and timer stops are sent, each on its own, so one failing
- *   does not hold up the others. (The mala sync follows connectivity
- *   itself.)
+ * - Once [ready] says who is using the app, the mala sync starts and the
+ *   queued plan actions, series enrolments and timer stops are sent: before
+ *   that there is no user id, and a send would go out with nothing.
+ *   Flutter only sent these queues on a reconnect; here they also go at
+ *   launch, since the first launch fills them from Flutter's boxes, and a
+ *   session spent online would otherwise leave them unsent.
+ * - Each time the device is [backOnline], the queues are sent again. Each
+ *   queue is sent on its own, so one failing does not hold up the others.
+ *   (The mala sync follows connectivity itself.)
  * - [onAppBackground] sends the mala counts while the process still runs.
  * - [installGuestSignInHook] has the counts of a guest who signs in sent
  *   first, while the guest's session still works (Flutter
@@ -44,12 +47,13 @@ class PracticeSync(
         scope.launch {
             ready.first { it }
             startMala()
+            sendQueues()
         }
-        scope.launch {
-            backOnline.collect {
-                for ((name, flush) in queues) scope.launch { send(name, flush) }
-            }
-        }
+        scope.launch { backOnline.collect { sendQueues() } }
+    }
+
+    private fun sendQueues() {
+        for ((name, flush) in queues) scope.launch { send(name, flush) }
     }
 
     fun onAppBackground() = malaToBackground()
