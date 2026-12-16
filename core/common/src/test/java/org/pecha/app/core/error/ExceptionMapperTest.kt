@@ -2,6 +2,8 @@ package org.pecha.app.core.error
 
 import java.net.SocketTimeoutException
 import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -26,5 +28,12 @@ class ExceptionMapperTest {
         assertEquals(Outcome.Success(1), outcome { 1 })
         assertEquals(Outcome.Error(ServerFailure("Load: down")), outcome("Load") { throw ServerException("down") })
         assertThrows(CancellationException::class.java) { outcome { throw CancellationException("stop") } }
+    }
+
+    @Test
+    fun `a refusal keeps its code and detail`() {
+        val detail = buildJsonObject { put("expires_at", "2026-09-25T10:11:15Z") }
+        val failure = ExceptionMapper.map(AuthorizationException("Forbidden", "GROUP_BANNED", detail), "Joining")
+        assertEquals(AuthorizationFailure("Joining: Forbidden", "GROUP_BANNED", detail), failure)
     }
 }

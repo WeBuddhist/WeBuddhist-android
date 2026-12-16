@@ -155,6 +155,11 @@ dependencies {
     implementation(project(":core:deeplink"))
     implementation(project(":core:share"))
     implementation(project(":core:traditions"))
+    // Shared data the features read; here so Hilt installs their bindings in the app graph.
+    implementation(project(":core:realtime"))
+    implementation(project(":core:cache"))
+    implementation(project(":core:spaces"))
+    implementation(project(":core:chat"))
     implementation(project(":feature:auth"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:home"))

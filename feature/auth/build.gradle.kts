@@ -9,6 +9,7 @@ android {
 dependencies {
     implementation(project(":core:auth"))
     implementation(project(":core:network"))
+    implementation(project(":core:realtime"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
 

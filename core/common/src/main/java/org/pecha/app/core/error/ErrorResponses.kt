@@ -33,12 +33,13 @@ object ErrorResponses {
         val message = serverMessage ?: "Server error"
         val code = obj.string("code")
             ?: detailObj.string("code")
+            ?: detailObj.string("error")
             ?: detailString?.takeIf { bareCode.matches(it) }
 
         return when (status) {
             400, 409 -> ValidationException(message, code)
             401 -> AuthenticationException("Unauthorized")
-            403 -> AuthorizationException("Forbidden", code)
+            403 -> AuthorizationException("Forbidden", code, detailObj)
             // Keeps the server's reason: "message not found" and "not a
             // member of this room" are the same status but not the same bug.
             404 -> NotFoundException(serverMessage ?: "Resource not found")

@@ -12,7 +12,7 @@ object ExceptionMapper {
         val prefix = if (context != null) "$context: " else ""
         return when (val e = unwrap(exception)) {
             is AuthenticationException -> AuthenticationFailure(prefix + e.message)
-            is AuthorizationException -> AuthorizationFailure(prefix + e.message, e.code)
+            is AuthorizationException -> AuthorizationFailure(prefix + e.message, e.code, e.detail)
             is NotFoundException -> NotFoundFailure(prefix + e.message)
             is NetworkException -> NetworkFailure(prefix + e.message)
             is ServerException -> ServerFailure(prefix + e.message)

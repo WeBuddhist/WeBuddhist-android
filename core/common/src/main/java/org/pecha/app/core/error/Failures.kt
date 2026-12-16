@@ -1,5 +1,7 @@
 package org.pecha.app.core.error
 
+import kotlinx.serialization.json.JsonObject
+
 /**
  * What a repository returns when something went wrong, for the UI to show.
  * Ported from Flutter `lib/core/error/failures.dart`; equality is by value,
@@ -19,7 +21,8 @@ data class ValidationFailure(override val message: String, val code: String? = n
 
 data class AuthenticationFailure(override val message: String) : Failure()
 
-data class AuthorizationFailure(override val message: String, val code: String? = null) : Failure()
+/** [detail] is the refusal's `detail` object when it carries more, such as a space ban's `expires_at`. */
+data class AuthorizationFailure(override val message: String, val code: String? = null, val detail: JsonObject? = null) : Failure()
 
 data class NotFoundFailure(override val message: String) : Failure()
 
