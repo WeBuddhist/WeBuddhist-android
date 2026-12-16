@@ -76,7 +76,6 @@ the first feature needs them, not up front.
 ./gradlew installDebug                # replaces WeBuddhist on the phone
 ./gradlew testDebugUnitTest           # unit tests
 ./gradlew lintDebug                   # Android lint
-./gradlew checkModuleGraph            # features depend only on core
 ```
 
 ## Architecture
@@ -84,27 +83,10 @@ the first feature needs them, not up front.
 Modules mirror the Flutter feature slices so a port can be traced 1:1:
 
 ```
-app/                 single activity, NavHost, bottom bar, AppConfig from BuildConfig, debug screens
-core/<area>/         common, network, auth, migration, theme, l10n, ui, navigation, deeplink, share, testing
+app/                 single activity, navigation graph, DI root
+core/<area>/         network, auth, l10n, theme, storage, realtime, audio, notifications
 feature/<feature>/   data (API + DTOs + repository), domain, ui (screens, ViewModels)
-build-logic/         convention plugins: wb.android.library, .compose, wb.hilt, wb.android.feature
 ```
-
-- One Gradle module per feature, named after the Flutter slice
-  (`lib/features/more` → `:feature:more`), each with its own Hilt `@Module`
-  and graph, `fun FeatureRoutes.<feature>Graph()`, that claims its
-  `AppRoutes` patterns with `screen(...)`. Unclaimed routes show a
-  placeholder.
-- Imports only go downward: a feature depends on `:core:*`, never on another
-  feature (`checkModuleGraph` fails the build). To reach another feature,
-  navigate to its `AppRoutes` location with `LocalAppNavigator`; to show
-  its widget inside another feature's screen, declare a `Slot` in
-  `AppSlots` (`:core:navigation/Slots.kt`), fill it from the owning
-  feature's Hilt module and draw it with `SlotHost`; or use a core API such
-  as `LocalSignInPrompt`.
-- Library modules never read `:app`'s `BuildConfig`; inject `AppConfig`.
-- Fakes shared by several modules' tests live in `:core:testing`
-  (`testImplementation` only).
 
 Conventions carried over from the Flutter app:
 
@@ -218,81 +200,10 @@ release blocker.
 Hand-written fakes implementing the real interface; no mocking framework.
 Extract pure functions so logic can be tested without Compose.
 
-## How to build features
+## Working rules
 
-Same workflow as the Flutter repo (its `CLAUDE.md`, "How to build
-features"), with Gradle instead of `flutter`.
-
-- When the work is for a GitHub issue, read the card first
-  (`gh issue view <n> --json title,body,labels`; try
-  `WeBuddhist/WeBuddhist-android`, then `WeBuddhist/WeBuddhist-Backend`,
-  then `WeBuddhist/WeBuddhist-app`). If someone who was not in the
-  conversation could not start from it (no expected behaviour, no steps to
-  reproduce a bug, no cause once known, no task list or acceptance
-  criteria), update the card, but never on your own:
-  1. Write the improved description to `.local/issue/<n>-<short-slug>.md`,
-     title as a first line `# <title>`. Keep what the author wrote that is
-     still true, including screenshots and links; add and correct, do not
-     replace. Only state a cause that was read in the code or reproduced,
-     and say which.
-  2. Open it with `zed --wait <that file>`, run with
-     `run_in_background: true`, and say the card is open in Zed. Saving
-     and closing updates the issue; clearing the text and closing cancels.
-  3. When the command exits, read the file again and update with
-     `gh issue edit <n> --repo <owner>/<repo> --title "<title>" --body-file <body file>`
-     (`--attach <path>` for each new local image). Report the issue URL or
-     that it was cancelled. The repos are public: no secrets or tokens.
-- Start with a short numbered plan, written to
-  `.claude/plans/<feature>.plan.md`, and wait for approval. Each step: the
-  layer it touches (DTO / API, repository, domain, ViewModel, Compose
-  screen, Hilt module, navigation, test), then one line per file with its
-  path, new or edited, what changes and why. For example:
-  ```
-  3. Data model (DTO, test)
-     - feature/plans/src/main/java/org/pecha/app/feature/plans/data/DayLockDto.kt (new): parses `unlock_at` and `is_locked` into `DayLock`. Why: the API sends the time as a UTC string.
-     - feature/plans/src/test/java/org/pecha/app/feature/plans/data/DayLockDtoTest.kt (new): ported from Flutter `day_lock_model_test.dart`; null `unlock_at`, unknown status. Why: old API data must not crash the lock.
-  ```
-  The plan also records the Flutter commit ported from and ends with a
-  "Deliberate changes from Flutter" list, kept up to date while building.
-- Build one step at a time. After each step, say what changed and why in
-  plain words, then wait for "continue". Skip this for small fixes, or
-  when told "do it in one go".
-- When a step uses an Android or Compose idea that is not obvious
-  (recomposition, `remember` vs `rememberSaveable`, coroutine scopes and
-  cancellation, Hilt scopes, process death), explain it in a sentence or
-  two.
-- After a step, run the touched modules' tests and lint
-  (`./gradlew :core:share:testDebugUnitTest`, `lintDebug`), and the full
-  CI command (`checkModuleGraph assembleDebug testDebugUnitTest
-  lintDebug`) before a PR. Report the result.
-
-### Commits
-
-One commit per step, Conventional Commits (`feat(core): ...`), never on
-your own. When a step is done and its checks have run:
-
-1. Stage only that step's files with `git add <paths>`. `.claude/` (plans,
-   skills, settings) is local and never committed; of Claude's files only
-   `CLAUDE.md`, the project memory shared through the remote, is tracked
-   and goes in a commit when it changes.
-2. Write the proposed message (subject, blank line, short body saying what
-   changed and why) to `.local/commit/<branch-with-slashes-as-dashes>.txt`.
-3. Open it with `GIT_EDITOR="zed --wait" git commit -v -e -F <that file>`,
-   run with `run_in_background: true` (the agent shell has
-   `GIT_EDITOR=true`, which would commit without showing anything).
-4. Say the message is open in Zed. Saving and closing commits; clearing
-   the text and closing cancels and leaves the files staged.
-5. When the command exits, report the hash or that it was cancelled. Do
-   not start the next step before that.
-
-No Claude or AI attribution anywhere: no `Co-Authored-By: Claude ...`
-line in commit messages and no `🤖 Generated with [Claude Code](...)` line
-in pull request descriptions.
-
-### Branches and pull requests
-
-- Never push unless asked. Open PRs with `/pr`
-  (`.claude/skills/pr/SKILL.md`): it pushes, writes the description from
-  the diff in the team's format and uploads screenshots.
+- Never commit or push unless asked; leave changes uncommitted.
 - PRs target `develop`. Feature branches must not track `develop`
   (`git switch -c <branch> --no-track`).
+- Write a plan in `.claude/plans/<feature>.plan.md` and get it approved
+  before implementing a feature.
