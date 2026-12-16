@@ -10,4 +10,5 @@ android {
 dependencies {
     api(project(":core:auth"))
     api(project(":core:realtime"))
+    api(project(":core:cache"))
 }

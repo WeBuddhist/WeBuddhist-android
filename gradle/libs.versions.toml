@@ -34,6 +34,8 @@ airbridge = "4.12.1"
 # Coil 3.7 raises minSdk to 24; 3.6.x keeps minSdk 23 like the Flutter app.
 coil = "3.6.3"
 play-app-update = "2.1.0"
+# Room 2.8 needs minSdk 23, like the Flutter app.
+room = "2.8.5"
 
 [libraries]
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
@@ -65,6 +67,8 @@ coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref 
 coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "play-app-update" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
