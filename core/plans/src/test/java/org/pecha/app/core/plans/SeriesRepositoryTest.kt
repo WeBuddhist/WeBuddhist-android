@@ -1,9 +1,11 @@
 package org.pecha.app.core.plans
 
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -301,6 +303,19 @@ class SeriesRepositoryTest {
         remote.onSeriesById = { _, _ -> throw NetworkException("offline") }
 
         assertTrue(repository().watchSeries("s1", "en").first().failure() is NetworkFailure)
+    }
+
+    @Test
+    fun `after the failure, the stored series without its plans is still not shown`() = runTest {
+        dao.put(ScreenCacheKey.public("series", "en", params = listOf("s1")), """{"id":"s1","plan_count":2,"metadata":{"title":"Old","language":"en"}}""")
+        remote.onSeriesById = { _, _ -> throw NetworkException("offline") }
+        val seen = mutableListOf<Outcome<Series>>()
+
+        backgroundScope.launch { repository().watchSeries("s1", "en").collect { seen += it } }
+        runCurrent()
+
+        assertEquals(1, seen.size)
+        assertTrue(seen.single().failure() is NetworkFailure)
     }
 
     @Test

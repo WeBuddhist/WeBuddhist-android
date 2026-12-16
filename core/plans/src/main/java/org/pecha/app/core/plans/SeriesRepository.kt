@@ -127,6 +127,8 @@ class SeriesRepository(
             is Outcome.Error -> if (shown == null) send(fetched)
         }
         resource.stored().collect { value ->
+            // A later write can be a list response's copy, plans still to load: never shown, as above.
+            if (value.isPlansPayloadPending) return@collect
             if (value != last) {
                 last = value
                 send(Outcome.Success(value))
