@@ -1,11 +1,14 @@
 package org.pecha.app.core.spaces
 
 import java.time.Instant
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.pecha.app.core.model.ResponsiveImage
+import org.pecha.app.core.plans.DifficultyLevel
 
 /** Ported from Flutter `group_recitation_collection_audio_test.dart`, plus practice and feed cases from the Dart models. */
 class GroupPracticeTest {
@@ -63,6 +66,22 @@ class GroupPracticeTest {
 
     @Test fun `an unknown practice type is a series`() {
         assertEquals(GroupPracticeType.SERIES, parseGroupPractice(json("""{"type":"retreat"}""")).type)
+    }
+
+    @Test fun `a space's plan opens as a catalogue plan on its calendar day`() {
+        val plan = parseGroupPractice(
+            json(
+                """{"type":"plan","plan":{"id":"p","title":"Lojong","description":"d","language":"bo","difficulty_level":"INTERMEDIATE",
+                "image_url":"https://img/p.webp","total_days":21,"start_date":"2026-05-14T00:00:00Z","author":{"id":"u","firstname":"Pema","lastname":"Chödrön"}}}""",
+            ),
+        ).plan!!.toPlan()
+
+        assertEquals(LocalDate.of(2026, 5, 14), plan.startDate)
+        assertEquals(DifficultyLevel.INTERMEDIATE, plan.difficulty)
+        assertEquals(ResponsiveImage.uniform("https://img/p.webp"), plan.coverImage)
+        assertEquals("u" to "Pema Chödrön", plan.authorId to plan.authorName)
+        assertEquals(listOf("Lojong", "bo", "21"), listOf(plan.title, plan.language, plan.totalDays.toString()))
+        assertNull(parseGroupPractice(json("""{"type":"plan","plan":{"id":"p","image_url":""}}""")).plan!!.toPlan().let { it.coverImage ?: it.author })
     }
 
     @Test fun `a plan practice reads its author's name`() {
