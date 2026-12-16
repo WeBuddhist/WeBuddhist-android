@@ -5,10 +5,13 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import org.pecha.app.core.auth.AuthService
+import org.pecha.app.core.auth.SessionState
+import org.pecha.app.core.cache.ScreenCacheStore
 import org.pecha.app.core.network.ApiV1
 import retrofit2.Retrofit
 
-/** The routine and bookmark API and remotes; the repositories are bound with them in step 3. */
+/** The routine and bookmark API, remotes and repositories. */
 @Module
 @InstallIn(SingletonComponent::class)
 object PracticeModule {
@@ -21,4 +24,22 @@ object PracticeModule {
 
     @Provides
     fun bookmarksRemote(v1: PracticeV1Api): BookmarksRemote = ApiBookmarksRemote(v1)
+
+    @Provides
+    @Singleton
+    fun routineRepository(remote: RoutineRemote, store: ScreenCacheStore, auth: AuthService): RoutineRepository =
+        RoutineRepository(remote, store, currentUserId = { auth.state.value.userId })
+
+    @Provides
+    @Singleton
+    fun bookmarksRepository(remote: BookmarksRemote, store: ScreenCacheStore, auth: AuthService): BookmarksRepository =
+        BookmarksRepository(remote, store, currentUserId = { auth.state.value.userId })
 }
+
+/** The signed-in or guest account's id, as Flutter's `currentUserIdSync`; null when signed out. */
+private val SessionState.userId: String?
+    get() = when (this) {
+        is SessionState.SignedIn -> userId
+        is SessionState.GuestAccount -> userId
+        else -> null
+    }
