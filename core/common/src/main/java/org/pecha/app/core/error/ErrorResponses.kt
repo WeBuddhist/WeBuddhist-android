@@ -37,7 +37,7 @@ object ErrorResponses {
             ?: detailString?.takeIf { bareCode.matches(it) }
 
         return when (status) {
-            400, 409 -> ValidationException(message, code)
+            400, 409 -> ValidationException(message, code, status)
             401 -> AuthenticationException("Unauthorized")
             403 -> AuthorizationException("Forbidden", code, detailObj)
             // Keeps the server's reason: "message not found" and "not a

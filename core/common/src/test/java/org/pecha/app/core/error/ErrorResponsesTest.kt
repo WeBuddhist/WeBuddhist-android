@@ -31,6 +31,12 @@ class ErrorResponsesTest {
     }
 
     @Test
+    fun `a conflict is told from a refusal by its status`() {
+        assertEquals(409, (ErrorResponses.toException(409, null) as ValidationException).statusCode)
+        assertEquals(400, (ErrorResponses.toException(400, null) as ValidationException).statusCode)
+    }
+
+    @Test
     fun `a 404 keeps the reason the server gave`() {
         assertEquals("not a member of this room", ErrorResponses.toException(404, """{"detail":"not a member of this room"}""").message)
         assertEquals("Resource not found", ErrorResponses.toException(404, null).message)

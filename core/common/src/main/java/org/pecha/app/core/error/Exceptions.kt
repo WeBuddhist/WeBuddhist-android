@@ -21,8 +21,12 @@ class ServerException(message: String, val statusCode: Int? = null) : AppExcepti
 
 class CacheException(message: String) : AppException(message)
 
-/** 400 and 409. [code] is the server's machine code, such as `GUEST_NAME_REQUIRED`. */
-class ValidationException(message: String, val code: String? = null) : AppException(message)
+/**
+ * 400 and 409. [code] is the server's machine code, such as
+ * `GUEST_NAME_REQUIRED`; [statusCode] tells a conflict (409: already
+ * bookmarked, a time block at that time) from a refusal (400).
+ */
+class ValidationException(message: String, val code: String? = null, val statusCode: Int? = null) : AppException(message)
 
 /** 401. */
 class AuthenticationException(message: String) : AppException(message)
