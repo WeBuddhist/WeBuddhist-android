@@ -3,6 +3,7 @@ package org.pecha.app.core.realtime
 import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -80,6 +81,26 @@ class LiveSignalsTest {
 
         advanceTimeBy(40)
         assertEquals(t3, seen.single().current)
+    }
+
+    @Test fun `a change that lands while a flush is sending is still delivered`() = runTest {
+        // More changes than the flows buffer (64 each) and a slow collector, so the flush is still
+        // waiting in send() when the next change lands.
+        val fields = (0 until 200).map { "f$it" }.toSet()
+        val seen = mutableListOf<SignalChange>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            live.changes("p", fields, coalesceMillis = 20).collect {
+                seen += it
+                delay(100)
+            }
+        }
+        signals.emit("p", fields.associateWith { t1 })
+        signals.emit("p", fields.associateWith { t2 })
+        advanceTimeBy(30) // the flush has taken all 200 and is sending
+        signals.emit("p", fields.associateWith { if (it == "f0") t3 else t2 })
+        advanceTimeBy(100_000)
+        assertEquals(201, seen.size)
+        assertEquals("f0" to t3, seen.last().let { it.field to it.current })
     }
 
     @Test fun `a refusal with no retries is silent and stops`() = runTest {

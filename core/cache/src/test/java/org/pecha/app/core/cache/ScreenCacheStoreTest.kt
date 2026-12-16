@@ -122,6 +122,22 @@ class ScreenCacheStoreTest {
         assertEquals("""{"ok":1}""", store().revalidate("k") { """{"ok":1}""" })
     }
 
+    @Test fun `a direct save on a full disk reports false instead of throwing`() = runTest {
+        dao.failWrites = IllegalStateException("full")
+        assertFalse(store().save("k", "{}"))
+        assertFalse(store().update("k") { "{}" })
+    }
+
+    @Test fun `update rewrites the entry, and skips a missing one or a null result`() = runTest {
+        val store = store()
+        assertFalse(store.update("k") { "never" })
+        assertNull(dao.entries["k"])
+        store.save("k", "1")
+        assertTrue(store.update("k") { (it.toInt() + 1).toString() })
+        assertFalse(store.update("k") { null })
+        assertEquals("2", dao.entries["k"])
+    }
+
     @Test fun `a fetched payload reaches fresh listeners`() = runTest {
         val store = store()
         val seen = mutableListOf<String>()

@@ -101,14 +101,14 @@ class SpacesRepository(
     // Spaces lists
 
     /** Discover's first page for [sort], stored per sort. */
-    fun discoverFirstPage(language: String, limit: Int, sort: SpaceSort) = userResource(
+    fun discoverFirstPage(language: String, sort: SpaceSort) = userResource(
         "discover_groups",
         language,
         listOf(sort.name.lowercase()),
         "Failed to load discover groups",
         version = 2,
-        fetch = { remote.discover(language, skip = 0, limit = limit, sort = sort) },
-        parse = { parseGroupsPage(it, skip = 0, limit = limit, language = language) },
+        fetch = { remote.discover(language, skip = 0, limit = FIRST_PAGE_LIMIT, sort = sort) },
+        parse = { parseGroupsPage(it, skip = 0, limit = FIRST_PAGE_LIMIT, language = language) },
     )
 
     /** Any Discover page, including searches, from the network. */
@@ -139,21 +139,21 @@ class SpacesRepository(
 
     // Members
 
-    private fun members(groupId: String, limit: Int) = userResource(
+    private fun members(groupId: String) = userResource(
         "group_members",
         "",
         listOf(groupId),
         "Failed to load group members",
-        fetch = { remote.members(groupId, skip = 0, limit = limit) },
+        fetch = { remote.members(groupId, skip = 0, limit = FIRST_PAGE_LIMIT) },
         parse = ::parseGroupMembersPage,
     )
 
-    suspend fun readStoredMembers(groupId: String): GroupMembersPage? = members(groupId, FIRST_PAGE_LIMIT).read()
+    suspend fun readStoredMembers(groupId: String): GroupMembersPage? = members(groupId).read()
 
-    /** The first page refreshes the stored one; later pages come from the network. */
+    /** The first page of [FIRST_PAGE_LIMIT] refreshes the stored one; other pages come from the network. */
     suspend fun members(groupId: String, skip: Int, limit: Int): Outcome<GroupMembersPage> =
-        if (skip == 0) {
-            members(groupId, limit).refresh()
+        if (skip == 0 && limit == FIRST_PAGE_LIMIT) {
+            members(groupId).refresh()
         } else {
             outcome("Failed to load group members") { parseGroupMembersPage(remote.members(groupId, skip, limit)) }
         }
@@ -161,33 +161,33 @@ class SpacesRepository(
     // Practices
 
     /** A page of some types is not a page of all of them, so [types] is part of the key. */
-    private fun practices(groupId: String, language: String, limit: Int, types: List<GroupPracticeType>?) = userResource(
+    private fun practices(groupId: String, language: String, types: List<GroupPracticeType>?) = userResource(
         "group_practices",
         language,
         listOfNotNull(groupId, types?.joinToString("+") { it.name.lowercase() }),
         "Failed to load group practices",
-        fetch = { remote.practices(language, skip = 0, limit = limit, groupId = groupId, includeUnfollowed = true, types = types) },
+        fetch = { remote.practices(language, skip = 0, limit = FIRST_PAGE_LIMIT, groupId = groupId, includeUnfollowed = true, types = types) },
         parse = { parseGroupPracticesPage(it, language) },
     )
 
     suspend fun readStoredPractices(groupId: String, language: String, types: List<GroupPracticeType>? = null) =
-        practices(groupId, language, FIRST_PAGE_LIMIT, types).read()
+        practices(groupId, language, types).read()
 
     suspend fun practices(groupId: String, language: String, skip: Int, limit: Int, types: List<GroupPracticeType>? = null): Outcome<GroupPracticesPage> =
-        if (skip == 0) {
-            practices(groupId, language, limit, types).refresh()
+        if (skip == 0 && limit == FIRST_PAGE_LIMIT) {
+            practices(groupId, language, types).refresh()
         } else {
             outcome("Failed to load group practices") {
                 parseGroupPracticesPage(remote.practices(language, skip, limit, groupId, includeUnfollowed = true, types = types), language)
             }
         }
 
-    fun connectPracticesFirstPage(includeUnfollowed: Boolean, language: String, limit: Int) = userResource(
+    fun connectPracticesFirstPage(includeUnfollowed: Boolean, language: String) = userResource(
         "connect_practices",
         language,
         listOf(scope(includeUnfollowed)),
         "Failed to load group practices",
-        fetch = { remote.practices(language, skip = 0, limit = limit, includeUnfollowed = includeUnfollowed) },
+        fetch = { remote.practices(language, skip = 0, limit = FIRST_PAGE_LIMIT, includeUnfollowed = includeUnfollowed) },
         parse = { parseGroupPracticesPage(it, language) },
     )
 
@@ -233,20 +233,20 @@ class SpacesRepository(
 
     suspend fun refreshEvent(eventId: String, language: String) = event(eventId, language).refresh()
 
-    private fun participants(eventId: String, limit: Int) = userResource(
+    private fun participants(eventId: String) = userResource(
         "group_event_participants",
         "",
         listOf(eventId),
         "Failed to load group event participants",
-        fetch = { remote.participants(eventId, skip = 0, limit = limit) },
+        fetch = { remote.participants(eventId, skip = 0, limit = FIRST_PAGE_LIMIT) },
         parse = ::parseGroupEventParticipantsPage,
     )
 
-    suspend fun readStoredParticipants(eventId: String): GroupEventParticipantsPage? = participants(eventId, FIRST_PAGE_LIMIT).read()
+    suspend fun readStoredParticipants(eventId: String): GroupEventParticipantsPage? = participants(eventId).read()
 
     suspend fun participants(eventId: String, skip: Int, limit: Int): Outcome<GroupEventParticipantsPage> =
-        if (skip == 0) {
-            participants(eventId, limit).refresh()
+        if (skip == 0 && limit == FIRST_PAGE_LIMIT) {
+            participants(eventId).refresh()
         } else {
             outcome("Failed to load group event participants") { parseGroupEventParticipantsPage(remote.participants(eventId, skip, limit)) }
         }
@@ -256,12 +256,12 @@ class SpacesRepository(
 
     suspend fun leave(eventId: String) = outcome("Failed to leave event") { remote.leave(eventId) }
 
-    fun connectEventsFirstPage(includeUnfollowed: Boolean, language: String, limit: Int, eventFormat: String? = null) = userResource(
+    fun connectEventsFirstPage(includeUnfollowed: Boolean, language: String, eventFormat: String? = null) = userResource(
         "connect_events",
         language,
         listOf(scope(includeUnfollowed), eventFormat ?: "all"),
         "Failed to load events",
-        fetch = { remote.connectEvents(language, skip = 0, limit = limit, includeUnfollowed = includeUnfollowed, eventFormat = eventFormat) },
+        fetch = { remote.connectEvents(language, skip = 0, limit = FIRST_PAGE_LIMIT, includeUnfollowed = includeUnfollowed, eventFormat = eventFormat) },
         parse = { parseGroupEventsPage(it, language) },
     )
 
@@ -306,12 +306,12 @@ class SpacesRepository(
 
     // Connect feed
 
-    fun connectFeedFirstPage(includeUnfollowed: Boolean, language: String, limit: Int) = userResource(
+    fun connectFeedFirstPage(includeUnfollowed: Boolean, language: String) = userResource(
         "connect_feed",
         language,
         listOf(scope(includeUnfollowed)),
         "Failed to load feed",
-        fetch = { remote.feed(language, skip = 0, limit = limit, includeUnfollowed = includeUnfollowed) },
+        fetch = { remote.feed(language, skip = 0, limit = FIRST_PAGE_LIMIT, includeUnfollowed = includeUnfollowed) },
         parse = { parseConnectFeedPage(it, language) },
     )
 
@@ -337,14 +337,15 @@ class SpacesRepository(
 
     private fun scope(includeUnfollowed: Boolean) = if (includeUnfollowed) "discover" else "mine"
 
-    private companion object {
-        const val TAG = "SpacesRepository"
+    companion object {
+        /** The size of every stored first page; ask for later pages from `skip = page size`. */
         const val FIRST_PAGE_LIMIT = 20
-        const val MY_SPACES_LIMIT = 20
-        const val LIVE_PAGE_SIZE = 100
-        const val LIVE_MAX_PAGES = 5
-        const val SIGNAL_COALESCE_MILLIS = 300L
-        const val IS_FOLLOWING = "is_following"
-        val NOT_SIGNED_IN = AuthenticationFailure("Not authenticated")
+        private const val TAG = "SpacesRepository"
+        private const val MY_SPACES_LIMIT = 20
+        private const val LIVE_PAGE_SIZE = 100
+        private const val LIVE_MAX_PAGES = 5
+        private const val SIGNAL_COALESCE_MILLIS = 300L
+        private const val IS_FOLLOWING = "is_following"
+        private val NOT_SIGNED_IN = AuthenticationFailure("Not authenticated")
     }
 }

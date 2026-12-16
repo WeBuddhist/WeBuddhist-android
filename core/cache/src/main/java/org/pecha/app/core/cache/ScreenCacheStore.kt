@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Last-known-good JSON per screen key, on disk; no expiry. A disk error
@@ -29,12 +31,32 @@ class ScreenCacheStore(
     private val inFlight = HashMap<String, Deferred<Result<String>>>()
     private val fresh = MutableSharedFlow<Pair<String, String>>(extraBufferCapacity = 64)
 
+    /** Every write takes it, so [update]'s read and write cannot have another save between them. */
+    private val writes = Mutex()
+
     suspend fun read(key: String): String? = disk("read $key") {
         dao.json(key)?.also { dao.touch(key, stamp()) }
     }
 
-    /** Writes only when the payload differs, so watchers see real changes. True when it wrote. */
-    suspend fun save(key: String, json: String): Boolean {
+    /**
+     * Writes only when the payload differs, so watchers see real changes.
+     * True when it wrote; false when nothing changed or the disk failed.
+     */
+    suspend fun save(key: String, json: String): Boolean = disk("save $key") { writes.withLock { write(key, json) } } ?: false
+
+    /**
+     * Replaces the stored JSON for [key] with [transform] of it, with no
+     * other write in between. Nothing happens when there is no entry or
+     * [transform] returns null. True when it wrote; false on a disk error.
+     */
+    suspend fun update(key: String, transform: (String) -> String?): Boolean = disk("update $key") {
+        writes.withLock {
+            val updated = dao.json(key)?.let(transform)
+            updated != null && write(key, updated)
+        }
+    } ?: false
+
+    private suspend fun write(key: String, json: String): Boolean {
         if (dao.json(key) == json) return false
         val group = groupOf(key)
         dao.upsert(ScreenCacheRow(key, group, json, stamp()))
@@ -64,8 +86,8 @@ class ScreenCacheStore(
             inFlight[key] ?: scope.async(start = CoroutineStart.LAZY) {
                 runCatching {
                     val json = fetchJson()
-                    // A full disk must not turn a good response into a load error.
-                    disk("store $key") { save(key, json) }
+                    // A full disk must not turn a good response into a load error: save catches it.
+                    save(key, json)
                     fresh.emit(key to json)
                     json
                 }

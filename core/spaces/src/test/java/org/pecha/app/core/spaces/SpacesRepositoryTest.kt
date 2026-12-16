@@ -133,6 +133,17 @@ class SpacesRepositoryTest {
         assertEquals(1, dao.entries.size)
     }
 
+    @Test fun `a first page of another size comes from the network and leaves the stored page alone`() = runTest {
+        var size = 0
+        remote.onMembers = { _, _ -> json("""{"list":[${(1..size).joinToString(",") { """{"user_id":"m$it"}""" }}],"total_members":60}""") }
+        val repository = repository()
+        size = SpacesRepository.FIRST_PAGE_LIMIT
+        repository.members("g1", skip = 0, limit = SpacesRepository.FIRST_PAGE_LIMIT)
+        size = 50
+        assertEquals(50, repository.members("g1", skip = 0, limit = 50).value().members.size)
+        assertEquals(SpacesRepository.FIRST_PAGE_LIMIT, repository.readStoredMembers("g1")?.members?.size)
+    }
+
     @Test fun `a page of some practice types is stored apart from all types`() = runTest {
         remote.onPractices = { _, _, types -> json("""{"practices":[{"type":"${types?.first()?.name?.lowercase() ?: "series"}"}],"total":1}""") }
         val repository = repository()
@@ -145,9 +156,9 @@ class SpacesRepositoryTest {
     @Test fun `each Discover sort has its own first page`() = runTest {
         remote.onDiscover = { _, sort -> json("""{"spaces":[{"id":"${sort?.name}"}],"total":1}""") }
         val repository = repository()
-        repository.discoverFirstPage("en", 20, SpaceSort.POPULAR).refresh()
-        repository.discoverFirstPage("en", 20, SpaceSort.NEWLY_ADDED).refresh()
-        assertEquals("POPULAR", repository.discoverFirstPage("en", 20, SpaceSort.POPULAR).read()?.groups?.single()?.id)
+        repository.discoverFirstPage("en", SpaceSort.POPULAR).refresh()
+        repository.discoverFirstPage("en", SpaceSort.NEWLY_ADDED).refresh()
+        assertEquals("POPULAR", repository.discoverFirstPage("en", SpaceSort.POPULAR).read()?.groups?.single()?.id)
         assertEquals(2, dao.entries.size)
     }
 

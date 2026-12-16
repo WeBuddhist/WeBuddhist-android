@@ -180,7 +180,7 @@ class PostsRepositoryTest {
         var round = 0
         remote.onComments = { _, _ -> round++; json("""{"comments":[{"id":"c$round"}],"total":1}""") }
         val seen = mutableListOf<List<String>>()
-        val job = launch { repository().watchComments("g1", "p1", limit = 20).collect { seen += it.value().comments.map { c -> c.id } } }
+        val job = launch { repository().watchComments("g1", "p1").collect { seen += it.value().comments.map { c -> c.id } } }
         runCurrent()
         val path = SignalPaths.groupPost("g1", "p1")
         signals.emit(path, mapOf(SignalFields.COMMENTS_CHANGED_AT to Instant.ofEpochSecond(1)))

@@ -49,7 +49,7 @@ class AccumulatorsRepositoryTest {
     @Test fun `the list's first page is stored per space and language`() = runTest {
         remote.onList = { _, _ -> json("""{"accumulators":[{"id":"a1"}],"total":1}""") }
         val repository = repository()
-        assertEquals("a1", repository.listFirstPage("g1", "bo", 20).refresh().value().accumulators.single().id)
+        assertEquals("a1", repository.listFirstPage("g1", "bo").refresh().value().accumulators.single().id)
         assertTrue(dao.entries.containsKey("v1:u:u1:bo:group_accumulators:g1"))
         // Later pages, and the paged list's own reads, go to the network.
         repository.list("g1", "bo", skip = 20, limit = 20)

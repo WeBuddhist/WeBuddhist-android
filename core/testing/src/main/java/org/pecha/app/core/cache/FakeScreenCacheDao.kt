@@ -19,7 +19,14 @@ class FakeScreenCacheDao : ScreenCacheDao {
     fun put(key: String, json: String, usedAt: Long = 0) =
         rows.update { it + (key to ScreenCacheRow(key, ScreenCacheStore.groupOf(key), json, usedAt)) }
 
-    override suspend fun json(key: String): String? = rows.value[key]?.json
+    /** Runs after every read has taken its value, to let a test slip another write in before the reader goes on. */
+    var afterRead: (suspend (key: String) -> Unit)? = null
+
+    override suspend fun json(key: String): String? {
+        val json = rows.value[key]?.json
+        afterRead?.invoke(key)
+        return json
+    }
 
     override fun observeJson(key: String): Flow<String?> = rows.map { it[key]?.json }
 

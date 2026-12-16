@@ -52,7 +52,9 @@ class LiveSignals(private val signals: RealtimeSignals?, private val session: Re
     ): Flow<SignalChange> = channelFlow {
         val diff = SignalFieldDiff(fields)
         val pending = LinkedHashMap<String, SignalChange>()
-        var flush: Job? = null
+        // Guarded by `pending`: whether a flush is waiting or sending. A change
+        // that lands while a flush sends is picked up by that flush's next round.
+        var flushing = false
         retryPermissionDenied(attempts = permissionRetries) { watchDoc(path) }
             .catch { e -> if (e !is CancellationException) Log.d(TAG, "No live updates for $path: $e") }
             .collect { snapshot ->
@@ -64,12 +66,23 @@ class LiveSignals(private val signals: RealtimeSignals?, private val session: Re
                         send(change)
                         continue
                     }
-                    synchronized(pending) { pending[change.field] = change }
-                    if (flush?.isActive != true) {
-                        flush = launch {
-                            delay(coalesceMillis)
-                            val due = synchronized(pending) { pending.values.toList().also { pending.clear() } }
-                            due.forEach { send(it) }
+                    val startFlush = synchronized(pending) {
+                        pending[change.field] = change
+                        !flushing.also { flushing = true }
+                    }
+                    if (startFlush) {
+                        launch {
+                            while (true) {
+                                delay(coalesceMillis)
+                                val due = synchronized(pending) {
+                                    pending.values.toList().also {
+                                        pending.clear()
+                                        if (it.isEmpty()) flushing = false
+                                    }
+                                }
+                                if (due.isEmpty()) break
+                                due.forEach { send(it) }
+                            }
                         }
                     }
                 }

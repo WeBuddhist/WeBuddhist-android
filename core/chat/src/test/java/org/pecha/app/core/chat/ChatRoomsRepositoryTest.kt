@@ -4,6 +4,7 @@ import java.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -90,6 +91,24 @@ class ChatRoomsRepositoryTest {
         assertTrue(repository.hasStoredUnreadChat())
         repository.markRead("r2")
         assertFalse(repository.hasStoredUnreadChat())
+    }
+
+    @Test fun `a refresh that lands while marking read is not overwritten by the older page`() = runTest {
+        dao.put(key, """{"rooms":[{"id":"r1","space_id":"g","unread":{"TEXT":3,"PRAYER":0}}],"total":1}""")
+        val repository = repository()
+        val newer = """{"rooms":[{"id":"r2","space_id":"g"},{"id":"r1","space_id":"g","unread":{"TEXT":4,"PRAYER":0}}],"total":2}"""
+        val store = repository.firstPage()!!.store
+        var slipped = false
+        // The first read of the page lets a refresh's save start before mark-read writes.
+        dao.afterRead = { k ->
+            if (k == key && !slipped) {
+                slipped = true
+                launch(UnconfinedTestDispatcher(testScheduler)) { store.save(key, newer) }
+            }
+        }
+        repository.markRead("r1", ChatMessageType.TEXT)
+        runCurrent()
+        assertEquals(listOf("r2", "r1"), repository.firstPage()!!.read()!!.rooms.map { it.id })
     }
 
     @Test fun `a v1 stored count clears too, and a failed mark leaves it`() = runTest {

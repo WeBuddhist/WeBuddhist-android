@@ -37,12 +37,12 @@ class ChatRoomsRepository(
     private val currentUserId: () -> String?,
 ) {
     /** The first page, stored per account. Null for a guest. */
-    fun firstPage(limit: Int = FIRST_PAGE_LIMIT): CachedResource<ChatRoomsPage>? {
+    fun firstPage(): CachedResource<ChatRoomsPage>? {
         val userId = currentUserId()?.ifEmpty { null } ?: return null
         return CachedResource(
             store = store,
             key = ScreenCacheKey.user("chat_rooms", userId, ""),
-            fetchJson = { remote.rooms(skip = 0, limit = limit) },
+            fetchJson = { remote.rooms(skip = 0, limit = FIRST_PAGE_LIMIT) },
             fromJson = { parseChatRoomsPage(it.jsonObject) },
             failureMessage = "Failed to load chat rooms",
         )
@@ -56,8 +56,8 @@ class ChatRoomsRepository(
      * rooms are listened to, and none while Firebase is signed out.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun watchRooms(limit: Int = FIRST_PAGE_LIMIT): Flow<Outcome<ChatRoomsPage>> {
-        val rooms = firstPage(limit) ?: return flowOf(Outcome.Error(NOT_SIGNED_IN))
+    fun watchRooms(): Flow<Outcome<ChatRoomsPage>> {
+        val rooms = firstPage() ?: return flowOf(Outcome.Error(NOT_SIGNED_IN))
         return channelFlow {
             val listed = MutableStateFlow<List<String>>(emptyList())
             val pending = Channel<Unit>(Channel.CONFLATED)
@@ -86,7 +86,7 @@ class ChatRoomsRepository(
         }
     }
 
-    suspend fun refreshRooms(limit: Int = FIRST_PAGE_LIMIT): Outcome<ChatRoomsPage> = firstPage(limit)?.refresh() ?: Outcome.Error(NOT_SIGNED_IN)
+    suspend fun refreshRooms(): Outcome<ChatRoomsPage> = firstPage()?.refresh() ?: Outcome.Error(NOT_SIGNED_IN)
 
     /** Any page from the network. */
     suspend fun rooms(skip: Int, limit: Int): Outcome<ChatRoomsPage> {
@@ -111,16 +111,16 @@ class ChatRoomsRepository(
 
     private suspend fun clearStoredUnread(roomId: String, messageType: String?) {
         val resource = firstPage() ?: return
-        val raw = resource.store.read(resource.key) ?: return
-        val updated = clearUnread(raw, roomId, messageType) ?: return
-        resource.store.save(resource.key, updated)
+        // In one step, so a refresh that lands meanwhile is not overwritten by the older page.
+        resource.store.update(resource.key) { clearUnread(it, roomId, messageType) }
     }
 
-    private companion object {
+    companion object {
+        /** The size of the stored first page; ask for later pages from `skip = page size`. */
         const val FIRST_PAGE_LIMIT = 20
-        const val MAX_WATCHED_ROOMS = 100
-        const val COALESCE_MILLIS = 500L
-        val ROOM_FIELDS = setOf(SignalFields.MESSAGES_CHANGED_AT, SignalFields.PRAYERS_CHANGED_AT)
-        val NOT_SIGNED_IN = AuthenticationFailure("Not authenticated")
+        private const val MAX_WATCHED_ROOMS = 100
+        private const val COALESCE_MILLIS = 500L
+        private val ROOM_FIELDS = setOf(SignalFields.MESSAGES_CHANGED_AT, SignalFields.PRAYERS_CHANGED_AT)
+        private val NOT_SIGNED_IN = AuthenticationFailure("Not authenticated")
     }
 }

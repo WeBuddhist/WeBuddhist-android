@@ -23,16 +23,16 @@ class AccumulatorsRepository(
     private val store: ScreenCacheStore,
     private val currentUserId: () -> String?,
 ) {
-    fun listFirstPage(groupId: String, language: String, limit: Int) = userResource(
+    fun listFirstPage(groupId: String, language: String) = userResource(
         "group_accumulators",
         language,
         listOf(groupId),
         "Failed to load group accumulators",
-        fetch = { remote.list(groupId, skip = 0, limit = limit, language = language) },
+        fetch = { remote.list(groupId, skip = 0, limit = FIRST_PAGE_LIMIT, language = language) },
         parse = ::parseGroupAccumulatorsPage,
     )
 
-    fun watchList(groupId: String, language: String, limit: Int) = listFirstPage(groupId, language, limit).watch()
+    fun watchList(groupId: String, language: String) = listFirstPage(groupId, language).watch()
 
     /** Any page from the network, as Flutter's paged list reads them. */
     suspend fun list(groupId: String, language: String, skip: Int, limit: Int) =
@@ -57,22 +57,22 @@ class AccumulatorsRepository(
     suspend fun delete(accumulatorId: String) = outcome("Failed to end group accumulator session") { remote.delete(accumulatorId) }
 
     /** Each ranking has its own stored first page. */
-    private fun members(accumulatorId: String, limit: Int, sortBy: GroupAccumulatorMemberSort) = userResource(
+    private fun members(accumulatorId: String, sortBy: GroupAccumulatorMemberSort) = userResource(
         "group_accumulator_members",
         "",
         listOf(accumulatorId, sortBy.name.lowercase()),
         "Failed to load group accumulator members",
-        fetch = { remote.members(accumulatorId, skip = 0, limit = limit, sortBy = sortBy) },
+        fetch = { remote.members(accumulatorId, skip = 0, limit = FIRST_PAGE_LIMIT, sortBy = sortBy) },
         parse = ::parseGroupAccumulatorMembersPage,
     )
 
     suspend fun readStoredMembers(accumulatorId: String, sortBy: GroupAccumulatorMemberSort): GroupAccumulatorMembersPage? =
-        members(accumulatorId, FIRST_PAGE_LIMIT, sortBy).read()
+        members(accumulatorId, sortBy).read()
 
-    /** The first page refreshes the stored one; later pages come from the network. */
+    /** The first page of [FIRST_PAGE_LIMIT] refreshes the stored one; other pages come from the network. */
     suspend fun members(accumulatorId: String, skip: Int, limit: Int, sortBy: GroupAccumulatorMemberSort): Outcome<GroupAccumulatorMembersPage> =
-        if (skip == 0) {
-            members(accumulatorId, limit, sortBy).refresh()
+        if (skip == 0 && limit == FIRST_PAGE_LIMIT) {
+            members(accumulatorId, sortBy).refresh()
         } else {
             outcome("Failed to load group accumulator members") {
                 parseGroupAccumulatorMembersPage(remote.members(accumulatorId, skip, limit, sortBy))
@@ -94,7 +94,8 @@ class AccumulatorsRepository(
         failureMessage = failureMessage,
     )
 
-    private companion object {
+    companion object {
+        /** The size of every stored first page; ask for later pages from `skip = page size`. */
         const val FIRST_PAGE_LIMIT = 20
     }
 }

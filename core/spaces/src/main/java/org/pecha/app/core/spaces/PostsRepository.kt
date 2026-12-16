@@ -49,21 +49,21 @@ class PostsRepository(
 
     // A space's posts
 
-    private fun posts(groupId: String, limit: Int) = userResource(
+    private fun posts(groupId: String) = userResource(
         "group_posts",
         "",
         groupId,
         "Failed to load group posts",
-        fetch = { remote.posts(groupId, skip = 0, limit = limit) },
+        fetch = { remote.posts(groupId, skip = 0, limit = FIRST_PAGE_LIMIT) },
         parse = ::parseConnectPostsPage,
     )
 
-    suspend fun readStoredPosts(groupId: String): ConnectPostsPage? = posts(groupId, FIRST_PAGE_LIMIT).read()
+    suspend fun readStoredPosts(groupId: String): ConnectPostsPage? = posts(groupId).read()
 
-    /** The first page refreshes the stored one; later pages come from the network. */
+    /** The first page of [FIRST_PAGE_LIMIT] refreshes the stored one; other pages come from the network. */
     suspend fun posts(groupId: String, skip: Int, limit: Int): Outcome<ConnectPostsPage> =
-        if (skip == 0) {
-            posts(groupId, limit).refresh()
+        if (skip == 0 && limit == FIRST_PAGE_LIMIT) {
+            posts(groupId).refresh()
         } else {
             outcome("Failed to load group posts") { parseConnectPostsPage(remote.posts(groupId, skip, limit)) }
         }
@@ -129,12 +129,12 @@ class PostsRepository(
 
     // Comments
 
-    fun commentsFirstPage(postId: String, limit: Int) = userResource(
+    fun commentsFirstPage(postId: String) = userResource(
         "post_comments",
         "all",
         postId,
         "Failed to load comments",
-        fetch = { remote.comments(postId, skip = 0, limit = limit) },
+        fetch = { remote.comments(postId, skip = 0, limit = FIRST_PAGE_LIMIT) },
         parse = ::parseConnectPostCommentsPage,
     )
 
@@ -147,8 +147,8 @@ class PostsRepository(
         live.changes(SignalPaths.groupPost(groupId, postId), setOf(SignalFields.COMMENTS_CHANGED_AT))
 
     /** The first page of comments, fetched again whenever someone comments. */
-    fun watchComments(groupId: String, postId: String, limit: Int): Flow<Outcome<ConnectPostCommentsPage>> {
-        val comments = commentsFirstPage(postId, limit)
+    fun watchComments(groupId: String, postId: String): Flow<Outcome<ConnectPostCommentsPage>> {
+        val comments = commentsFirstPage(postId)
         return channelFlow {
             launch { commentChanges(groupId, postId).collect { comments.refresh() } }
             comments.watch().collect { send(it) }
@@ -156,8 +156,8 @@ class PostsRepository(
     }
 
     suspend fun comments(postId: String, skip: Int, limit: Int): Outcome<ConnectPostCommentsPage> =
-        if (skip == 0) {
-            commentsFirstPage(postId, limit).refresh()
+        if (skip == 0 && limit == FIRST_PAGE_LIMIT) {
+            commentsFirstPage(postId).refresh()
         } else {
             outcome("Failed to load comments") { parseConnectPostCommentsPage(remote.comments(postId, skip, limit)) }
         }
@@ -187,7 +187,8 @@ class PostsRepository(
         failureMessage = failureMessage,
     )
 
-    private companion object {
+    companion object {
+        /** The size of every stored first page; ask for later pages from `skip = page size`. */
         const val FIRST_PAGE_LIMIT = 20
     }
 }
