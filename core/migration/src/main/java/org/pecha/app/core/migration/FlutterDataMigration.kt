@@ -38,6 +38,9 @@ import org.pecha.app.core.timer.PendingTimerStopRow
 interface DataMigrationProgress {
     var done: Boolean
     var attempts: Int
+
+    /** The parts already moved: a retry skips them, since the app may have sent and emptied those queues since. */
+    var moved: Set<String>
 }
 
 class SharedPrefsDataMigrationProgress(context: Context) : DataMigrationProgress {
@@ -50,6 +53,10 @@ class SharedPrefsDataMigrationProgress(context: Context) : DataMigrationProgress
     override var attempts: Int
         get() = prefs.getInt("flutter_data_attempts", 0)
         set(value) { prefs.edit(commit = true) { putInt("flutter_data_attempts", value) } }
+
+    override var moved: Set<String>
+        get() = prefs.getStringSet("flutter_data_moved", null).orEmpty().toSet()
+        set(value) { prefs.edit(commit = true) { putStringSet("flutter_data_moved", value) } }
 }
 
 /** Puts a picture the Flutter app kept into the image cache, under the URL it came from. */
@@ -97,10 +104,13 @@ class CoilBeadImageCache(private val context: Context) : BeadImageCache {
  * not only the signed-in one's. Server copies (plan lists, the catalogue,
  * timer pages, routines) stay behind: the first launch fetches them again.
  *
- * Safe to run again: a count already in Room and a queue that already has
- * rows are left alone, and an enrolment is kept once. A box that cannot be
- * read is reported and skipped; the others still move. If a box fails, the
- * move runs again on the next launch, at most [MAX_ATTEMPTS] times. The
+ * A box that cannot be read is reported and skipped; the others still
+ * move. Each part that moved is recorded, and if one failed, only the
+ * parts not yet moved run again on the next launch, at most
+ * [MAX_ATTEMPTS] times: by then the app may have sent and emptied what
+ * moved, and moving it again would send it twice. Within a part, a count
+ * already in Room and a queue that already has rows are left alone (a part
+ * cut off before it was recorded), and an enrolment is kept once. The
  * Flutter files are never changed.
  */
 class FlutterDataMigration(
@@ -132,11 +142,11 @@ class FlutterDataMigration(
     private suspend fun run() {
         if (progress.done) return
         val ok = listOf(
-            step("mala counts", ::moveMalaCounts),
-            step("group mala counts", ::moveGroupCounts),
-            step("plan actions", ::movePlanActions),
-            step("series enrolments", ::moveSeriesEnrollments),
-            step("timer stops", ::moveTimerStops),
+            step(MALA_BOX, "mala counts", ::moveMalaCounts),
+            step(GROUP_MALA_BOX, "group mala counts", ::moveGroupCounts),
+            step(PLANS_BOX, "plan actions", ::movePlanActions),
+            step(HOME_BOX, "series enrolments", ::moveSeriesEnrollments),
+            step(TIMERS_BOX, "timer stops", ::moveTimerStops),
         ).all { it }
         progress.attempts += 1
         if (ok || progress.attempts >= MAX_ATTEMPTS) {
@@ -145,8 +155,11 @@ class FlutterDataMigration(
         }
     }
 
-    private suspend fun step(what: String, move: suspend () -> Unit): Boolean = try {
-        move()
+    private suspend fun step(id: String, what: String, move: suspend () -> Unit): Boolean = try {
+        if (id !in progress.moved) {
+            move()
+            progress.moved += id
+        }
         true
     } catch (e: CancellationException) {
         throw e

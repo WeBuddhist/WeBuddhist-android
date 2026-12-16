@@ -34,6 +34,7 @@ class FlutterDataMigrationTest {
     private val progress = object : DataMigrationProgress {
         override var done = false
         override var attempts = 0
+        override var moved = emptySet<String>()
     }
     private val recorded = mutableListOf<String>()
 
@@ -210,6 +211,32 @@ class FlutterDataMigrationTest {
         assertTrue(progress.done)
         assertEquals(2, stops.forUser("user-1").size)
         assertEquals(4, actions.pending("user-1").size)
+    }
+
+    @Test
+    fun `a retry does not move again what the first launch moved and the app has since sent`() = runTest {
+        var failing = true
+        val boxes = HiveBoxSource { name, keep ->
+            if (failing && name == "mala_counts") throw java.io.IOException("busy")
+            FlutterHiveFiles(tmp.root).read(name, keep)
+        }
+        migration(boxes).runOnce()
+        assertFalse(progress.done)
+        // The app sends the moved queues during that session, which empties them.
+        actions.rows.clear()
+        stops.rows.clear()
+        series.rows.clear()
+        groups.rows.value = emptyMap()
+
+        failing = false
+        migration(boxes).runOnce()
+
+        assertTrue(progress.done)
+        assertEquals(216, counts.count("user-1", "preset-a")?.total)
+        assertTrue(actions.rows.isEmpty())
+        assertTrue(stops.rows.isEmpty())
+        assertTrue(series.rows.isEmpty())
+        assertTrue(groups.rows.value.isEmpty())
     }
 
     @Test
