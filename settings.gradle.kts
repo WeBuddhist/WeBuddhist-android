@@ -46,6 +46,7 @@ include(":core:spaces")
 include(":core:chat")
 include(":core:timer")
 include(":core:practice")
+include(":core:mala")
 include(":core:plans")
 include(":core:testing")
 
