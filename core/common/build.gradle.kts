@@ -10,7 +10,7 @@ android {
 // App-wide DI pieces (AppScope, AppConfig) and the error types every layer maps to.
 dependencies {
     api(libs.retrofit)
-    implementation(libs.kotlinx.serialization.json)
+    api(libs.kotlinx.serialization.json)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.crashlytics)
 }
