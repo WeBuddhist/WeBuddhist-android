@@ -5,6 +5,9 @@ import java.time.LocalDate
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import org.pecha.app.core.error.AuthorizationException
+import org.pecha.app.core.error.AuthorizationFailure
+import org.pecha.app.core.error.Failure
 import org.pecha.app.core.json.obj
 import org.pecha.app.core.json.parseApiInstant
 import org.pecha.app.core.json.string
@@ -12,8 +15,9 @@ import org.pecha.app.core.json.string
 /*
  * The author's lock on a plan day (Studio) and the calendar rule used when
  * there is none. Ported from Flutter `plans/domain/day_lock.dart`
- * (WeBuddhist-app d3a07e671). The 403 `DAY_LOCKED` exception and failure
- * come with the plans repository (step 6).
+ * (WeBuddhist-app d3a07e671). A refused locked day is the error
+ * interceptor's 403 `AuthorizationException` (an `AuthorizationFailure` once
+ * mapped) with code `DAY_LOCKED`; [dayLockOf] reads the lock off either.
  */
 
 /** How the author locked a day. A day with no lock has none and follows [lockedByCalendar]. */
@@ -97,9 +101,10 @@ fun daysOpenedSince(serverLocks: Map<Int, DayLock>, now: Instant = Instant.now()
  * mode, OPEN or a LOCKED_UNTIL without a date still reads as LOCKED: the
  * server said no.
  */
-fun dayLockFromErrorBody(body: JsonElement?): DayLock? {
-    val detail = (body as? JsonObject)?.obj("detail") ?: return null
-    if (detail.string("code") != "DAY_LOCKED") return null
+fun dayLockFromErrorBody(body: JsonElement?): DayLock? = dayLockFromDetail((body as? JsonObject)?.obj("detail"))
+
+private fun dayLockFromDetail(detail: JsonObject?): DayLock? {
+    if (detail?.string("code") != DAY_LOCKED) return null
     val mode = DayLockMode.of(detail["lock_mode"])
     val unlocksAt = unlocksAtOf(detail["unlocks_at"])
     return if (mode == DayLockMode.LOCKED_UNTIL && unlocksAt != null) DayLock(mode, unlocksAt) else DayLock(DayLockMode.LOCKED)
@@ -111,3 +116,12 @@ fun dayLockFromErrorBody(body: JsonElement?): DayLock? {
  */
 fun closingLock(listLock: DayLock? = null, detailLock: DayLock? = null, now: Instant = Instant.now()): DayLock? =
     listOfNotNull(detailLock, listLock).firstOrNull { it.isClosedByAuthor(now) }
+
+/** The 403 code of a refused locked day. */
+const val DAY_LOCKED = "DAY_LOCKED"
+
+/** The lock of a refused locked day; null for any other error. */
+fun dayLockOf(error: Throwable): DayLock? = (error as? AuthorizationException)?.let { dayLockFromDetail(it.detail) }
+
+/** The lock of a refused locked day (Flutter `DayLockedFailure`); null for any other failure. */
+val Failure.dayLock: DayLock? get() = (this as? AuthorizationFailure)?.let { dayLockFromDetail(it.detail) }

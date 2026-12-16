@@ -65,4 +65,14 @@ class PlanCalendarTest {
         assertEquals("1 May 2026", PlanDateFormat.formatRangeOrSingle(date(5, 1), null))
         assertNull(PlanDateFormat.formatRangeOrSingle(null, date(5, 1)))
     }
+
+    /** Ported from Flutter `plan_day_lock_storage_test.dart`. */
+    @Test
+    fun `locked days are not missed`() {
+        val today = date(9, 15)
+        val start = today.minusDays(4)
+
+        assertEquals(3, calculateMissedDays(start, 10, mapOf(1 to true), today = today))
+        assertEquals(2, calculateMissedDays(start, 10, mapOf(1 to true), lockedDays = setOf(3, 8), today = today))
+    }
 }
