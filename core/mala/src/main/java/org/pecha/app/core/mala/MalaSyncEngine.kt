@@ -16,10 +16,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import org.pecha.app.core.error.AuthenticationFailure
+import org.pecha.app.core.error.AuthorizationException
 import org.pecha.app.core.error.ExceptionMapper
+import org.pecha.app.core.error.NotFoundException
 import org.pecha.app.core.error.Outcome
 import org.pecha.app.core.error.ServerException
 import org.pecha.app.core.error.UnknownFailure
+import org.pecha.app.core.error.ValidationException
 
 /** Why a sync ran; for logs and the sync-failed analytics event, as Flutter's names. */
 enum class SyncReason(val wire: String) {
@@ -216,16 +219,28 @@ class MalaSyncEngine(
         }
     }
 
-    /** Under [running]. */
+    /**
+     * Under [running]. Sends each unsent count on its own: one the server
+     * refuses for good ([isRefusedForGood]) is kept, since dropping it would
+     * lose beads, and the rest still go; it is tried again on the next tap,
+     * launch or reconnect, not on the quick retry, which would only ask
+     * again for what the server refuses. A failure that may pass (offline,
+     * the session, the server) stops the sweep and schedules the retry.
+     * Flutter sent them all in one go, so the first refusal blocked them all.
+     */
     private suspend fun sweepOrScheduleRetry(userId: String, reason: SyncReason) {
         try {
             for (presetId in counts.dirtyPresetIds(userId)) {
-                val row = counts.read(userId, presetId)
-                if (row.isDirty) pushTotal(userId, presetId, row.total)
+                sendUnlessRefused("mala count $presetId") {
+                    val row = counts.read(userId, presetId)
+                    if (row.isDirty) pushTotal(userId, presetId, row.total)
+                }
             }
             for (id in counts.dirtyGroupIds(userId)) {
-                val row = counts.readGroup(userId, id)
-                if (row.isDirty) pushGroupTotal(userId, id, row.total)
+                sendUnlessRefused("space mala count $id") {
+                    val row = counts.readGroup(userId, id)
+                    if (row.isDirty) pushGroupTotal(userId, id, row.total)
+                }
             }
             retryAttempt = 0
             retry?.cancel()
@@ -239,7 +254,19 @@ class MalaSyncEngine(
         }
     }
 
-    private suspend fun pushTotal(userId: String, presetId: String, sending: Int) {
+    /** Runs [send]; a refusal for good is logged and swallowed, anything else is thrown. */
+    private suspend fun sendUnlessRefused(what: String, send: suspend () -> Unit) {
+        try {
+            send()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (!isRefusedForGood(e)) throw e
+            Log.w(TAG, "The server refuses the $what; kept for later: ${e.javaClass.simpleName}")
+        }
+    }
+
+    private suspend fun pushTotal(userId: String, presetId: String, sending: Int, recreated: Boolean = false) {
         val before = counts.read(userId, presetId)
         // The first time only: create the accumulator; it starts at 0 and the update below sends the total.
         val accumulatorId = before.accumulatorId ?: run {
@@ -248,7 +275,16 @@ class MalaSyncEngine(
             counts.edit(userId, presetId) { it.copy(accumulatorId = created) }
             created
         }
-        val answer = remote.updateUserAccumulator(accumulatorId, sending)
+        val answer = try {
+            remote.updateUserAccumulator(accumulatorId, sending)
+        } catch (e: NotFoundException) {
+            // Deleted elsewhere (a reset on another device): as when the
+            // seed finds none, everything counted here is unsent, and the
+            // next accumulator gets it. Once, so a second 404 is a refusal.
+            if (recreated || before.accumulatorId == null) throw e
+            counts.edit(userId, presetId) { it.copy(accumulatorId = null, syncedTotal = 0) }
+            return pushTotal(userId, presetId, counts.read(userId, presetId).total, recreated = true)
+        }
         val confirmed = maxOf(answer.total, sending)
         val newlySynced = confirmed - before.syncedTotal
         // Re-read under the lock: taps may have landed during the request.
@@ -287,6 +323,14 @@ class MalaSyncEngine(
     }
 
     companion object {
+        /**
+         * Asking again cannot help: the target is gone (404), the request is
+         * invalid (400, 409, 422), or the user may not (403 with a token;
+         * without one it is a session problem, which may pass).
+         */
+        fun isRefusedForGood(e: Exception) =
+            e is NotFoundException || e is ValidationException || (e is AuthorizationException && e.sentWithBearer)
+
         const val DEBOUNCE_MS = 5_000L
         const val MAX_BACKOFF_SECONDS = 60L
         const val IDLE_TIMEOUT_MS = 30_000L

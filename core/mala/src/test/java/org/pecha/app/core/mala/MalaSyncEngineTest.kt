@@ -14,7 +14,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.pecha.app.core.error.AuthenticationFailure
+import org.pecha.app.core.error.AuthorizationException
 import org.pecha.app.core.error.NetworkException
+import org.pecha.app.core.error.NotFoundException
 import org.pecha.app.core.error.Outcome
 
 /**
@@ -89,6 +91,43 @@ class MalaSyncEngineTest {
         // Before the session is handed over, not by a later sync under the new account.
         assertEquals(listOf("update acc-1 10", "update acc-1 13"), updates())
         assertFalse(read().isDirty)
+    }
+
+    @Test
+    fun `a count whose accumulator was deleted elsewhere gets a new one, and the rest still go`() = runTest {
+        write(MalaCountRow(userA, presetId, total = 30, syncedTotal = 20, accumulatorId = "acc-gone"))
+        write(MalaCountRow(userA, "preset-2", total = 5))
+        writeGroup(GroupMalaCountRow(userA, groupAccId, total = 9))
+        remote.onUpdate = { id, count ->
+            if (id == "acc-gone") throw NotFoundException("Accumulator not found")
+            MalaCount(accumulatorId = id, total = count)
+        }
+
+        engine().flush(SyncReason.DEBOUNCE)
+
+        assertTrue("create $presetId" in remote.calls)
+        assertTrue("update acc-$presetId 30" in remote.calls)
+        assertEquals("acc-$presetId", read().accumulatorId)
+        assertFalse(read().isDirty)
+        assertFalse(counts.read(userA, "preset-2").isDirty)
+        assertFalse(counts.readGroup(userA, groupAccId).isDirty)
+    }
+
+    @Test
+    fun `a count the server refuses for good is kept, does not block the rest, and is not hammered`() = runTest {
+        writeGroup(GroupMalaCountRow(userA, groupAccId, total = 9))
+        write(MalaCountRow(userA, presetId, total = 5))
+        remote.onSubmitGroup = { _, _ -> throw AuthorizationException("You left this space") }
+        val engine = engine()
+
+        engine.flush(SyncReason.DEBOUNCE)
+        remote.calls.clear()
+        advanceTimeBy(5 * 60_000)
+        runCurrent()
+
+        assertFalse(read().isDirty)
+        assertTrue(counts.readGroup(userA, groupAccId).isDirty)
+        assertTrue("no quick retries for a refusal", remote.calls.isEmpty())
     }
 
     @Test
