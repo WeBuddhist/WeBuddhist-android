@@ -1,5 +1,6 @@
 package org.pecha.app.core.error
 
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -47,6 +48,16 @@ class ErrorResponsesTest {
     fun `a 403 keeps its code so GUEST_NOT_ALLOWED can be recognised`() {
         val e = ErrorResponses.toException(403, """{"detail":"GUEST_NOT_ALLOWED"}""") as AuthorizationException
         assertEquals("GUEST_NOT_ALLOWED", e.code)
+    }
+
+    @Test
+    fun `a 403 with detail error keeps it as the code, and keeps the detail`() {
+        val e = ErrorResponses.toException(
+            403,
+            """{"detail":{"error":"GROUP_BANNED","message":"Cannot rejoin until 25 Sep 2026","expires_at":"2026-09-25T10:11:15.952092+00:00"}}""",
+        ) as AuthorizationException
+        assertEquals("GROUP_BANNED", e.code)
+        assertEquals("2026-09-25T10:11:15.952092+00:00", e.detail?.get("expires_at")?.jsonPrimitive?.content)
     }
 
     @Test
