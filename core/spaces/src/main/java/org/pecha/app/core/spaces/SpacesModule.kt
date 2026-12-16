@@ -42,6 +42,11 @@ object SpacesModule {
 
     @Provides
     fun accumulatorsRemote(v1: SpacesV1Api): AccumulatorsRemote = ApiAccumulatorsRemote(v1)
+
+    @Provides
+    @Singleton
+    fun accumulatorsRepository(remote: AccumulatorsRemote, store: ScreenCacheStore, auth: AuthService): AccumulatorsRepository =
+        AccumulatorsRepository(remote, store, currentUserId = { auth.state.value.userId })
 }
 
 /** The signed-in or guest account's id, as Flutter's `currentUserIdSync`; null when signed out. */
