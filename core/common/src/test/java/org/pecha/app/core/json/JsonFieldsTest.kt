@@ -43,6 +43,8 @@ class JsonFieldsTest {
         // No offset: device local time.
         assertEquals(Instant.parse("2026-12-11T17:00:00Z"), parseApiInstant("2026-12-11T22:30:00", kolkata))
         assertEquals(Instant.parse("2026-12-10T18:30:00Z"), parseApiInstant("2026-12-11", kolkata))
+        // Posts send microseconds and +00:00.
+        assertEquals(Instant.parse("2026-12-15T05:28:39.423803Z"), parseApiInstant("2026-12-15T05:28:39.423803+00:00", kolkata))
         assertNull(parseApiInstant("", kolkata))
         assertNull(parseApiInstant("soon", kolkata))
     }
