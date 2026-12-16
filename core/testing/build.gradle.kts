@@ -15,4 +15,5 @@ dependencies {
     api(project(":core:chat"))
     api(project(":core:practice"))
     api(project(":core:plans"))
+    api(project(":core:mala"))
 }
