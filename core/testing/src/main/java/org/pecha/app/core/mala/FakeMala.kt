@@ -1,5 +1,7 @@
 package org.pecha.app.core.mala
 
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -129,34 +131,42 @@ class FakeSpaceMantraRemote : SpaceMantraRemote {
     }
 }
 
+/** Like Room, every call fails once its coroutine is cancelled. */
 class FakeMalaCountDao : MalaCountDao {
     val rows = MutableStateFlow<Map<Pair<String, String>, MalaCountRow>>(emptyMap())
 
-    override suspend fun count(userId: String, presetId: String) = rows.value[userId to presetId]
+    override suspend fun count(userId: String, presetId: String) = roomCall { rows.value[userId to presetId] }
 
     override fun observe(userId: String, presetId: String): Flow<MalaCountRow?> = rows.map { it[userId to presetId] }
 
-    override suspend fun upsert(row: MalaCountRow) {
+    override suspend fun upsert(row: MalaCountRow) = roomCall {
         rows.value = rows.value + ((row.userId to row.presetId) to row)
     }
 
-    override suspend fun dirtyPresetIds(userId: String) = rows.value.values.filter { it.userId == userId && it.isDirty }.map { it.presetId }
+    override suspend fun dirtyPresetIds(userId: String) = roomCall { rows.value.values.filter { it.userId == userId && it.isDirty }.map { it.presetId } }
 
-    override suspend fun deleteSynced(userId: String) {
+    override suspend fun deleteSynced(userId: String) = roomCall {
         rows.value = rows.value.filterValues { it.userId != userId || it.isDirty }
     }
 }
 
+/** Like Room, every call fails once its coroutine is cancelled. */
 class FakeGroupMalaCountDao : GroupMalaCountDao {
     val rows = MutableStateFlow<Map<Pair<String, String>, GroupMalaCountRow>>(emptyMap())
 
-    override suspend fun count(userId: String, groupAccumulatorId: String) = rows.value[userId to groupAccumulatorId]
+    override suspend fun count(userId: String, groupAccumulatorId: String) = roomCall { rows.value[userId to groupAccumulatorId] }
 
     override fun observe(userId: String, groupAccumulatorId: String): Flow<GroupMalaCountRow?> = rows.map { it[userId to groupAccumulatorId] }
 
-    override suspend fun upsert(row: GroupMalaCountRow) {
+    override suspend fun upsert(row: GroupMalaCountRow) = roomCall {
         rows.value = rows.value + ((row.userId to row.groupAccumulatorId) to row)
     }
 
-    override suspend fun dirtyIds(userId: String) = rows.value.values.filter { it.userId == userId && it.isDirty }.map { it.groupAccumulatorId }
+    override suspend fun dirtyIds(userId: String) = roomCall { rows.value.values.filter { it.userId == userId && it.isDirty }.map { it.groupAccumulatorId } }
+}
+
+/** Room's suspend DAO calls throw [kotlinx.coroutines.CancellationException] when their coroutine was cancelled. */
+private suspend inline fun <T> roomCall(block: () -> T): T {
+    currentCoroutineContext().ensureActive()
+    return block()
 }

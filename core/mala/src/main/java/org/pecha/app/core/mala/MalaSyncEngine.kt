@@ -4,6 +4,7 @@ import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -121,7 +122,7 @@ class MalaSyncEngine(
             sweepAgain = true
             return false
         }
-        debounce?.cancel()
+        cancelDebounce()
         try {
             sweepOrScheduleRetry(userId, reason)
         } finally {
@@ -174,6 +175,16 @@ class MalaSyncEngine(
     }
 
     /**
+     * Drops a pending timed send, as this sync covers it. Not when this sync
+     * *is* that timed send: cancelling itself would stop it at its first
+     * database call, and nothing would go out.
+     */
+    private suspend fun cancelDebounce() {
+        val pending = debounce ?: return
+        if (pending !== currentCoroutineContext()[Job]) pending.cancel()
+    }
+
+    /**
      * Runs [block] as the only sync, after the one running. Unlike [flush],
      * a trigger during it does not sweep again: the session was cleared, and
      * a tap that landed meanwhile creates a new accumulator on the next sync.
@@ -183,7 +194,7 @@ class MalaSyncEngine(
         if (withTimeoutOrNull(IDLE_TIMEOUT_MS) { running.lock() } == null) {
             return Outcome.Error(UnknownFailure("Timed out waiting for the mala sync before $what"))
         }
-        debounce?.cancel()
+        cancelDebounce()
         return try {
             block(userId)
             Outcome.Success(Unit)
