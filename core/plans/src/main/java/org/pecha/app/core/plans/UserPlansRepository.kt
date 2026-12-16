@@ -13,7 +13,10 @@ import org.pecha.app.core.cache.CachedResource
 import org.pecha.app.core.cache.ScreenCacheKey
 import org.pecha.app.core.cache.ScreenCacheStore
 import org.pecha.app.core.error.AuthenticationFailure
+import org.pecha.app.core.error.AuthorizationException
+import org.pecha.app.core.error.NotFoundException
 import org.pecha.app.core.error.Outcome
+import org.pecha.app.core.error.ValidationException
 import org.pecha.app.core.error.outcome
 
 /**
@@ -128,19 +131,37 @@ class UserPlansRepository(
 
     suspend fun deleteTask(taskId: String) = act(PendingPlanActionType.DELETE_TASK, taskId, "Failed to delete task")
 
-    /** Queues the action, sends it, and takes it off the queue once the server has it. A failure leaves it queued. */
+    /**
+     * Queues the action, sends it, and takes it off the queue once the server
+     * has it, or already had it ([isAlreadyDone]). A refusal that will never
+     * change ([isRefusedForGood]) is reported and not kept; any other failure
+     * leaves it queued.
+     */
     private suspend fun act(type: PendingPlanActionType, targetId: String, failureMessage: String): Outcome<Unit> {
         val userId = userId() ?: return SIGNED_OUT
         val id = pending.insert(PendingPlanActionRow(userId = userId, type = type.wire, targetId = targetId, createdAtMs = nowMs()))
         return outcome(failureMessage) {
-            send(type, targetId)
+            try {
+                send(type, targetId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (isAlreadyDone(type, e)) {
+                    pending.delete(id)
+                    return@outcome
+                }
+                if (isRefusedForGood(e)) pending.delete(id)
+                throw e
+            }
             pending.delete(id)
         }
     }
 
     /**
-     * Sends the signed-in user's queued actions, oldest first, stopping at
-     * the first that fails so their order holds. Never throws.
+     * Sends the signed-in user's queued actions, oldest first. An action the
+     * server already has, or refuses for good, leaves the queue and the next
+     * one goes; any other failure (offline, the session, the server) stops
+     * here so their order holds. Never throws.
      */
     suspend fun flushPendingPlanActions() {
         val userId = userId() ?: return
@@ -148,12 +169,12 @@ class UserPlansRepository(
             for (action in pending.pending(userId)) {
                 try {
                     send(action.actionType, action.targetId)
-                    pending.delete(action.id)
                 } catch (e: CancellationException) {
                     throw e
-                } catch (_: Exception) {
-                    return
+                } catch (e: Exception) {
+                    if (!isAlreadyDone(action.actionType, e) && !isRefusedForGood(e)) return
                 }
+                pending.delete(action.id)
             }
         }
     }
@@ -170,6 +191,25 @@ class UserPlansRepository(
 
     private companion object {
         val SIGNED_OUT = Outcome.Error(AuthenticationFailure("Not authenticated"))
+
+        /**
+         * The server already holds what the action asked for: joined or
+         * completed (409), or the plan left or task deleted (404). Flutter
+         * kept these queued, and the first one blocked every later action.
+         */
+        fun isAlreadyDone(type: PendingPlanActionType, e: Exception) = when (type) {
+            PendingPlanActionType.SUBSCRIBE, PendingPlanActionType.COMPLETE_TASK, PendingPlanActionType.COMPLETE_SUB_TASK ->
+                e is ValidationException && e.statusCode == 409
+            PendingPlanActionType.UNSUBSCRIBE, PendingPlanActionType.DELETE_TASK -> e is NotFoundException
+        }
+
+        /**
+         * Sending again cannot succeed: the target is gone (404), the request
+         * is invalid (400, 409, 422), or the user may not (403 with a token;
+         * without one it is a session problem, kept for later).
+         */
+        fun isRefusedForGood(e: Exception) =
+            e is NotFoundException || e is ValidationException || (e is AuthorizationException && e.sentWithBearer)
     }
 }
 

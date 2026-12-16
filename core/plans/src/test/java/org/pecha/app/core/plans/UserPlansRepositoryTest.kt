@@ -19,7 +19,10 @@ import org.pecha.app.core.error.AuthenticationFailure
 import org.pecha.app.core.error.AuthorizationException
 import org.pecha.app.core.error.NetworkException
 import org.pecha.app.core.error.NetworkFailure
+import org.pecha.app.core.error.NotFoundException
+import org.pecha.app.core.error.NotFoundFailure
 import org.pecha.app.core.error.Outcome
+import org.pecha.app.core.error.ValidationException
 
 /**
  * Ported from Flutter `day_locked_refusal_test.dart` (enrolled days)
@@ -149,6 +152,80 @@ class UserPlansRepositoryTest {
         repository.flushPendingPlanActions()
 
         assertEquals(listOf("completeSubTask"), pending.rows.map { it.type })
+    }
+
+    @Test
+    fun `an action the server refuses for good is dropped, and the queue goes on`() = runTest {
+        remote.onAction = { _, _ -> throw NetworkException("offline") }
+        val repository = repository()
+        repository.completeTask("t1")
+        repository.completeTask("t2")
+        repository.completeSubTask("s1")
+        remote.calls.clear()
+        remote.onAction = { _, id ->
+            when (id) {
+                "t1" -> throw NotFoundException("Task not found")
+                "t2" -> throw AuthorizationException("Not your plan")
+            }
+        }
+
+        repository.flushPendingPlanActions()
+
+        assertEquals(listOf("completeTask t1", "completeTask t2", "completeSubTask s1"), remote.calls)
+        assertTrue(pending.rows.isEmpty())
+    }
+
+    @Test
+    fun `an action the server already has counts as sent`() = runTest {
+        remote.onAction = { _, _ -> throw NetworkException("offline") }
+        val repository = repository()
+        repository.subscribeToPlan("p1")
+        repository.completeTask("t1")
+        repository.unenrollFromPlan("p2")
+        repository.completeTask("t3")
+        remote.calls.clear()
+        remote.onAction = { name, _ ->
+            when (name) {
+                "enroll", "completeTask" -> throw ValidationException("Already", statusCode = 409)
+                "unenroll" -> throw NotFoundException("Not enrolled")
+            }
+        }
+
+        repository.flushPendingPlanActions()
+
+        assertEquals(4, remote.calls.size)
+        assertTrue(pending.rows.isEmpty())
+    }
+
+    @Test
+    fun `a session problem keeps the queue as it is`() = runTest {
+        remote.onAction = { _, _ -> throw NetworkException("offline") }
+        val repository = repository()
+        repository.completeTask("t1")
+        repository.completeTask("t2")
+        remote.onAction = { _, _ -> throw AuthorizationException("Forbidden", sentWithBearer = false) }
+
+        repository.flushPendingPlanActions()
+
+        assertEquals(listOf("t1", "t2"), pending.rows.map { it.targetId })
+    }
+
+    @Test
+    fun `joining a plan already joined succeeds and queues nothing`() = runTest {
+        remote.onAction = { _, _ -> throw ValidationException("Already enrolled", statusCode = 409) }
+
+        assertEquals(Outcome.Success(Unit), repository().subscribeToPlan("p1"))
+        assertTrue(pending.rows.isEmpty())
+    }
+
+    @Test
+    fun `an action refused for good reports it and is not left queued`() = runTest {
+        remote.onAction = { _, _ -> throw NotFoundException("Task not found") }
+
+        val result = repository().completeTask("t1")
+
+        assertTrue(result.failure() is NotFoundFailure)
+        assertTrue(pending.rows.isEmpty())
     }
 
     @Test
