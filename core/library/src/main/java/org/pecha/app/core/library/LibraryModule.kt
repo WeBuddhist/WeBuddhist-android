@@ -5,10 +5,12 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import org.pecha.app.core.di.AppScope
 import org.pecha.app.core.network.LibraryApi
 import retrofit2.Retrofit
 
-/** The library API and its remote; the repository joins in a later step. */
+/** The library API, its remote and the repository, one per process: its memory of loaded texts is shared. */
 @Module
 @InstallIn(SingletonComponent::class)
 object LibraryModule {
@@ -18,4 +20,8 @@ object LibraryModule {
 
     @Provides
     fun libraryRemote(api: LibraryV2Api): LibraryRemote = ApiLibraryRemote(api)
+
+    @Provides
+    @Singleton
+    fun libraryRepository(remote: LibraryRemote, @AppScope scope: CoroutineScope): LibraryRepository = LibraryRepository(remote, scope)
 }
