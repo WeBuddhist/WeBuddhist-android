@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android 13+ asks for it at runtime; NotificationPermission. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The battery-optimisation exemption dialog, as the Flutter app declares. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+</manifest>
