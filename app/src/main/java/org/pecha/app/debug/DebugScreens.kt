@@ -1,7 +1,9 @@
 package org.pecha.app.debug
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -19,7 +21,8 @@ import org.pecha.app.core.theme.ThemeMode
 @Composable
 fun DebugScreens(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onLanguage: (String) -> Unit, host: SignInHost) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    Column(Modifier.fillMaxSize()) {
+    // Drawn over the Me tab: an opaque background, so no tab shows the screen beneath.
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         PrimaryTabRow(selectedTabIndex = tab, modifier = Modifier.statusBarsPadding()) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Theme") })
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Auth") })
