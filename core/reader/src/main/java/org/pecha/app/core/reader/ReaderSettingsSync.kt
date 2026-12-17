@@ -194,18 +194,27 @@ class ReaderSettingsSync(
             languageMatches = languagesMatch(language, server.chantLanguage ?: response.contentLanguage),
         )
 
-        if (ReaderSyncBlock.APPEARANCE in plan.apply) local.applyAppearance(plan.target.appearance)
-        if (ReaderSyncBlock.CHANT in plan.apply) local.applyChant(plan.target.chantPicks)
-        if (ReaderSyncBlock.LIST_LANGUAGE in plan.apply) local.applyListLanguage(plan.target.listLanguage)
+        // Each applied block is read back right after it is written, rather
+        // than taken from the server: a setting this app does not recognise
+        // reads as its default, and must not count as an edit. Reading it at
+        // once, not after every block is written, keeps a change made
+        // meanwhile to another block out of what counts as saved, so the
+        // push below still sees it. Blocks going up keep the server's value,
+        // so the push sees them as changed; the rest keep what the plan saw.
+        var onServer = blocks.withBlocksFrom(server, plan.upload)
+        suspend fun apply(block: ReaderSyncBlock, write: suspend () -> Unit) {
+            if (block !in plan.apply) return
+            write()
+            onServer = onServer.withBlocksFrom(readLocal().second, listOf(block))
+        }
+        apply(ReaderSyncBlock.APPEARANCE) { local.applyAppearance(plan.target.appearance) }
+        apply(ReaderSyncBlock.CHANT) { local.applyChant(plan.target.chantPicks) }
+        apply(ReaderSyncBlock.LIST_LANGUAGE) { local.applyListLanguage(plan.target.listLanguage) }
         if (stale(epoch)) return
 
-        // Read back rather than trusting the server's values: a setting this
-        // app does not recognise reads as its default, and must not count as
-        // an edit. Blocks going up keep the server's value, so the push below
-        // sees them as changed.
         val session = Session(
             userId = userId,
-            synced = readLocal().second.withBlocksFrom(server, plan.upload),
+            synced = onServer,
             reader = ReaderSyncBlocks.objectOf(preferences[ReaderSyncBlocks.READER_KEY]),
             schemaVersion = preferences[ReaderSyncBlocks.SCHEMA_VERSION_KEY],
         )

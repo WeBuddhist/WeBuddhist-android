@@ -51,7 +51,13 @@ class ReaderSettingsSyncTest {
         override suspend fun read() = blocks
         override suspend fun contentLanguage() = language
         override suspend fun applyAppearance(appearance: JsonObject) { blocks = blocks.copy(appearance = appearance) }
-        override suspend fun applyChant(chant: JsonObject) { blocks = blocks.copy(chant = chant) }
+        /** Runs while the chant picks are written, as a person changing a setting at that moment. */
+        var whileApplyingChant: () -> Unit = {}
+
+        override suspend fun applyChant(chant: JsonObject) {
+            blocks = blocks.copy(chant = chant)
+            whileApplyingChant()
+        }
         override suspend fun applyListLanguage(language: String?) { blocks = blocks.copy(listLanguage = language) }
     }
 
@@ -373,6 +379,20 @@ class ReaderSettingsSyncTest {
 
         assertTrue(server.patches.isEmpty())
         assertEquals(rose, local.blocks.appearance)
+    }
+
+    @Test
+    fun `a change made while a session starts still goes up`() = test {
+        server.set("schema_version" to 1, "reader_appearance" to sky, "reader" to obj("chant" to zhPick))
+        signIn()
+        relaunch()
+        // Text size moved while the server's chant picks are being written.
+        local.whileApplyingChant = { local.blocks = local.blocks.copy(appearance = gold) }
+
+        signIn()
+
+        assertEquals(gold, server.preferences["reader_appearance"])
+        assertEquals(gold, local.blocks.appearance)
     }
 
     // ---- offline at sign-in ----

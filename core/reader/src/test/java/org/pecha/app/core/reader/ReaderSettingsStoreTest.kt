@@ -344,6 +344,16 @@ class ReaderSettingsStoreTest {
     }
 
     @Test
+    fun `picks Flutter stamped with another content language are kept`() = runTest {
+        val store = store()
+
+        store.importFlutter(mapOf("reader_layouts_language" to "bo", "reader_layout_chant" to """{"translationLanguage":"zh"}"""))
+
+        assertFalse("not stamped, so nothing to drop", store.syncLayoutLanguage("en"))
+        assertEquals("zh", store.layout(ReaderLayoutContext.CHANT).first().translationLanguage)
+    }
+
+    @Test
     fun `the old font size picks the steps when none were saved`() = runTest {
         val store = store()
 

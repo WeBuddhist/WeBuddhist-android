@@ -16,6 +16,9 @@ import kotlin.coroutines.cancellation.CancellationException
  *   each change goes to [setSignedIn].
  * - [language]: the event, chant and plan picks made under another
  *   language are dropped, at start and on each change ([syncLayoutLanguage]).
+ *   Only after [awaitLanguage]: until the saved language is read, [language]
+ *   holds the default, and checking it would drop the picks of anyone not
+ *   reading in it.
  * - A synced setting changed ([changes]): [onLocalChanged].
  * - The device is [backOnline]: [onReconnected].
  *
@@ -24,6 +27,7 @@ import kotlin.coroutines.cancellation.CancellationException
 class ReaderSync(
     private val signedIn: Flow<String?>,
     private val language: Flow<String>,
+    private val awaitLanguage: suspend () -> Unit,
     private val changes: Flow<Unit>,
     private val backOnline: Flow<Unit>,
     private val setSignedIn: (String?) -> Unit,
@@ -40,6 +44,7 @@ class ReaderSync(
         started = true
         scope.launch { signedIn.distinctUntilChanged().collect(setSignedIn) }
         scope.launch {
+            awaitLanguage()
             language.distinctUntilChanged().collect {
                 try {
                     syncLayoutLanguage(it)

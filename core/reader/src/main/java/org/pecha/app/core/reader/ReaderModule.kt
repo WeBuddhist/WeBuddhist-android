@@ -36,7 +36,11 @@ object ReaderModule {
     @Provides
     @Singleton
     fun readerSettingsStore(@ApplicationContext context: Context, l10n: L10nController): ReaderSettingsStore =
-        ReaderSettingsStore(context.applicationContext.readerSettingsDataStore) { l10n.language.value }
+        ReaderSettingsStore(context.applicationContext.readerSettingsDataStore) {
+            // The default until the saved language is read.
+            l10n.ensureInitialized()
+            l10n.language.value
+        }
 
     @Provides
     fun flutterReaderSettingsImport(store: ReaderSettingsStore): FlutterReaderSettingsImport = store

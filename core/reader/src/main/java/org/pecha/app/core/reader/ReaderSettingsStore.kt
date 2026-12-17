@@ -155,6 +155,12 @@ class ReaderSettingsStore(
      * value of another type than expected is skipped. When the size steps
      * were never saved, the old single font size picks them, as Flutter's
      * reader does on its first load.
+     *
+     * `reader_layouts_language` is not copied: Flutter stamped it with the
+     * content language, which this app does not have yet, so comparing it
+     * with the app language would drop the picks. Unstamped, the first check
+     * counts them as made under the language the app starts in, Flutter's
+     * rule for picks saved before the stamp existed.
      */
     override suspend fun importFlutter(prefs: Map<String, Any?>) {
         store.edit { native ->
@@ -214,7 +220,7 @@ class ReaderSettingsStore(
         /** The contexts with their own picks. */
         private val CONTEXTS = ReaderLayoutContext.entries - ReaderLayoutContext.LIBRARY
 
-        private val STRING_KEYS = listOf(BACKGROUND, SPACING, FONTS, SCRIPT_PREFERENCE, LAYOUTS_LANGUAGE, CHANT_LIST_LANGUAGE, SETTINGS_OWNER, SETTINGS_SYNCED).map { it.name }
+        private val STRING_KEYS = listOf(BACKGROUND, SPACING, FONTS, SCRIPT_PREFERENCE, CHANT_LIST_LANGUAGE, SETTINGS_OWNER, SETTINGS_SYNCED).map { it.name }
         private val INT_KEYS = listOf(ORIGINAL_STEP, TRANSLATION_STEP).map { it.name }
         private val BOOLEAN_KEYS = listOf(VERSE_NUMBERS, ORIGINAL_VISIBLE, SECONDARY_ENABLED).map { it.name }
 

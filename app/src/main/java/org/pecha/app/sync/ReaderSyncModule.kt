@@ -43,6 +43,7 @@ object ReaderSyncModule {
         // A guest account does not sync, as in Flutter (`isLoggedIn && !isGuest`).
         signedIn = auth.state.filter { it != SessionState.Loading }.map { (it as? SessionState.SignedIn)?.userId },
         language = l10n.language,
+        awaitLanguage = l10n::ensureInitialized,
         changes = store.syncedChanges,
         backOnline = AndroidConnectivity(context).backOnline(),
         setSignedIn = sync::setSignedIn,

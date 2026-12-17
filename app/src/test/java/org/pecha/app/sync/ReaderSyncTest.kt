@@ -1,5 +1,6 @@
 package org.pecha.app.sync
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
@@ -14,10 +15,12 @@ class ReaderSyncTest {
     private val language = MutableStateFlow("en")
     private val changes = MutableSharedFlow<Unit>()
     private val online = MutableSharedFlow<Unit>()
+    private val languageRead = CompletableDeferred(Unit)
 
     private fun TestScope.sync(failLanguage: Boolean = false) = ReaderSync(
         signedIn = signedIn,
         language = language,
+        awaitLanguage = { languageRead.await() },
         changes = changes,
         backOnline = online,
         setSignedIn = { calls += "signed in $it" },
@@ -66,5 +69,28 @@ class ReaderSyncTest {
         changes.emit(Unit)
 
         assertEquals(listOf("changed"), calls)
+    }
+
+    @Test
+    fun `the language is checked only once the saved one is read`() = runTest(UnconfinedTestDispatcher()) {
+        val notRead = CompletableDeferred<Unit>()
+        ReaderSync(
+            signedIn = signedIn,
+            language = language,
+            awaitLanguage = { notRead.await() },
+            changes = changes,
+            backOnline = online,
+            setSignedIn = {},
+            syncLayoutLanguage = { calls += "language $it" },
+            onLocalChanged = {},
+            onReconnected = {},
+            scope = backgroundScope,
+        ).start()
+        assertEquals("the default is not checked", emptyList<String>(), calls)
+
+        language.value = "bo"
+        notRead.complete(Unit)
+
+        assertEquals(listOf("language bo"), calls)
     }
 }
