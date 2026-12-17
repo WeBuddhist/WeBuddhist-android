@@ -53,8 +53,9 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
         reminders.start()
         ProcessLifecycleOwner.get().lifecycle.addObserver(
             object : DefaultLifecycleObserver {
-                // Back in front: the permission or the clock may have changed.
-                override fun onStart(owner: LifecycleOwner) = reminders.onAppResumed()
+                // Back in front: the permission or the clock may have changed. onResume, not
+                // onStart: closing the permission dialog only resumes the activity (Flutter `resumed`).
+                override fun onResume(owner: LifecycleOwner) = reminders.onAppResumed()
 
                 // The whole app left the screen (not a rotation): send counts while the process runs.
                 override fun onStop(owner: LifecycleOwner) = practiceSync.onAppBackground()

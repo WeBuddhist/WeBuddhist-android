@@ -11,10 +11,16 @@ import android.os.Bundle
  * - a push the OS showed in the background has FCM put its data straight
  *   on the launch intent's extras, next to FCM's own `google.` keys.
  */
-fun pushDataOf(intent: Intent?): Map<String, String>? {
-    val extras = intent?.extras ?: return null
-    extras.getBundle(AndroidForegroundPushDisplay.EXTRA_PUSH_DATA)?.let { return stringsOf(it) }
-    return pushDataOfExtras(stringsOf(extras))
+fun pushDataOf(intent: Intent?): Map<String, String>? = try {
+    val extras = intent?.extras
+    when {
+        extras == null -> null
+        else -> extras.getBundle(AndroidForegroundPushDisplay.EXTRA_PUSH_DATA)?.let(::stringsOf) ?: pushDataOfExtras(stringsOf(extras))
+    }
+} catch (e: RuntimeException) {
+    // The activity is exported: another app's extras may not unparcel here
+    // (BadParcelableException). Not a push, and no reason to crash.
+    null
 }
 
 /** FCM's launch-intent extras without its own keys; null when they are not FCM's (no `google.message_id`). */
