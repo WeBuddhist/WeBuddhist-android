@@ -26,6 +26,19 @@ data class NotificationToggles(
     val timer: Boolean = true,
 )
 
+/** Takes over the notification settings the Flutter app left in `shared_preferences`. */
+fun interface FlutterNotificationSettingsImport {
+    /**
+     * [prefs]: the Flutter values without their `flutter.` prefix. A value
+     * already set here is kept. [sameServer]: Flutter last ran against this
+     * build's server, so its push registration (`fcm_token`,
+     * `push_device_server_id`) is still this server's; otherwise it is left
+     * behind, as Flutter's `ServerSwitchCleanup` would, and a new one is made
+     * after sign-in.
+     */
+    suspend fun importFlutter(prefs: Map<String, Any?>, sameServer: Boolean)
+}
+
 /** The push registration this install keeps between starts. */
 interface PushDeviceStore {
     /** The last FCM token, so a token that has not changed is not sent again. */
@@ -47,7 +60,7 @@ interface PushDeviceStore {
 class NotificationSettingsStore(
     private val store: DataStore<Preferences>,
     private val newDeviceId: () -> String = { UUID.randomUUID().toString() },
-) : PushDeviceStore {
+) : PushDeviceStore, FlutterNotificationSettingsImport {
 
     val toggles: Flow<NotificationToggles> = store.data.map(::togglesOf).distinctUntilChanged()
 
@@ -88,6 +101,14 @@ class NotificationSettingsStore(
 
     override suspend fun setServerId(id: String?) = setOrRemove(PUSH_DEVICE_SERVER_ID, id)
 
+    override suspend fun importFlutter(prefs: Map<String, Any?>, sameServer: Boolean) {
+        val strings = if (sameServer) DEVICE_STRINGS + SERVER_STRINGS else DEVICE_STRINGS
+        store.edit { native ->
+            for (key in BOOLEANS) (prefs[key.name] as? Boolean)?.let { if (key !in native) native[key] = it }
+            for (key in strings) (prefs[key.name] as? String)?.takeIf(String::isNotEmpty)?.let { if (key !in native) native[key] = it }
+        }
+    }
+
     private fun togglesOf(prefs: Preferences) = NotificationToggles(
         master = prefs[MASTER] ?: true,
         routine = prefs[ROUTINE] ?: true,
@@ -113,5 +134,13 @@ class NotificationSettingsStore(
         internal val FCM_TOKEN = stringPreferencesKey("fcm_token")
         internal val PUSH_DEVICE_ID = stringPreferencesKey("push_device_id")
         internal val PUSH_DEVICE_SERVER_ID = stringPreferencesKey("push_device_server_id")
+
+        private val BOOLEANS = listOf(MASTER, ROUTINE, RECITATION, PRACTICE, TIMER, PERMISSION_ASKED)
+
+        /** Kept across a server switch in Flutter too. */
+        private val DEVICE_STRINGS = listOf(PUSH_DEVICE_ID)
+
+        /** The registration with one server (Flutter `ServerSwitchCleanup.serverPreferenceKeys`). */
+        private val SERVER_STRINGS = listOf(FCM_TOKEN, PUSH_DEVICE_SERVER_ID)
     }
 }

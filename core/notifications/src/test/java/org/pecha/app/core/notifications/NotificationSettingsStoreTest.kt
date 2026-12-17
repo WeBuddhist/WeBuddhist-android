@@ -107,4 +107,60 @@ class NotificationSettingsStoreTest {
             listOf(c.MASTER, c.ROUTINE, c.RECITATION, c.PRACTICE, c.TIMER, c.PERMISSION_ASKED, c.FCM_TOKEN, c.PUSH_DEVICE_ID, c.PUSH_DEVICE_SERVER_ID).map { it.name },
         )
     }
+
+    // ---- the copy from Flutter's shared_preferences ----
+
+    private val flutter = mapOf<String, Any?>(
+        "notification_master_enabled" to true,
+        "notification_routine_enabled" to false,
+        "notification_timer_enabled" to false,
+        "notification_permission_asked" to true,
+        "push_device_id" to "flutter-device",
+        "fcm_token" to "flutter-token",
+        "push_device_server_id" to "srv-1",
+        "unrelated" to "x",
+    )
+
+    @Test fun `the toggles, the permission ask and the device id come over`() = runTest {
+        val store = store()
+        store.importFlutter(flutter, sameServer = false)
+
+        assertEquals(NotificationToggles(routine = false, timer = false), store.toggles.first())
+        assertTrue(store.permissionAsked())
+        assertEquals("flutter-device", store.deviceId())
+    }
+
+    @Test fun `the push registration comes over only from the same server`() = runTest {
+        val other = store()
+        other.importFlutter(flutter, sameServer = false)
+        assertNull(other.fcmToken())
+        assertNull(other.serverId())
+
+        val same = store()
+        same.importFlutter(flutter, sameServer = true)
+        assertEquals("flutter-token", same.fcmToken())
+        assertEquals("srv-1", same.serverId())
+    }
+
+    @Test fun `a value already set natively is kept`() = runTest {
+        val store = store()
+        store.setToggles { it.copy(routine = true, recitation = false) }
+        val native = store.deviceId()
+
+        store.importFlutter(flutter + ("notification_recitation_enabled" to true), sameServer = true)
+
+        val toggles = store.toggles.first()
+        assertTrue(toggles.routine)
+        assertFalse(toggles.recitation)
+        assertEquals(native, store.deviceId())
+    }
+
+    @Test fun `values of the wrong type or empty are skipped`() = runTest {
+        val store = store()
+        store.importFlutter(mapOf("notification_master_enabled" to "false", "push_device_id" to "", "fcm_token" to 3L), sameServer = true)
+
+        assertTrue(store.toggles.first().master)
+        assertEquals("device-1", store.deviceId())
+        assertNull(store.fcmToken())
+    }
 }

@@ -17,6 +17,7 @@ import org.pecha.app.core.auth.SessionMigration
 import org.pecha.app.core.error.NonFatals
 import org.pecha.app.core.l10n.AppLanguageStore
 import org.pecha.app.core.l10n.AppLanguages
+import org.pecha.app.core.notifications.FlutterNotificationSettingsImport
 import org.pecha.app.core.reader.FlutterReaderSettingsImport
 import org.pecha.app.core.theme.ThemeModeStore
 
@@ -75,6 +76,9 @@ class SharedPrefsMigrationProgress(context: Context) : MigrationProgress {
  * - `theme_mode`, and the UI language (`locale`).
  * - The reader's settings and their sync notes ([FlutterReaderSettingsImport]),
  *   so text size, fonts and layout picks survive the update.
+ * - The notification toggles, the permission-asked flag and the push device
+ *   id ([FlutterNotificationSettingsImport]); the push registration itself
+ *   only when Flutter's `last_server_environment` is this build's server.
  *
  * A native value already there is never overwritten: the move can run again
  * after the person signed in natively. The Flutter files are left in place.
@@ -90,6 +94,7 @@ class FlutterSessionMigration(
     private val theme: ThemeModeStore,
     private val language: AppLanguageStore,
     private val readerSettings: FlutterReaderSettingsImport,
+    private val notificationSettings: FlutterNotificationSettingsImport,
     private val progress: MigrationProgress,
     private val nonFatals: NonFatals = NonFatals.Log,
 ) : SessionMigration {
@@ -147,6 +152,12 @@ class FlutterSessionMigration(
             if (e is CancellationException) throw e
             nonFatals.record(e, "migration: copy Flutter reader settings")
         }
+        try {
+            notificationSettings.importFlutter(flutter, sameServer = flutter[LAST_SERVER_KEY] == server)
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            nonFatals.record(e, "migration: copy Flutter notification settings")
+        }
     }
 
     /** Copies one secure value through [convert] unless the native store already has one. False when it could not be read. */
@@ -177,5 +188,8 @@ class FlutterSessionMigration(
     companion object {
         private const val TAG = "FlutterMigration"
         const val MAX_ATTEMPTS = 3
+
+        /** The server the Flutter app last ran against (`ServerSwitchCleanupImpl.lastServerKey`). */
+        const val LAST_SERVER_KEY = "last_server_environment"
     }
 }

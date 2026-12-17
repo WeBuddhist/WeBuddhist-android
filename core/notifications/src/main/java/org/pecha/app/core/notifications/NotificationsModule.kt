@@ -21,6 +21,9 @@ object NotificationsModule {
 
     @Provides
     fun pushDeviceStore(store: NotificationSettingsStore): PushDeviceStore = store
+
+    @Provides
+    fun flutterNotificationSettingsImport(store: NotificationSettingsStore): FlutterNotificationSettingsImport = store
 }
 
 private val Context.notificationSettingsDataStore: DataStore<Preferences> by preferencesDataStore(name = NotificationSettingsStore.NAME)
