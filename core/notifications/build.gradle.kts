@@ -1,0 +1,23 @@
+plugins {
+    alias(libs.plugins.wb.android.library)
+    alias(libs.plugins.wb.hilt)
+}
+
+android {
+    namespace = "org.pecha.app.core.notifications"
+}
+
+// Notifications: channels and id scheme, the permission prompt, daily local
+// reminders (AlarmManager) and FCM push with device registration. No screens.
+dependencies {
+    api(project(":core:common"))
+    implementation(project(":core:network"))
+    implementation(project(":core:auth"))
+    implementation(project(":core:navigation"))
+    implementation(libs.androidx.datastore.preferences)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
+    implementation(libs.kotlinx.coroutines.play.services)
+
+    testImplementation(project(":core:testing"))
+}
