@@ -28,6 +28,8 @@ import org.pecha.app.core.theme.ThemeModeController
 import org.pecha.app.core.theme.WeBuddhistTheme
 import org.pecha.app.core.l10n.L10nController
 import org.pecha.app.core.navigation.SlotContent
+import org.pecha.app.core.notifications.push.PushTaps
+import org.pecha.app.core.notifications.push.pushDataOf
 import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.l10n.ProvideL10n
 import org.pecha.app.debug.DebugScreens
@@ -64,6 +66,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var deepLinks: DeepLinks
 
+    @Inject lateinit var pushTaps: PushTaps
+
     @Inject lateinit var slotContents: Map<String, @JvmSuppressWildcards SlotContent<*>>
 
     private var themeLoaded by mutableStateOf(false)
@@ -93,7 +97,7 @@ class MainActivity : ComponentActivity() {
         // is recreated (rotation, process restore), nor when Recents relaunches
         // the app with the intent it was first opened with.
         intentHandled = savedInstanceState?.getBoolean(KEY_INTENT_HANDLED) == true || launchedFromHistory(intent)
-        if (!intentHandled) deepLinks.onAppLink(intent?.dataString)
+        if (!intentHandled) openIntent(intent)
         setContent {
             val language by l10n.language.collectAsState()
             val strings by l10n.strings.collectAsState()
@@ -116,6 +120,7 @@ class MainActivity : ComponentActivity() {
                 host = host,
                 signOut = { authController.logout() },
                 deepLinks = deepLinks,
+                pushTaps = pushTaps,
                 slots = Slots(slotContents),
                 learnEnabled = config.learnTabEnabled,
                 debug = config.debug,
@@ -147,12 +152,18 @@ class MainActivity : ComponentActivity() {
     private fun launchedFromHistory(intent: Intent?) =
         intent != null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
 
-    /** A link while the app is running (singleTask). */
+    /** A link or a tapped push while the app is running (singleTask). */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         intentHandled = false
-        deepLinks.onAppLink(intent.dataString)
+        openIntent(intent)
+    }
+
+    /** A link, or a tapped push (from a notification the app or the OS showed). */
+    private fun openIntent(intent: Intent?) {
+        deepLinks.onAppLink(intent?.dataString)
+        pushDataOf(intent)?.let(pushTaps::open)
     }
 
     override fun onResume() {

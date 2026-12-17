@@ -14,10 +14,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.pecha.app.core.notifications.NotificationChannelsInstaller
+import org.pecha.app.core.notifications.NotificationIdScheme
 import org.pecha.app.core.notifications.R
 import org.pecha.app.core.notifications.permission.NotificationStatus
 
-/** Posts a reminder when its alarm fires, then sets the next day's. */
+/** Posts a reminder when its alarm fires, then sets the next day's (the diagnostic test fires once). */
 @AndroidEntryPoint
 class ReminderReceiver : BroadcastReceiver() {
     @Inject lateinit var alarms: AndroidReminderAlarms
@@ -33,7 +34,8 @@ class ReminderReceiver : BroadcastReceiver() {
                 channels.install()
                 ReminderNotifications.post(context, reminder)
             }
-            alarms.setNext(reminder)
+            // The settings screen's test fires once; the rest repeat daily.
+            if (id == NotificationIdScheme.DIAGNOSTIC_TEST_ID) alarms.cancel(id) else alarms.setNext(reminder)
         }
     }
 }

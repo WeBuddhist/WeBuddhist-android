@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import org.pecha.app.core.auth.SignInHost
 import org.pecha.app.core.theme.ThemeMode
 
-/** Debug builds only: the theme preview and the auth screen, side by side in tabs. */
+/** Debug builds only: the theme preview, the auth screen and the notifications screen, side by side in tabs. */
 @Composable
 fun DebugScreens(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onLanguage: (String) -> Unit, host: SignInHost) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -23,10 +23,12 @@ fun DebugScreens(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onLangu
         PrimaryTabRow(selectedTabIndex = tab, modifier = Modifier.statusBarsPadding()) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Theme") })
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Auth") })
+            Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("Notifications") })
         }
         when (tab) {
             0 -> ThemePreviewScreen(themeMode = themeMode, onThemeMode = onThemeMode, onLanguage = onLanguage)
-            else -> AuthDebugScreen(host = host)
+            1 -> AuthDebugScreen(host = host)
+            else -> NotificationDebugScreen()
         }
     }
 }

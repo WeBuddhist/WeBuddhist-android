@@ -43,6 +43,8 @@ import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.navigation.RouteGuard
 import org.pecha.app.core.navigation.appRoutes
 import org.pecha.app.core.navigation.navDestinationOf
+import org.pecha.app.core.notifications.push.PushNavigation
+import org.pecha.app.core.notifications.push.PushTaps
 import org.pecha.app.core.theme.WbSnackbar
 import org.pecha.app.core.theme.wb
 import org.pecha.app.feature.auth.domain.SignInController
@@ -71,6 +73,8 @@ class AppDeps(
     val signOut: suspend () -> Unit,
     /** Links from outside the app, opened once it is off the splash. */
     val deepLinks: DeepLinks,
+    /** Tapped pushes, opened once the app is off the splash. */
+    val pushTaps: PushTaps,
     /** What features draw in each other's screens. */
     val slots: Slots,
     val learnEnabled: Boolean,
@@ -146,8 +150,27 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
         })
         onDispose { deps.deepLinks.detach() }
     }
+    // Push taps the same way (Flutter PushMessageNavigator).
+    DisposableEffect(navigator, deps.pushTaps) {
+        deps.pushTaps.attach(object : PushNavigation {
+            override fun go(location: String) = navigator.go(location)
+
+            override fun push(location: String) = navigator.open(location)
+
+            override fun selectTab(index: Int) {
+                MainTab.entries.getOrNull(index)?.let { tab = it }
+            }
+
+            // A new back stack entry on every navigation: a room lookup drops its result once the user has moved.
+            override fun currentLocation() = nav.currentBackStackEntry?.id
+        })
+        onDispose { deps.pushTaps.detach() }
+    }
     val offSplash = current != null && current.pattern != AppRoutes.SPLASH
-    LaunchedEffect(offSplash) { deps.deepLinks.setReady(offSplash) }
+    LaunchedEffect(offSplash) {
+        deps.deepLinks.setReady(offSplash)
+        deps.pushTaps.setReady(offSplash)
+    }
 
     CompositionLocalProvider(LocalSignInUi provides signInUi, LocalSignInPrompt provides signInUi, LocalAppNavigator provides navigator, LocalSlots provides deps.slots) {
         Scaffold(
