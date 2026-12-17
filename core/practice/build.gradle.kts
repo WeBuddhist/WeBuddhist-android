@@ -16,6 +16,9 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":core:auth"))
     implementation(project(":core:l10n"))
+    // The chant catalogue comes from the library, narrowed to the user's traditions.
+    implementation(project(":core:library"))
+    implementation(project(":core:traditions"))
 
     testImplementation(project(":core:testing"))
     testImplementation(libs.okhttp.mockwebserver)

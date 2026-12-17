@@ -8,11 +8,14 @@ import javax.inject.Singleton
 import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.auth.SessionState
 import org.pecha.app.core.cache.ScreenCacheStore
+import org.pecha.app.core.di.AppConfig
+import org.pecha.app.core.library.LibraryRepository
 import org.pecha.app.core.network.ApiV1
 import org.pecha.app.core.network.ApiV2
+import org.pecha.app.core.traditions.UserTraditions
 import retrofit2.Retrofit
 
-/** The routine, bookmark and chant book APIs, remotes and repositories. */
+/** The routine, bookmark, chant book and chant catalogue APIs, remotes and repositories. */
 @Module
 @InstallIn(SingletonComponent::class)
 object PracticeModule {
@@ -32,6 +35,20 @@ object PracticeModule {
 
     @Provides
     fun bookmarksRemote(v1: PracticeV1Api): BookmarksRemote = ApiBookmarksRemote(v1)
+
+    /** The catalogue narrowed to the traditions the user follows; none yet (loading) lists every chant. */
+    @Provides
+    fun recitationsRemote(library: LibraryRepository, books: ChantBooksRemote, config: AppConfig, traditions: UserTraditions): RecitationsRemote =
+        LibraryRecitationsRemote(
+            library = library,
+            collections = books,
+            tagId = config.libraryChantsTagId.ifBlank { null },
+            traditionTagIds = { traditions.tagFilter.value.orEmpty() },
+        )
+
+    @Provides
+    @Singleton
+    fun recitationsRepository(remote: RecitationsRemote, store: ScreenCacheStore): RecitationsRepository = RecitationsRepository(remote, store)
 
     @Provides
     @Singleton
