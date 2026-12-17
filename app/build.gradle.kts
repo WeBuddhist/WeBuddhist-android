@@ -150,6 +150,7 @@ dependencies {
     implementation(project(":core:migration"))
     implementation(project(":core:theme"))
     implementation(project(":core:l10n"))
+    implementation(project(":core:reader"))
     implementation(project(":core:ui"))
     implementation(project(":core:navigation"))
     implementation(project(":core:deeplink"))

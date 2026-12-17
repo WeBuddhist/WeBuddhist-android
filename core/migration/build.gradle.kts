@@ -19,6 +19,7 @@ dependencies {
     implementation(project(":core:mala"))
     implementation(project(":core:plans"))
     implementation(project(":core:timer"))
+    implementation(project(":core:reader"))
     implementation(libs.coil)
     implementation(libs.androidx.core.ktx)
 

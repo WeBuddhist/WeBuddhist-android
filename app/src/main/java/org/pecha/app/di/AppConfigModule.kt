@@ -22,6 +22,7 @@ object AppConfigModule {
         baseApiUrl = BuildConfig.BASE_API_URL,
         libraryApiUrl = BuildConfig.LIBRARY_API_URL,
         libraryApiKey = BuildConfig.LIBRARY_API_KEY,
+        libraryChantsTagId = BuildConfig.LIBRARY_CHANTS_TAG_ID,
         learnTabEnabled = BuildConfig.LEARN_TAB_ENABLED.equals("true", ignoreCase = true),
         debug = BuildConfig.DEBUG,
         googleWebClientId = context.getString(R.string.default_web_client_id),

@@ -13,6 +13,8 @@ data class AppConfig(
     val baseApiUrl: String,
     val libraryApiUrl: String,
     val libraryApiKey: String,
+    /** The library tag every chant carries; blank when the build has none, and the chant list then fails to load. */
+    val libraryChantsTagId: String,
     val learnTabEnabled: Boolean,
     val debug: Boolean,
     /** Google sign-in's server client id (`default_web_client_id` from `google-services.json`). */

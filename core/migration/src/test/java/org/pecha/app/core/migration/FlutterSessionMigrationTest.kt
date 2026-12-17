@@ -13,6 +13,7 @@ import org.pecha.app.core.auth.SecureGuestDeviceKeyStore
 import org.pecha.app.core.auth.SecureSessionTokenStore
 import org.pecha.app.core.auth.SessionTokens
 import org.pecha.app.core.error.NonFatals
+import org.pecha.app.core.reader.FlutterReaderSettingsImport
 import org.pecha.app.core.l10n.AppLanguageStore
 import org.pecha.app.core.theme.ThemeModeStore
 
@@ -59,8 +60,10 @@ class FlutterSessionMigrationTest {
     private val language = FakeLanguage()
     private val progress = FakeProgress()
     private val reported = mutableListOf<String>()
+    private val readerImports = mutableListOf<Map<String, Any?>>()
+    private var readerImport = FlutterReaderSettingsImport { readerImports += it }
 
-    private fun migration() = FlutterSessionMigration(source, values, "production", prefs, theme, language, progress, NonFatals { _, where -> reported += where })
+    private fun migration() = FlutterSessionMigration(source, values, "production", prefs, theme, language, readerImport, progress, NonFatals { _, where -> reported += where })
 
     private val session = """{"access_token":"a","refresh_token":"r","server":"production"}"""
     private val deviceKey = "d".repeat(48)
@@ -151,5 +154,30 @@ class FlutterSessionMigrationTest {
         migration().runOnce()
         assertNull(values.map[SecureSessionTokenStore.KEY])
         assertFalse(AuthPrefs.IS_GUEST_MODE in prefs.stored)
+    }
+
+    @Test
+    fun `the reader settings are handed over with the other prefs, once`() = runTest {
+        source.prefs += mapOf("reader_original_step" to 5L, "reader_settings_owner" to "auth0|x")
+        source.secure[SecureSessionTokenStore.KEY] = session
+
+        migration().runOnce()
+        migration().runOnce()
+
+        assertEquals(listOf<Map<String, Any?>>(source.prefs), readerImports)
+    }
+
+    @Test
+    fun `a reader settings copy that fails is reported and the session still moves`() = runTest {
+        readerImport = FlutterReaderSettingsImport { error("disk full") }
+        source.secure[SecureSessionTokenStore.KEY] = session
+        source.prefs["theme_mode"] = 2L
+
+        migration().runOnce()
+
+        assertEquals(SessionTokens("a", "r"), SecureSessionTokenStore(values, "production").read())
+        assertEquals(2, theme.index)
+        assertEquals(listOf("migration: copy Flutter reader settings"), reported)
+        assertTrue(progress.done)
     }
 }

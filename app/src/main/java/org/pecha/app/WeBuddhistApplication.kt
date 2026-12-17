@@ -14,6 +14,7 @@ import org.pecha.app.core.deeplink.DeepLinks
 import org.pecha.app.core.ui.WbImageLoader
 import org.pecha.app.feature.auth.domain.AuthController
 import org.pecha.app.sync.PracticeSync
+import org.pecha.app.sync.ReaderSync
 
 @HiltAndroidApp
 class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
@@ -23,6 +24,8 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
 
     @Inject lateinit var practiceSync: PracticeSync
 
+    @Inject lateinit var readerSync: ReaderSync
+
     override fun onCreate() {
         super.onCreate()
         // Once per process, before any screen: the restore moves the Flutter
@@ -31,6 +34,8 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
         // Mala counts, plan actions, series enrolments and timer stops kept
         // offline go out from anywhere in the app, not only their screens.
         practiceSync.start()
+        // The reader settings follow the account and the content language.
+        readerSync.start()
         ProcessLifecycleOwner.get().lifecycle.addObserver(
             object : DefaultLifecycleObserver {
                 // The whole app left the screen (not a rotation): send counts while the process runs.
