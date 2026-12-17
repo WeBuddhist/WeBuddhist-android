@@ -83,6 +83,9 @@ data class SegmentVideo(
     }
 }
 
+/** A verse with the title of its text, for a verse opened on its own (a plan's verse link). */
+data class SegmentDetailWithText(val id: String, val content: String, val textTitle: String)
+
 /** The verse a panel is about. */
 data class ParentSegment(val segmentId: String, val content: String) {
     fun toJson(): JsonObject = buildJsonObject {

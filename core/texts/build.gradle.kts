@@ -12,6 +12,8 @@ android {
 // the screen cache. No screens.
 dependencies {
     api(project(":core:common"))
+    api(project(":core:library"))
+    api(project(":core:cache"))
 
     testImplementation(project(":core:testing"))
 }
