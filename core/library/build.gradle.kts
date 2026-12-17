@@ -12,6 +12,8 @@ android {
 // reader, segment panels, reader settings and chant lists need. No screens.
 dependencies {
     api(project(":core:common"))
+    implementation(project(":core:network"))
 
     testImplementation(project(":core:testing"))
+    testImplementation(libs.okhttp.mockwebserver)
 }
