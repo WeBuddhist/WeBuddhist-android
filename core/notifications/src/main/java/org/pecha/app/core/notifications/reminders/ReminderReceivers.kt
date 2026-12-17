@@ -34,8 +34,8 @@ class ReminderReceiver : BroadcastReceiver() {
                 channels.install()
                 ReminderNotifications.post(context, reminder)
             }
-            // The settings screen's test fires once; the rest repeat daily.
-            if (id == NotificationIdScheme.DIAGNOSTIC_TEST_ID) alarms.cancel(id) else alarms.setNext(reminder)
+            // The settings screen's test fires once; the rest repeat daily. Not cancel(): that would take down what was just posted.
+            if (id == NotificationIdScheme.DIAGNOSTIC_TEST_ID) alarms.forget(id) else alarms.setNext(reminder)
         }
     }
 }

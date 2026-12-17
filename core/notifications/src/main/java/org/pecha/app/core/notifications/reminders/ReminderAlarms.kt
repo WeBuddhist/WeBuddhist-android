@@ -46,8 +46,13 @@ class AndroidReminderAlarms @Inject constructor(
     }
 
     override suspend fun cancel(id: Int) {
-        alarms?.cancel(pendingIntent(context, id))
+        forget(id)
         NotificationManagerCompat.from(context).cancel(id)
+    }
+
+    /** Drops [id]'s alarm and record but leaves a notification it just posted on screen (a one-shot that has fired). */
+    suspend fun forget(id: Int) {
+        alarms?.cancel(pendingIntent(context, id))
         store.remove(id)
     }
 
