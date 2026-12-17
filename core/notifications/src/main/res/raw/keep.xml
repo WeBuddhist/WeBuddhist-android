@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The channel sound is looked up by name, so resource shrinking must keep it. -->
+<!-- The channel sound is looked up by name, and the manifest names the icon for FCM:
+     resource shrinking must keep both. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@raw/routine" />
+    tools:keep="@raw/routine,@drawable/ic_notification" />

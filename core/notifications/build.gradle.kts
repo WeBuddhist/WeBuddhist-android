@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.wb.android.compose)
     alias(libs.plugins.wb.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
