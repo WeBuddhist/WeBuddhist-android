@@ -15,4 +15,6 @@ dependencies {
     implementation(libs.clarity)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+
+    testImplementation(project(":core:testing"))
 }

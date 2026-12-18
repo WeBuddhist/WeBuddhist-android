@@ -7,8 +7,10 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
+import org.pecha.app.core.analytics.AnalyticsStartup
 import org.pecha.app.core.deeplink.AirbridgeLinks
 import org.pecha.app.core.deeplink.DeepLinks
 import org.pecha.app.core.notifications.NotificationChannelsInstaller
@@ -21,6 +23,8 @@ import org.pecha.app.sync.ReaderSync
 
 @HiltAndroidApp
 class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
+    @Inject lateinit var analytics: AnalyticsStartup
+
     @Inject lateinit var authController: AuthController
 
     @Inject lateinit var deepLinks: DeepLinks
@@ -37,6 +41,12 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // Crash reports say which backend the build talks to.
+        runCatching { FirebaseCrashlytics.getInstance().setCustomKey("environment", BuildConfig.ENVIRONMENT) }
+        // First: anything tracked from here on waits for it (Flutter main()
+        // set analytics up before anything else). Opens are counted only once
+        // a screen shows, so a start for a push or an alarm sends nothing.
+        analytics.start(ProcessLifecycleOwner.get().lifecycle)
         // Once per process, before any screen: the restore moves the Flutter
         // session over on the first launch, then decides who is signed in.
         authController.start()
