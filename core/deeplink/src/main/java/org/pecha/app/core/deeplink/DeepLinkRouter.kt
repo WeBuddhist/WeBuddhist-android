@@ -33,7 +33,7 @@ data class DeepLinkOpened(
     val utmCampaign: String?,
 )
 
-/** Records `deep_link_opened`. No analytics layer yet: the app wires one in later. */
+/** Records `deep_link_opened` (the app wires in `EntryAnalytics`). */
 fun interface DeepLinkAnalytics {
     fun deepLinkOpened(event: DeepLinkOpened)
 }

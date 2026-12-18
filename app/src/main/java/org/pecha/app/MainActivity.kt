@@ -20,6 +20,8 @@ import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
+import org.pecha.app.core.analytics.PushAppState
+import org.pecha.app.core.analytics.screens.ScreenNameTracker
 import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.deeplink.AirbridgeLinks
 import org.pecha.app.core.deeplink.DeepLinks
@@ -30,6 +32,7 @@ import org.pecha.app.core.l10n.L10nController
 import org.pecha.app.core.navigation.SlotContent
 import org.pecha.app.core.notifications.push.PushTaps
 import org.pecha.app.core.notifications.push.pushDataOf
+import org.pecha.app.core.notifications.push.pushShownByApp
 import org.pecha.app.core.navigation.Slots
 import org.pecha.app.core.l10n.ProvideL10n
 import org.pecha.app.debug.DebugScreens
@@ -68,6 +71,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var pushTaps: PushTaps
 
+    @Inject lateinit var screens: ScreenNameTracker
+
     @Inject lateinit var slotContents: Map<String, @JvmSuppressWildcards SlotContent<*>>
 
     private var themeLoaded by mutableStateOf(false)
@@ -97,7 +102,8 @@ class MainActivity : ComponentActivity() {
         // is recreated (rotation, process restore), nor when Recents relaunches
         // the app with the intent it was first opened with.
         intentHandled = savedInstanceState?.getBoolean(KEY_INTENT_HANDLED) == true || launchedFromHistory(intent)
-        if (!intentHandled) openIntent(intent)
+        // The app was not showing: a push tap here started or brought it up.
+        if (!intentHandled) openIntent(intent, PushAppState.TERMINATED)
         setContent {
             val language by l10n.language.collectAsState()
             val strings by l10n.strings.collectAsState()
@@ -134,6 +140,7 @@ class MainActivity : ComponentActivity() {
                 } else {
                     null
                 },
+                screens = screens,
             )
         }
         val updateRequired by forceUpdate.required.collectAsState()
@@ -157,13 +164,18 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         intentHandled = false
-        openIntent(intent)
+        openIntent(intent, PushAppState.BACKGROUND)
     }
 
-    /** A link, or a tapped push (from a notification the app or the OS showed). */
-    private fun openIntent(intent: Intent?) {
+    /**
+     * A link, or a tapped push (from a notification the app or the OS showed).
+     * [appState] is for analytics: a push the app showed itself was received
+     * in the foreground (Flutter `PushAppState.foreground`).
+     */
+    private fun openIntent(intent: Intent?, appState: PushAppState) {
         deepLinks.onAppLink(intent?.dataString)
-        pushDataOf(intent)?.let(pushTaps::open)
+        val state = if (pushShownByApp(intent)) PushAppState.FOREGROUND else appState
+        pushDataOf(intent)?.let { pushTaps.open(it, state) }
     }
 
     override fun onResume() {

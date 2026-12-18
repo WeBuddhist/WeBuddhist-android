@@ -7,10 +7,19 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import org.pecha.app.analytics.AnalyticsSession
+import org.pecha.app.core.analytics.AnalyticsStartup
+import org.pecha.app.core.analytics.EntryAnalytics
+import org.pecha.app.core.analytics.InstallAttributionAnalytics
 import org.pecha.app.core.deeplink.AirbridgeLinks
+import org.pecha.app.core.deeplink.DeepLinkAnalytics
 import org.pecha.app.core.deeplink.DeepLinks
+import org.pecha.app.core.di.AppScope
 import org.pecha.app.core.notifications.NotificationChannelsInstaller
 import org.pecha.app.core.notifications.push.PushBootstrap
 import org.pecha.app.core.notifications.reminders.NotificationSyncBootstrap
@@ -21,6 +30,18 @@ import org.pecha.app.sync.ReaderSync
 
 @HiltAndroidApp
 class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
+    @Inject lateinit var analytics: AnalyticsStartup
+
+    @Inject lateinit var analyticsSession: AnalyticsSession
+
+    @Inject lateinit var entryAnalytics: EntryAnalytics
+
+    @Inject lateinit var installAttribution: InstallAttributionAnalytics
+
+    @Inject
+    @AppScope
+    lateinit var appScope: CoroutineScope
+
     @Inject lateinit var authController: AuthController
 
     @Inject lateinit var deepLinks: DeepLinks
@@ -37,6 +58,18 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // Crash reports say which backend the build talks to.
+        runCatching { FirebaseCrashlytics.getInstance().setCustomKey("environment", BuildConfig.ENVIRONMENT) }
+        // First: anything tracked from here on waits for it (Flutter main()
+        // set analytics up before anything else). Opens are counted only once
+        // a screen shows, so a start for a push or an alarm sends nothing.
+        analytics.start(ProcessLifecycleOwner.get().lifecycle)
+        // Identify, reset and the language on every event follow the session and the app language.
+        analyticsSession.start()
+        // deep_link_opened, once a link was routed.
+        deepLinks.analytics = DeepLinkAnalytics {
+            entryAnalytics.deepLinkOpened(it.source, it.routeKind, it.targetId, it.utmSource, it.utmMedium, it.utmCampaign)
+        }
         // Once per process, before any screen: the restore moves the Flutter
         // session over on the first launch, then decides who is signed in.
         authController.start()
@@ -62,7 +95,10 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
             },
         )
         // Install attribution and Airbridge links, deferred ones included.
-        AirbridgeLinks.initialize(this, BuildConfig.AIRBRIDGE_APP_NAME, BuildConfig.AIRBRIDGE_SDK_TOKEN, deepLinks)
+        AirbridgeLinks.initialize(this, BuildConfig.AIRBRIDGE_APP_NAME, BuildConfig.AIRBRIDGE_SDK_TOKEN, deepLinks) { attribution ->
+            // Which campaign or link brought this install; sent to PostHog once.
+            appScope.launch { installAttribution.attributionReceived(attribution) }
+        }
     }
 
     /** Every image in the app goes through one loader and one disk cache. */

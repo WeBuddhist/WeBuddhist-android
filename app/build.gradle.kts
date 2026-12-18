@@ -166,6 +166,7 @@ dependencies {
     implementation(project(":core:mala"))
     implementation(project(":core:timer"))
     implementation(project(":core:notifications"))
+    implementation(project(":core:analytics"))
     implementation(project(":feature:auth"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:home"))

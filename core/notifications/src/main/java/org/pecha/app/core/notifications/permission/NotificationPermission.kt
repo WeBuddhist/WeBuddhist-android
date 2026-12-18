@@ -105,8 +105,8 @@ object NotificationSettingsIntents {
  * never asked and for someone who blocked the app, with no rationale in
  * either case; the app's own "asked" flag tells them apart, so a person
  * blocked before the update counts as prompted once more, then never.
- * Flutter uses it only for the `notification_permission_prompted` analytics
- * events; it waits here for the analytics port.
+ * Used, as in Flutter, only for the `notification_permission_prompted`
+ * analytics events (see `rememberNotificationPermissionRequest`).
  */
 object PermissionPrompt {
     fun willShowDialog(sdk: Int, granted: Boolean, shouldShowRationale: Boolean, asked: Boolean): Boolean = when {

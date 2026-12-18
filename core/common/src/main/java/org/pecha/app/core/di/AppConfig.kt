@@ -19,4 +19,15 @@ data class AppConfig(
     val debug: Boolean,
     /** Google sign-in's server client id (`default_web_client_id` from `google-services.json`). */
     val googleWebClientId: String,
+    /** The app's `versionName` and `versionCode`, sent with analytics events. */
+    val versionName: String = "",
+    val versionCode: Int = 0,
+    /** PostHog project token; blank in builds without one (dev, staging), and PostHog then stays off. */
+    val posthogApiKey: String = "",
+    val posthogHost: String = "",
+    /** `POSTHOG_ENABLED`, or whether a token is set when the flag is blank (Flutter `Env.posthogEnabled`). */
+    val posthogEnabled: Boolean = false,
+    val clarityProjectId: String = "",
+    /** `CLARITY_ENABLED`, or whether a project id is set when the flag is blank (Flutter `Env.clarityEnabled`). */
+    val clarityEnabled: Boolean = false,
 )

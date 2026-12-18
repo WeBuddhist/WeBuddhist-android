@@ -29,7 +29,11 @@ object AirbridgeLinks {
     }
 
     /** Starts the SDK in `Application.onCreate`. Without credentials (a local build without them) it stays off. */
-    fun initialize(app: Application, appName: String, sdkToken: String, links: DeepLinks) {
+    /**
+     * [onAttribution] gets the install's attribution (channel, campaign, ...)
+     * when Airbridge has it, as Flutter's `Airbridge.setOnAttributionReceived`.
+     */
+    fun initialize(app: Application, appName: String, sdkToken: String, links: DeepLinks, onAttribution: (Map<String, String>) -> Unit = {}) {
         if (appName.isBlank() || sdkToken.isBlank()) {
             Log.i(TAG, "No Airbridge app name or token: Airbridge is off")
             return
@@ -44,6 +48,7 @@ object AirbridgeLinks {
                 .setHashUserInformationEnabled(true)
                 .setTrackAirbridgeDeeplinkOnlyEnabled(true)
                 .setCustomDomains(listOf("join.webuddhist.com"))
+                .setOnAttributionReceived { attribution -> onAttribution(attribution) }
                 .build(),
         )
         started = true

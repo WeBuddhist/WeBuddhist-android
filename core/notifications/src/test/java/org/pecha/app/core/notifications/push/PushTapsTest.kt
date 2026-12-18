@@ -5,7 +5,11 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.pecha.app.core.analytics.EntryAnalytics
+import org.pecha.app.core.analytics.PushAppState
+import org.pecha.app.core.analytics.RecordingAnalyticsService
 
 /**
  * Where each tap lands, and the room lookups (Flutter
@@ -167,5 +171,26 @@ class PushTapsTest {
         runCurrent()
 
         assertEquals("/other", nav.location)
+    }
+
+    @Test
+    fun `a routed tap records push_notification_opened with the payload's values`() = runTest {
+        val recorded = RecordingAnalyticsService()
+        val taps = PushTaps(backgroundScope, rooms, EntryAnalytics(recorded, backgroundScope))
+
+        // Before the app is ready: nothing is routed, so nothing is recorded yet.
+        taps.open(mapOf("session_type" to " plan ", "source_id" to "p1", "campaign" to " "), PushAppState.TERMINATED)
+        runCurrent()
+        assertTrue(recorded.events.isEmpty())
+
+        taps.attach(nav)
+        taps.setReady(true)
+        runCurrent()
+
+        assertEquals(listOf("push_notification_opened"), recorded.eventNames)
+        assertEquals(
+            mapOf("session_type" to "PLAN", "source_id" to "p1", "app_state" to "terminated"),
+            recorded.events.single().properties,
+        )
     }
 }
