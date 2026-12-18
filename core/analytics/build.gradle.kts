@@ -11,4 +11,5 @@ android {
 // features inject (Flutter lib/core/analytics).
 dependencies {
     api(project(":core:common"))
+    implementation(libs.posthog.android)
 }
