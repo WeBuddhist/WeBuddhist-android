@@ -90,6 +90,12 @@ class PostHogAnalyticsService(
         gate.run { client.screen(screenName) }
     }
 
+    /** The Application Installed / Updated / Opened / Backgrounded events. They decide when the gate opens, so they skip it. */
+    fun captureLifecycleEvent(event: String, properties: Map<String, Any>) {
+        if (!initialized) return
+        client.capture(event, properties.ifEmpty { null })
+    }
+
     private suspend fun registerDefaultSuperProperties() {
         setSuperProperties(
             mapOf(

@@ -192,4 +192,18 @@ class PostHogAnalyticsServiceTest {
         service.gate.open()
         assertEquals(listOf("screen:tab-home"), client.calls)
     }
+
+    @Test
+    fun `lifecycle events skip the gate`() = runTest {
+        val service = service()
+        service.initialize()
+
+        service.captureLifecycleEvent("Application Opened", mapOf("from_background" to false))
+        service.captureLifecycleEvent("Application Backgrounded", emptyMap())
+
+        assertEquals(
+            listOf("Application Opened" to mapOf<String, Any>("from_background" to false), "Application Backgrounded" to null),
+            client.captured,
+        )
+    }
 }

@@ -13,4 +13,6 @@ dependencies {
     api(project(":core:common"))
     implementation(libs.posthog.android)
     implementation(libs.clarity)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
 }
