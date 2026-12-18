@@ -13,6 +13,7 @@ import org.pecha.app.core.auth.SessionMigration
 import org.pecha.app.core.di.AppConfig
 import org.pecha.app.core.error.NonFatals
 import org.pecha.app.core.l10n.AppLanguageStore
+import org.pecha.app.core.notifications.FlutterNotificationSettingsImport
 import org.pecha.app.core.reader.FlutterReaderSettingsImport
 import org.pecha.app.core.mala.GroupMalaCountDao
 import org.pecha.app.core.mala.MalaCountDao
@@ -40,6 +41,7 @@ object MigrationModule {
         theme: ThemeModeStore,
         language: AppLanguageStore,
         readerSettings: FlutterReaderSettingsImport,
+        notificationSettings: FlutterNotificationSettingsImport,
         nonFatals: NonFatals,
         config: AppConfig,
     ): FlutterSessionMigration = FlutterSessionMigration(
@@ -50,6 +52,7 @@ object MigrationModule {
         theme = theme,
         language = language,
         readerSettings = readerSettings,
+        notificationSettings = notificationSettings,
         progress = SharedPrefsMigrationProgress(context),
         nonFatals = nonFatals,
     )

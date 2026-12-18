@@ -11,6 +11,9 @@ import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import org.pecha.app.core.deeplink.AirbridgeLinks
 import org.pecha.app.core.deeplink.DeepLinks
+import org.pecha.app.core.notifications.NotificationChannelsInstaller
+import org.pecha.app.core.notifications.push.PushBootstrap
+import org.pecha.app.core.notifications.reminders.NotificationSyncBootstrap
 import org.pecha.app.core.ui.WbImageLoader
 import org.pecha.app.feature.auth.domain.AuthController
 import org.pecha.app.sync.PracticeSync
@@ -26,6 +29,12 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
 
     @Inject lateinit var readerSync: ReaderSync
 
+    @Inject lateinit var notificationChannels: NotificationChannelsInstaller
+
+    @Inject lateinit var pushBootstrap: PushBootstrap
+
+    @Inject lateinit var reminders: NotificationSyncBootstrap
+
     override fun onCreate() {
         super.onCreate()
         // Once per process, before any screen: the restore moves the Flutter
@@ -36,8 +45,18 @@ class WeBuddhistApplication : Application(), SingletonImageLoader.Factory {
         practiceSync.start()
         // The reader settings follow the account and the content language.
         readerSync.start()
+        // Channels before anything posts; then push registration and the
+        // reminder sync follow the session and the toggles (Flutter's
+        // notification bootstraps).
+        notificationChannels.install()
+        pushBootstrap.start()
+        reminders.start()
         ProcessLifecycleOwner.get().lifecycle.addObserver(
             object : DefaultLifecycleObserver {
+                // Back in front: the permission or the clock may have changed. onResume, not
+                // onStart: closing the permission dialog only resumes the activity (Flutter `resumed`).
+                override fun onResume(owner: LifecycleOwner) = reminders.onAppResumed()
+
                 // The whole app left the screen (not a rotation): send counts while the process runs.
                 override fun onStop(owner: LifecycleOwner) = practiceSync.onAppBackground()
             },

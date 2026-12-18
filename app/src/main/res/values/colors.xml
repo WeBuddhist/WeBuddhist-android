@@ -3,8 +3,6 @@
     <color name="ic_launcher_background">#FFF4E3</color>
     <!-- Matches AppColors.surfaceLight so the native splash blends into Flutter's. -->
     <color name="splash_background">#FBF9F4</color>
-    <!-- Tint for the white ic_notification silhouette; keep in sync with AppColors.primary. -->
-    <color name="notification_accent">#E94043</color>
     <!-- Window background before Compose draws: AppColors.surfaceLight (dark: values-night). -->
     <color name="wb_page_background">#FBF9F4</color>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tint for the white ic_notification silhouette; keep in sync with AppColors.primary. -->
+    <color name="notification_accent">#E94043</color>
+</resources>

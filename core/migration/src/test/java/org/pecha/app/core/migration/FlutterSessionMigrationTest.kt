@@ -13,6 +13,7 @@ import org.pecha.app.core.auth.SecureGuestDeviceKeyStore
 import org.pecha.app.core.auth.SecureSessionTokenStore
 import org.pecha.app.core.auth.SessionTokens
 import org.pecha.app.core.error.NonFatals
+import org.pecha.app.core.notifications.FlutterNotificationSettingsImport
 import org.pecha.app.core.reader.FlutterReaderSettingsImport
 import org.pecha.app.core.l10n.AppLanguageStore
 import org.pecha.app.core.theme.ThemeModeStore
@@ -62,8 +63,10 @@ class FlutterSessionMigrationTest {
     private val reported = mutableListOf<String>()
     private val readerImports = mutableListOf<Map<String, Any?>>()
     private var readerImport = FlutterReaderSettingsImport { readerImports += it }
+    private val notificationImports = mutableListOf<Pair<Map<String, Any?>, Boolean>>()
+    private var notificationImport = FlutterNotificationSettingsImport { prefs, sameServer -> notificationImports += prefs to sameServer }
 
-    private fun migration() = FlutterSessionMigration(source, values, "production", prefs, theme, language, readerImport, progress, NonFatals { _, where -> reported += where })
+    private fun migration() = FlutterSessionMigration(source, values, "production", prefs, theme, language, readerImport, notificationImport, progress, NonFatals { _, where -> reported += where })
 
     private val session = """{"access_token":"a","refresh_token":"r","server":"production"}"""
     private val deviceKey = "d".repeat(48)
@@ -178,6 +181,40 @@ class FlutterSessionMigrationTest {
         assertEquals(SessionTokens("a", "r"), SecureSessionTokenStore(values, "production").read())
         assertEquals(2, theme.index)
         assertEquals(listOf("migration: copy Flutter reader settings"), reported)
+        assertTrue(progress.done)
+    }
+
+    @Test
+    fun `the notification settings are handed over once, marked same server when Flutter last ran against this one`() = runTest {
+        source.prefs += mapOf("notification_recitation_enabled" to false, "fcm_token" to "tok", "last_server_environment" to "production")
+
+        migration().runOnce()
+        migration().runOnce()
+
+        assertEquals(listOf<Pair<Map<String, Any?>, Boolean>>(source.prefs to true), notificationImports)
+    }
+
+    @Test
+    fun `a push registration made with another server, or with no server recorded, is not this server's`() = runTest {
+        source.prefs["last_server_environment"] = "development"
+        migration().runOnce()
+        assertEquals(false, notificationImports.single().second)
+
+        notificationImports.clear()
+        source.prefs.remove("last_server_environment")
+        FlutterSessionMigration(source, values, "production", prefs, theme, language, readerImport, notificationImport, FakeProgress(), NonFatals { _, _ -> }).runOnce()
+        assertEquals(false, notificationImports.single().second)
+    }
+
+    @Test
+    fun `a notification settings copy that fails is reported and the session still moves`() = runTest {
+        notificationImport = FlutterNotificationSettingsImport { _, _ -> error("disk full") }
+        source.secure[SecureSessionTokenStore.KEY] = session
+
+        migration().runOnce()
+
+        assertEquals(SessionTokens("a", "r"), SecureSessionTokenStore(values, "production").read())
+        assertEquals(listOf("migration: copy Flutter notification settings"), reported)
         assertTrue(progress.done)
     }
 }
