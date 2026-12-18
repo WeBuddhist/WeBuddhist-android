@@ -25,7 +25,14 @@ class ClarityAnalyticsService(
     /** Sanghas seen this session, kept as one multi-value tag so recordings can be filtered by group. */
     private val sanghas = linkedSetOf<String>()
 
-    override suspend fun initialize() {
+    override suspend fun initialize() = start()
+
+    /**
+     * Starts the SDK. Not suspending, so `Application.onCreate` can call it
+     * before the first activity: Clarity follows activities through lifecycle
+     * callbacks, and one already resumed when it starts may go unrecorded.
+     */
+    fun start() {
         if (started) return
         if (!client.start()) {
             Log.w(TAG, "CLARITY_PROJECT_ID is not a valid Clarity project id")

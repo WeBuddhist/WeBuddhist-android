@@ -21,8 +21,14 @@ class SessionAnalyticsActionsTest {
     }
 
     @Test
-    fun `a guest account becoming a full one is identified again`() {
-        assertEquals(listOf(Identify("u1", isGuest = false, login = true)), sessionAnalyticsActions(SessionState.GuestAccount("g1"), SessionState.SignedIn("u1")))
+    fun `a guest account signing into another account resets before identifying`() {
+        assertEquals(listOf(Reset, Identify("u1", isGuest = false, login = true)), sessionAnalyticsActions(SessionState.GuestAccount("g1"), SessionState.SignedIn("u1")))
+        assertEquals(listOf(Reset, Identify("u2", isGuest = false, login = true)), sessionAnalyticsActions(SessionState.SignedIn("u1"), SessionState.SignedIn("u2")))
+    }
+
+    @Test
+    fun `a guest account upgraded under the same id is identified without a reset`() {
+        assertEquals(listOf(Identify("g1", isGuest = false, login = true)), sessionAnalyticsActions(SessionState.GuestAccount("g1"), SessionState.SignedIn("g1")))
     }
 
     @Test

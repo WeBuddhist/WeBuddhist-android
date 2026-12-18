@@ -16,6 +16,8 @@ import org.pecha.app.core.analytics.appopen.AppOpenStore
 class InstallAttributionAnalytics(
     private val analytics: AnalyticsService,
     private val store: AppOpenStore,
+    /** Returns once analytics setup has run, so [canStorePersonProperties] is settled. */
+    private val awaitReady: suspend () -> Unit = {},
 ) {
     /**
      * Set by the first call that gets past validation, before anything is
@@ -28,12 +30,16 @@ class InstallAttributionAnalytics(
      * [attribution] is the map Airbridge's `OnAttributionResultReceiveListener`
      * delivers. Does nothing when it names no channel or campaign, or when
      * this install already sent one, including from a call still in flight.
+     * When PostHog is not running (no key, or its setup failed), nothing is
+     * sent and nothing is marked as sent, so a later launch can send it.
      */
     suspend fun attributionReceived(attribution: Map<String, String>) {
         val values = buildMap {
             for ((property, field) in FIELDS) clean(attribution[field])?.let { put(property, it) }
         }
         if (AnalyticsProperties.ACQUISITION_CHANNEL !in values && AnalyticsProperties.ACQUISITION_CAMPAIGN !in values) return
+        awaitReady()
+        if (!analytics.canStorePersonProperties) return
         if (!claimed.compareAndSet(false, true)) return
         if (store.getBool(SENT_KEY) == true) return
         store.setBool(SENT_KEY, true)

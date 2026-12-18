@@ -40,6 +40,13 @@ class AnalyticsStartup @Inject constructor(
 
     /** Call once, from `Application.onCreate`. [processLifecycle] is `ProcessLifecycleOwner`'s, for the open tracking. */
     fun start(processLifecycle: Lifecycle) {
+        // Clarity has nothing to wait for, and must be running before the first
+        // activity resumes; PostHog waits for the migration below.
+        try {
+            backends.clarity?.start()
+        } catch (e: Exception) {
+            Log.w("AnalyticsStartup", "Clarity setup failed: ${e.javaClass.name}")
+        }
         scope.launch {
             try {
                 val posthog = backends.posthog

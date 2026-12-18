@@ -43,7 +43,10 @@ fun sessionAnalyticsActions(previous: SessionState?, next: SessionState): List<S
             val userId = next.userId() ?: return emptyList()
             if (previous != null && previous::class == next::class && previous.userId() == userId) return emptyList()
             val restore = previous == null || previous == SessionState.Loading
-            listOf(SessionAnalyticsAction.Identify(userId, isGuest = next is SessionState.GuestAccount, login = !restore))
+            val identify = SessionAnalyticsAction.Identify(userId, isGuest = next is SessionState.GuestAccount, login = !restore)
+            // PostHog ignores identify with a new id once it has one: forget the old account first.
+            val otherAccount = wasAccount && previous.userId() != null && previous.userId() != userId
+            if (otherAccount) listOf(SessionAnalyticsAction.Reset, identify) else listOf(identify)
         }
         SessionState.LocalGuest -> buildList {
             if (wasAccount) add(SessionAnalyticsAction.Reset)
@@ -76,6 +79,9 @@ class AnalyticsSession @Inject constructor(
     fun start() {
         follow(auth.state)
         scope.launch {
+            // The first launch after the update moves Flutter's language over:
+            // read it after that, as MainActivity does.
+            auth.initialize()
             l10n.ensureInitialized()
             var previous: String? = null
             l10n.language.collect { language ->

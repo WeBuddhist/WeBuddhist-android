@@ -52,8 +52,12 @@ object AnalyticsModule {
 
     @Provides
     @Singleton
-    fun installAttribution(analytics: AnalyticsService, @ApplicationContext context: Context): InstallAttributionAnalytics =
-        InstallAttributionAnalytics(analytics, DataStoreAppOpenStore(context.flutterSharedPreferencesDataStore))
+    fun installAttribution(
+        analytics: AnalyticsService,
+        startup: AnalyticsStartup,
+        @ApplicationContext context: Context,
+    ): InstallAttributionAnalytics =
+        InstallAttributionAnalytics(analytics, DataStoreAppOpenStore(context.flutterSharedPreferencesDataStore), startup::awaitReady)
 
     /** Screens wait for the setup too, so the first screen (the splash) is not lost. */
     @Provides

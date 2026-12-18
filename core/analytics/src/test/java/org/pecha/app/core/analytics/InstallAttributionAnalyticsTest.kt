@@ -90,4 +90,24 @@ class InstallAttributionAnalyticsTest {
 
         assertTrue(service.events.isEmpty())
     }
+
+    /** PostHog without a key, or whose setup failed: it cannot store person properties. */
+    private class OffService(val inner: RecordingAnalyticsService) : AnalyticsService by inner, PersonProfileAnalytics {
+        override val acceptsPersonProperties = false
+    }
+
+    @Test
+    fun `when PostHog cannot store it, nothing is sent or marked as sent`() = runTest {
+        var waited = false
+        val off = InstallAttributionAnalytics(OffService(service), store) { waited = true }
+
+        off.attributionReceived(mapOf("attributedChannel" to "instagram"))
+
+        assertTrue(waited)
+        assertTrue(service.events.isEmpty())
+        assertTrue(store.values.isEmpty())
+        // A later launch where PostHog works still sends it.
+        analytics.attributionReceived(mapOf("attributedChannel" to "instagram"))
+        assertEquals(listOf(AnalyticsEvents.INSTALL_ATTRIBUTED), service.eventNames)
+    }
 }
