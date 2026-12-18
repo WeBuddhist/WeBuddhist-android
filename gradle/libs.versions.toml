@@ -40,6 +40,8 @@ room = "2.8.5"
 # same stored ids (its migration guide lists no storage change), so an updated
 # install stays the same PostHog person; checked by the Flutter-to-native update test.
 posthog = "4.3.13"
+# Microsoft Clarity's native SDK (minSdk 19); the Flutter app used clarity_flutter.
+clarity = "3.11.0"
 
 [libraries]
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
@@ -74,6 +76,7 @@ coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref 
 coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "play-app-update" }
 posthog-android = { group = "com.posthog", name = "posthog-android", version.ref = "posthog" }
+clarity = { group = "com.microsoft.clarity", name = "clarity", version.ref = "clarity" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }

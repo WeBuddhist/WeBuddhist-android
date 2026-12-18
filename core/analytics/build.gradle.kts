@@ -12,4 +12,5 @@ android {
 dependencies {
     api(project(":core:common"))
     implementation(libs.posthog.android)
+    implementation(libs.clarity)
 }
