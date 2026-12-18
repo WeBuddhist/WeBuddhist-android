@@ -20,6 +20,7 @@ import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
+import org.pecha.app.core.analytics.screens.ScreenNameTracker
 import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.deeplink.AirbridgeLinks
 import org.pecha.app.core.deeplink.DeepLinks
@@ -67,6 +68,8 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var deepLinks: DeepLinks
 
     @Inject lateinit var pushTaps: PushTaps
+
+    @Inject lateinit var screens: ScreenNameTracker
 
     @Inject lateinit var slotContents: Map<String, @JvmSuppressWildcards SlotContent<*>>
 
@@ -134,6 +137,7 @@ class MainActivity : ComponentActivity() {
                 } else {
                     null
                 },
+                screens = screens,
             )
         }
         val updateRequired by forceUpdate.required.collectAsState()

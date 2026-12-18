@@ -27,6 +27,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import org.pecha.app.core.analytics.screens.ScreenNameTracker
 import org.pecha.app.core.auth.SessionEvent
 import org.pecha.app.core.auth.SessionState
 import org.pecha.app.core.auth.SignInHost
@@ -82,6 +83,8 @@ class AppDeps(
     val debug: Boolean,
     /** The theme and auth debug screens, in debug builds. */
     val debugScreens: (@Composable () -> Unit)?,
+    /** Tells analytics which screen is visible. */
+    val screens: ScreenNameTracker,
 )
 
 private val routesByNavRoute = AppRoutes.all.associateBy { navDestinationOf(it.pattern) }
@@ -135,6 +138,9 @@ fun AppNavHost(deps: AppDeps, onLeftSplash: () -> Unit) {
 
     var tab by rememberSaveable { mutableStateOf(MainTab.Home) }
     if (!deps.learnEnabled && tab == MainTab.Learn) tab = MainTab.Home
+
+    // The screen analytics names: the route's Flutter name, or `tab-<tab>` on the tab shell.
+    LaunchedEffect(current, tab) { deps.screens.update(current?.name, tab.name.lowercase()) }
 
     // Links open once the app is off the splash, on top of where it lands
     // (Flutter runWhenOffSplash), so Back returns there.
