@@ -23,6 +23,13 @@ fun pushDataOf(intent: Intent?): Map<String, String>? = try {
     null
 }
 
+/** Whether the tapped push is one the app showed itself, while it was in the foreground (Flutter's `foreground` app state). */
+fun pushShownByApp(intent: Intent?): Boolean = try {
+    intent?.extras?.containsKey(AndroidForegroundPushDisplay.EXTRA_PUSH_DATA) == true
+} catch (e: RuntimeException) {
+    false
+}
+
 /** FCM's launch-intent extras without its own keys; null when they are not FCM's (no `google.message_id`). */
 fun pushDataOfExtras(extras: Map<String, String>): Map<String, String>? {
     if (FCM_MESSAGE_ID !in extras) return null

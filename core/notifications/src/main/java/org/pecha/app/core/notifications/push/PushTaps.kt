@@ -4,6 +4,8 @@ import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.pecha.app.core.analytics.EntryAnalytics
+import org.pecha.app.core.analytics.PushAppState
 import org.pecha.app.core.navigation.AppRoutes
 
 /** What a push tap can do to the app's navigation: Flutter `GoRouter.go` / `push` and the tab setter. */
@@ -43,10 +45,12 @@ fun interface PushRoomLookup {
 class PushTaps(
     private val scope: CoroutineScope,
     private val roomLookup: PushRoomLookup? = null,
+    /** Records `push_notification_opened` once a tap is routed. */
+    private val analytics: EntryAnalytics? = null,
 ) {
     private var navigation: PushNavigation? = null
     private var ready = false
-    private val waiting = ArrayDeque<Map<String, String>>()
+    private val waiting = ArrayDeque<Pair<Map<String, String>, PushAppState>>()
 
     /** Bumped on every routed tap, so a slow room lookup can tell it was superseded. */
     private var generation = 0
@@ -74,16 +78,31 @@ class PushTaps(
         drain()
     }
 
-    /** A tapped push, by its data payload. */
-    fun open(data: Map<String, String>) {
-        if (navigation != null && ready && waiting.isEmpty()) route(data) else waiting.addLast(data)
+    /** A tapped push, by its data payload. [appState] is the app's when it was tapped, for analytics. */
+    fun open(data: Map<String, String>, appState: PushAppState = PushAppState.BACKGROUND) {
+        if (navigation != null && ready && waiting.isEmpty()) route(data, appState) else waiting.addLast(data to appState)
     }
 
     private fun drain() {
-        while (navigation != null && ready) route(waiting.removeFirstOrNull() ?: return)
+        while (navigation != null && ready) {
+            val (data, appState) = waiting.removeFirstOrNull() ?: return
+            route(data, appState)
+        }
     }
 
-    private fun route(data: Map<String, String>) {
+    private fun route(data: Map<String, String>, appState: PushAppState) {
+        navigate(data)
+        // After the tap was routed, with the payload's own values (Flutter PushMessageNavigator).
+        analytics?.pushNotificationOpened(
+            appState = appState,
+            sessionType = sessionTypeOf(data).ifEmpty { null },
+            sourceId = data["source_id"]?.trim()?.ifEmpty { null },
+            notificationId = data["notification_id"]?.trim()?.ifEmpty { null },
+            campaign = data["campaign"]?.trim()?.ifEmpty { null },
+        )
+    }
+
+    private fun navigate(data: Map<String, String>) {
         val nav = navigation ?: return
         generation++
         val resolution = resolvePushTap(data)

@@ -20,7 +20,7 @@ class DeepLinks(private val clock: () -> Long = System::currentTimeMillis) {
     private var ready = false
     private val waiting = ArrayDeque<Waiting>()
 
-    /** Records `deep_link_opened`; null until an analytics layer exists. */
+    /** Records `deep_link_opened`; set by the app at start. */
     var analytics: DeepLinkAnalytics? = null
 
     /** Opens a plan from a link the OS delivered: resets to Home (set by the plans feature). */

@@ -13,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import org.pecha.app.core.analytics.EntryAnalytics
 import org.pecha.app.core.auth.AuthService
 import org.pecha.app.core.di.AppScope
 import org.pecha.app.core.network.ApiV1
@@ -83,5 +84,6 @@ internal object PushModule {
 
     @Provides
     @Singleton
-    fun pushTaps(@AppScope scope: CoroutineScope, lookup: Optional<PushRoomLookup>): PushTaps = PushTaps(scope, lookup.orElse(null))
+    fun pushTaps(@AppScope scope: CoroutineScope, lookup: Optional<PushRoomLookup>, analytics: EntryAnalytics): PushTaps =
+        PushTaps(scope, lookup.orElse(null), analytics)
 }

@@ -10,6 +10,8 @@ import dagger.multibindings.IntoSet
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.pecha.app.core.analytics.appopen.DataStoreAppOpenStore
+import org.pecha.app.core.analytics.appopen.flutterSharedPreferencesDataStore
 import org.pecha.app.core.analytics.clarity.ClarityAnalyticsService
 import org.pecha.app.core.analytics.clarity.ClaritySdkClient
 import org.pecha.app.core.analytics.posthog.PostHogAnalyticsService
@@ -47,6 +49,11 @@ object AnalyticsModule {
     @Provides
     @Singleton
     fun analytics(backends: AnalyticsBackends, startup: AnalyticsStartup): AnalyticsService = ReadyAnalyticsService(backends.service, startup::awaitReady)
+
+    @Provides
+    @Singleton
+    fun installAttribution(analytics: AnalyticsService, @ApplicationContext context: Context): InstallAttributionAnalytics =
+        InstallAttributionAnalytics(analytics, DataStoreAppOpenStore(context.flutterSharedPreferencesDataStore))
 
     /** Screens wait for the setup too, so the first screen (the splash) is not lost. */
     @Provides
