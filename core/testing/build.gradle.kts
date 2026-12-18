@@ -18,6 +18,7 @@ dependencies {
     api(project(":core:mala"))
     api(project(":core:timer"))
     api(project(":core:library"))
+    api(project(":core:analytics"))
     // FakeLibraryApi implements the library's Retrofit API (RequestFlags) and runs on a test clock.
     api(project(":core:network"))
     implementation(libs.kotlinx.coroutines.test)

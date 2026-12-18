@@ -52,6 +52,7 @@ include(":core:library")
 include(":core:texts")
 include(":core:reader")
 include(":core:notifications")
+include(":core:analytics")
 include(":core:testing")
 
 // Features: one module per Flutter slice (lib/features/<name>).
