@@ -28,6 +28,9 @@ class PostHogSdkClient(
             captureDeepLinks = false
             // Our own push_notification_opened already counts every push tap.
             capturePushNotificationOpened = false
+            // 4.x sends the FCM token to PostHog's push service by default. The
+            // backend sends our pushes, and Flutter's 3.x SDK never shared the token.
+            capturePushNotificationSubscriptions = false
             // Surveys need posthog-android-surveys-compose to show; not added yet.
             surveys = false
             // Release builds only. Avatars, banners and user uploads must not reach replay.
